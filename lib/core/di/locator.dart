@@ -13,6 +13,7 @@ import 'package:vignesh_project_01/features/auth/domain/repositories/auth_reposi
 import 'package:vignesh_project_01/features/chat/data/data_sources/chat_data_sources/chat_data_source.dart';
 import 'package:vignesh_project_01/features/chat/data/data_sources/chat_data_sources/chat_local_data_source.dart';
 import 'package:vignesh_project_01/features/chat/data/data_sources/chat_data_sources/chat_remote_data_source.dart';
+import 'package:vignesh_project_01/features/chat/data/data_sources/chat_data_sources/chat_socket_data_source.dart';
 import 'package:vignesh_project_01/features/chat/data/repositories/chat_repository_impl.dart';
 import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
 import 'package:vignesh_project_01/features/user/data/data_sources/user_data_source/user_data_source.dart';
@@ -100,12 +101,19 @@ void setupLocator() {
   locator.registerFactory<ChatLocalDataSource>(
     () => ChatLocalDataSourceImpl(hiveService: locator<HiveService>()),
   );
-  locator.registerFactory<ChatRepository>(
+  locator.registerFactory<ChatSocketDataSource>(
+    () => ChatSocketDataSourceImpl(socketService: locator<SocketService>()),
+  );
+  // Singleton: it owns the live chat-update stream that the chat list and
+  // chat detail cubits share.
+  locator.registerLazySingleton<ChatRepository>(
     () => ChatRepositoryImpl(
       chatRemoteDataSource: locator<ChatRemoteDataSource>(),
       chatLocalDataSource: locator<ChatLocalDataSource>(),
+      chatSocketDataSource: locator<ChatSocketDataSource>(),
       storageService: locator<StorageService>(),
     ),
+    dispose: (repository) => (repository as ChatRepositoryImpl).dispose(),
   );
 
   locator.registerFactory<UserRemoteDataSources>(

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 import 'package:vignesh_project_01/core/constants/app_urls.dart';
@@ -14,10 +15,36 @@ class SocketEvents {
   static const String messageReceived = 'message received';
 }
 
+/// Owns the socket connection. Events are exposed as streams that outlive
+/// any single connection: the socket is recreated on every [connect] (the
+/// app disconnects when backgrounded), and each new socket is wired into
+/// the same streams, so subscribers never need to re-subscribe.
 class SocketService {
   io.Socket? _socket;
 
+  final _messages = StreamController<Map<String, dynamic>>.broadcast();
+  final _typingStarted = StreamController<String>.broadcast();
+  final _typingStopped = StreamController<String>.broadcast();
+  final _connected = StreamController<void>.broadcast();
+
+  /// Chat rooms to rejoin after a reconnect, since rooms belong to the
+  /// server-side socket and are lost with it.
+  final Set<String> _joinedChats = {};
+
   bool get isConnected => _socket?.connected ?? false;
+
+  /// Raw `message received` payloads (new messages from other users).
+  Stream<Map<String, dynamic>> get messages => _messages.stream;
+
+  /// Chat room ids where the other user started typing.
+  Stream<String> get typingStarted => _typingStarted.stream;
+
+  /// Chat room ids where the other user stopped typing.
+  Stream<String> get typingStopped => _typingStopped.stream;
+
+  /// Fires on every successful connect, including reconnects. Events sent
+  /// while disconnected are not replayed, so listeners should resync.
+  Stream<void> get connected => _connected.stream;
 
   /// ------------------------------------------------------------
   /// CONNECT
@@ -31,7 +58,13 @@ class SocketService {
       return;
     }
 
-    _socket = io.io(
+    // Drop a socket that exists but never connected, so its handlers
+    // don't fire alongside the new one's.
+    _socket?.dispose();
+
+    // Handlers use this local, not [_socket], so a replaced socket can
+    // never act on its successor.
+    final socket = io.io(
       AppUrls.socketUrl,
       io.OptionBuilder()
           .disableAutoConnect()
@@ -41,35 +74,56 @@ class SocketService {
           .setTimeout(10000)
           .build(),
     );
+    _socket = socket;
 
-    _socket!.connect();
-
-    _socket!.onConnect((_) {
+    socket.onConnect((_) {
       log('🟢 Socket connected');
-      _socket!.emit(SocketEvents.setup, userId);
+      socket.emit(SocketEvents.setup, userId);
+      for (final chatId in _joinedChats) {
+        socket.emit(SocketEvents.joinChat, chatId);
+      }
+      _connected.add(null);
     });
 
-    _socket!.onDisconnect((_) {
+    socket.onDisconnect((_) {
       log('🔴 Socket disconnected');
     });
 
-    _socket!.onError((error) {
+    socket.onError((error) {
       log('❌ Socket error: $error');
     });
 
-    _socket!.onAny((event, [data]) {
+    socket.onAny((event, [data]) {
       log('🔵 Socket event: $event');
     });
+
+    socket.on(SocketEvents.messageReceived, (data) {
+      if (data is Map) {
+        _messages.add(Map<String, dynamic>.from(data));
+      } else {
+        log('⚠️ Ignored ${SocketEvents.messageReceived} payload: $data');
+      }
+    });
+    socket.on(SocketEvents.typing, (data) {
+      if (data is String) _typingStarted.add(data);
+    });
+    socket.on(SocketEvents.stopTyping, (data) {
+      if (data is String) _typingStopped.add(data);
+    });
+
+    socket.connect();
   }
 
   /// ------------------------------------------------------------
   /// CHAT ROOM
   /// ------------------------------------------------------------
   void joinChat(String chatId) {
+    _joinedChats.add(chatId);
     _socket?.emit(SocketEvents.joinChat, chatId);
   }
 
   void leaveChat(String chatId) {
+    _joinedChats.remove(chatId);
     _socket?.emit(SocketEvents.leaveChat, chatId);
   }
 
@@ -92,38 +146,10 @@ class SocketService {
   }
 
   /// ------------------------------------------------------------
-  /// LISTENERS
-  /// ------------------------------------------------------------
-  /// Returns a closure to unsubscribe from the listener
-  void Function() onMessageReceived(Function(dynamic data) callback) {
-    void handler(data) {
-      log('📩 Raw Socket Data for ${SocketEvents.messageReceived}: $data');
-      callback(data);
-    }
-
-    _socket?.on(SocketEvents.messageReceived, handler);
-
-    return () {
-      _socket?.off(SocketEvents.messageReceived, handler);
-      log('🚫 Listener removed for ${SocketEvents.messageReceived}');
-    };
-  }
-
-  void Function() onTyping(Function(String? chatId) callback) {
-    handler(data) => callback(data);
-    _socket?.on(SocketEvents.typing, handler);
-    return () => _socket?.off(SocketEvents.typing, handler);
-  }
-
-  void Function() onStopTyping(Function(String? chatId) callback) {
-    handler(data) => callback(data);
-    _socket?.on(SocketEvents.stopTyping, handler);
-    return () => _socket?.off(SocketEvents.stopTyping, handler);
-  }
-
-  /// ------------------------------------------------------------
   /// CLEANUP
   /// ------------------------------------------------------------
+  /// Closes the connection. The event streams stay open for the next
+  /// [connect].
   void disconnect() {
     _socket?.disconnect();
     _socket?.dispose();

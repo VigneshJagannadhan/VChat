@@ -1,11 +1,24 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vignesh_project_01/features/chat/domain/entities/chat_entity.dart';
 import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
 import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_list/chat_list_states.dart';
 
 class ChatCubit extends Cubit<ChatListState> {
   final ChatRepository chatRepository;
 
-  ChatCubit({required this.chatRepository}) : super(ChatListInitial());
+  ChatCubit({required this.chatRepository}) : super(ChatListInitial()) {
+    _subscriptions = [
+      chatRepository.watchChatUpdates().listen(_onChatUpdated),
+      chatRepository.watchReconnects().listen((_) => _onReconnected()),
+    ];
+  }
+
+  late final List<StreamSubscription<Object?>> _subscriptions;
+
+  /// The search the list on screen was loaded with.
+  String? _search;
 
   /// Bumped on every [getChatList] call so results from an older, slower
   /// request can't overwrite newer ones.
@@ -16,6 +29,7 @@ class ChatCubit extends Cubit<ChatListState> {
   /// instead of switching to the full-screen loader.
   Future<void> getChatList({String? search}) async {
     final request = ++_latestRequest;
+    _search = search;
 
     chatRepository.getChatList(search: search).fold(
       (_) {
@@ -53,7 +67,41 @@ class ChatCubit extends Cubit<ChatListState> {
     return chatRoomId;
   }
 
+  /// Moves [chat] to the top with its new last message, or drops it if it
+  /// no longer matches the current search. Ignored until a list is shown;
+  /// the cache is already updated, so the next load includes it.
+  void _onChatUpdated(ChatEntity chat) {
+    final current = state;
+    if (current is! ChatListLoaded) return;
+
+    emit(
+      ChatListLoaded(
+        isSyncing: current.isSyncing,
+        chats: [
+          if (chat.matchesSearch(_search)) chat,
+          ...current.chats.where((c) => c.id != chat.id),
+        ],
+      ),
+    );
+  }
+
+  /// Catches up on messages missed while disconnected (e.g. backgrounded).
+  void _onReconnected() {
+    final current = state;
+    if (current is ChatListLoaded && !current.isSyncing) {
+      getChatList(search: _search);
+    }
+  }
+
   void reset() {
     emit(ChatListInitial());
+  }
+
+  @override
+  Future<void> close() async {
+    for (final subscription in _subscriptions) {
+      await subscription.cancel();
+    }
+    return super.close();
   }
 }

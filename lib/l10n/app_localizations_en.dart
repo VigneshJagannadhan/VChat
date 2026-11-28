@@ -121,6 +121,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerTitle => 'Register';
 
   @override
+  String get registerSuccessTitle => 'Successfully registered';
+
+  @override
+  String get goToHomeButtonLabel => 'Go to Home screen';
+
+  @override
   String get passwordLabel => 'Password';
 
   @override

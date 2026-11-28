@@ -37,6 +37,8 @@
   "unknownRouteMessage": "Page not found",
   "loginTitle": "Login",
   "registerTitle": "Register",
+  "registerSuccessTitle": "Successfully registered",
+  "goToHomeButtonLabel": "Go to Home screen",
   "passwordLabel": "Password",
   "noAccountPrompt": "Do not have an account?",
   "haveAccountPrompt": "Already have an account?",

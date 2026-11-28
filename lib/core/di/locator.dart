@@ -30,6 +30,7 @@ import 'package:vignesh_project_01/shared/data/repositories/update_repository_im
 import 'package:vignesh_project_01/shared/domain/repositories/fcm_repository.dart';
 import 'package:vignesh_project_01/shared/domain/repositories/update_repository.dart';
 import 'package:vignesh_project_01/shared/others/providers/token_provider.dart';
+import 'package:vignesh_project_01/core/services/session_events.dart';
 
 final locator = GetIt.instance;
 
@@ -37,6 +38,8 @@ void setupLocator() {
   /// SERVICES
 
   locator.registerLazySingleton(() => ApiService());
+
+  locator.registerLazySingleton(() => SessionEvents());
 
   locator.registerLazySingleton(() => HiveService());
 

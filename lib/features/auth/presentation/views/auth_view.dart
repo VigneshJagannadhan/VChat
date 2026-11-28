@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vignesh_project_01/core/extensions/api_error_l10n_extensions.dart';
 import 'package:vignesh_project_01/core/constants/app_validators.dart';
+import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
 import 'package:vignesh_project_01/core/constants/dev_credentials.dart';
 import 'package:vignesh_project_01/core/extensions/theme_extensions.dart';
 import 'package:vignesh_project_01/core/helpers/navigation_helper.dart';
@@ -24,13 +25,34 @@ import 'package:vignesh_project_01/shared/presentation/widgets/text/headline_tex
 
 class AuthView extends StatefulWidget {
   static const String route = '/auth_view';
-  const AuthView({super.key});
+  const AuthView({super.key, this.sessionEndReason});
+
+  /// Why the backend ended the previous session, shown once on arrival.
+  /// Null for a manual logout or a fresh start.
+  final ApiErrorCode? sessionEndReason;
 
   @override
   State<AuthView> createState() => _AuthViewState();
 }
 
 class _AuthViewState extends State<AuthView> {
+  @override
+  void initState() {
+    super.initState();
+    final reason = widget.sessionEndReason;
+    if (reason == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      // Drop the failed request's snackbar from the previous screen, so
+      // the reason is shown once.
+      ScaffoldMessenger.of(context).clearSnackBars();
+      showGeneralSnackbar(
+        context: context,
+        errorMessage: AppLocalizations.of(context)!.apiErrorMessage(reason),
+      );
+    });
+  }
+
   // Empty unless a debug run passes config/dev.json; always empty in release.
   final TextEditingController _nameController = TextEditingController(
     text: DevCredentials.name,
@@ -150,7 +172,7 @@ class _AuthViewState extends State<AuthView> {
                         _goToHome();
                       case RegisterSuccess():
                         _showRegisteredPopup();
-                      case AuthInitial() || AuthLoading():
+                      case AuthInitial() || AuthLoading() || LoggedOut():
                         break;
                     }
                   },

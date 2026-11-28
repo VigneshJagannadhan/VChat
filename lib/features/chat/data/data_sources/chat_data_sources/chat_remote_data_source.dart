@@ -70,4 +70,13 @@ class ChatRemoteDataSourcesImpl extends ChatRemoteDataSource {
       (response) => safeParse(() => MessageModel.fromJson(response.data)),
     );
   }
+
+  /// ---------------------- MARK READ ----------------------
+  @override
+  Future<Either<Failure, void>> markChatRead({required String chatId}) async {
+    final result = await apiService.post(
+      route: '${AppUrls.chats}/$chatId/read',
+    );
+    return result.map((_) {});
+  }
 }

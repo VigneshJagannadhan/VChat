@@ -11,11 +11,16 @@ class ChatDetailResponseModel {
   final int? pages;
   final int? total;
 
+  /// How many of the other participant's messages were unread when this
+  /// page was fetched.
+  final int? unreadCount;
+
   const ChatDetailResponseModel({
     this.messages,
     this.page,
     this.pages,
     this.total,
+    this.unreadCount,
   });
 
   factory ChatDetailResponseModel.fromJson(Map<String, dynamic> json) =>
@@ -31,6 +36,7 @@ class ChatDetailResponseModel {
       page: page,
       pages: pages,
       total: total,
+      unreadCount: unreadCount ?? 0,
     );
   }
 }

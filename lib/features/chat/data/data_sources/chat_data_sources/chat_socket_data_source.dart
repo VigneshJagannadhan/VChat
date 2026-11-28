@@ -21,5 +21,8 @@ class ChatSocketDataSourceImpl implements ChatSocketDataSource {
       });
 
   @override
+  Stream<String> get chatsRead => socketService.chatsRead;
+
+  @override
   Stream<void> get connected => socketService.connected;
 }

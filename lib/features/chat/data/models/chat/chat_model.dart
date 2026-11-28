@@ -15,6 +15,9 @@ class ChatModel {
   int? v;
   LastMessageModel? lastMessage;
 
+  /// Messages from the other participant I haven't read yet.
+  int? unreadCount;
+
   ChatModel({
     this.id,
     this.participants,
@@ -22,6 +25,7 @@ class ChatModel {
     this.updatedAt,
     this.v,
     this.lastMessage,
+    this.unreadCount,
   });
 
   factory ChatModel.fromJson(Map<String, dynamic> json) =>
@@ -45,6 +49,7 @@ class ChatModel {
       id: id,
       participant: otherParticipant?.toEntity(),
       lastMessage: lastMessage?.toEntity(),
+      unreadCount: unreadCount ?? 0,
     );
   }
 }

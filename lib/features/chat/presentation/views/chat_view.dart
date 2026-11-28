@@ -76,6 +76,7 @@ class _ChatViewState extends State<ChatView> {
       subscription.cancel();
     }
     socketService.leaveChat(widget.chatId ?? '');
+    _chatDetailCubit?.leaveChat();
     super.dispose();
   }
 

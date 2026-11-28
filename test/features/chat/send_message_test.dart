@@ -43,6 +43,15 @@ class _FakeChatRepository extends Fake implements ChatRepository {
       Right(ChatDetailEntity(messages: const []));
 
   @override
+  void openChat(String chatId) {}
+
+  @override
+  void closeChat(String chatId) {}
+
+  @override
+  Future<void> markChatRead(String chatId) async {}
+
+  @override
   Future<Either<Failure, ChatDetailEntity>> syncChatDetail({
     required String id,
   }) => (syncCompleter = Completer()).future;

@@ -162,4 +162,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retrySendHint => 'Retry sending';
+
+  @override
+  String unreadMessagesLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread messages',
+      one: '1 unread message',
+    );
+    return '$_temp0';
+  }
 }

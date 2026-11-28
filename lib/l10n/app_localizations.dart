@@ -403,6 +403,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry sending'**
   String get retrySendHint;
+
+  /// Unread divider in a chat, and the screen reader label of a chat list unread badge
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread message} other{{count} unread messages}}'**
+  String unreadMessagesLabel(int count);
 }
 
 class _AppLocalizationsDelegate

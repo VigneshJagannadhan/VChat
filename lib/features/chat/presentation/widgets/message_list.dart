@@ -1,16 +1,89 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:vignesh_project_01/core/extensions/theme_extensions.dart';
 import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_detail/chat_detail_states.dart';
 import 'package:vignesh_project_01/features/chat/presentation/widgets/message_bubble.dart';
 import 'package:vignesh_project_01/features/chat/presentation/widgets/typing_message_bubble.dart';
+import 'package:vignesh_project_01/features/chat/presentation/widgets/unread_messages_divider.dart';
 import 'package:vignesh_project_01/core/themes/app_dimens.dart';
 import 'package:vignesh_project_01/l10n/app_localizations.dart';
 import 'package:vignesh_project_01/shared/presentation/widgets/text/label_text.dart';
 
-class MessageList extends StatelessWidget {
+class MessageList extends StatefulWidget {
   const MessageList({super.key, required this.state});
 
   final ChatDetailLoaded state;
+
+  /// Where the unread divider is scrolled to: 0 is the bottom of the
+  /// list, 1 the top. Leaves a little of the older messages above it.
+  static const double dividerAlignment = 0.85;
+
+  @override
+  State<MessageList> createState() => _MessageListState();
+}
+
+class _MessageListState extends State<MessageList> {
+  final _controller = ScrollController();
+  final _dividerKey = GlobalKey();
+
+  /// The divider already scrolled to, so it only happens once.
+  String? _revealedFor;
+
+  ChatDetailLoaded get state => widget.state;
+
+  @override
+  void initState() {
+    super.initState();
+    _scheduleReveal();
+  }
+
+  @override
+  void didUpdateWidget(MessageList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _scheduleReveal();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _scheduleReveal() {
+    final id = state.firstUnreadMessageId;
+    if (id == null || id == _revealedFor) return;
+    _revealedFor = id;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _revealDivider());
+  }
+
+  /// Scrolls up a screen at a time until the divider is built, then puts
+  /// it near the top with the unread messages below. If they all fit on
+  /// screen, the list stays at the bottom.
+  void _revealDivider([int attempt = 0]) {
+    if (!mounted || !_controller.hasClients) return;
+
+    final dividerContext = _dividerKey.currentContext;
+    if (dividerContext != null) {
+      Scrollable.ensureVisible(
+        dividerContext,
+        alignment: MessageList.dividerAlignment,
+      );
+      return;
+    }
+
+    final position = _controller.position;
+    if (attempt >= 50 || position.pixels >= position.maxScrollExtent) return;
+    position.jumpTo(
+      min(
+        position.pixels + position.viewportDimension,
+        position.maxScrollExtent,
+      ),
+    );
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _revealDivider(attempt + 1),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +91,7 @@ class MessageList extends StatelessWidget {
       children: [
         Expanded(
           child: ListView.builder(
+            controller: _controller,
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             reverse: true,
@@ -40,6 +114,11 @@ class MessageList extends StatelessWidget {
                 children: [
                   if (showDateHeader)
                     _buildDateHeader(context, message.createdAt),
+                  if (message.id == state.firstUnreadMessageId)
+                    UnreadMessagesDivider(
+                      key: _dividerKey,
+                      count: state.unreadCount,
+                    ),
                   MessageBubble(message: message),
                 ],
               );

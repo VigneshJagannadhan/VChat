@@ -21,6 +21,7 @@ ChatModel _$ChatModelFromJson(Map<String, dynamic> json) => ChatModel(
   lastMessage: json['lastMessage'] == null
       ? null
       : LastMessageModel.fromJson(json['lastMessage'] as Map<String, dynamic>),
+  unreadCount: (json['unreadCount'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$ChatModelToJson(ChatModel instance) => <String, dynamic>{
@@ -30,4 +31,5 @@ Map<String, dynamic> _$ChatModelToJson(ChatModel instance) => <String, dynamic>{
   'updatedAt': instance.updatedAt?.toIso8601String(),
   'v': instance.v,
   'lastMessage': instance.lastMessage?.toJson(),
+  'unreadCount': instance.unreadCount,
 };

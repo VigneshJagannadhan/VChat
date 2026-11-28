@@ -13,6 +13,7 @@ class SocketEvents {
   static const String stopTyping = 'stop typing';
   static const String newMessage = 'new message';
   static const String messageReceived = 'message received';
+  static const String chatRead = 'chat read';
 }
 
 /// Owns the socket connection. Events are exposed as streams that outlive
@@ -26,6 +27,7 @@ class SocketService {
   final _typingStarted = StreamController<String>.broadcast();
   final _typingStopped = StreamController<String>.broadcast();
   final _connected = StreamController<void>.broadcast();
+  final _chatsRead = StreamController<String>.broadcast();
 
   /// Chat rooms to rejoin after a reconnect, since rooms belong to the
   /// server-side socket and are lost with it.
@@ -41,6 +43,9 @@ class SocketService {
 
   /// Chat room ids where the other user stopped typing.
   Stream<String> get typingStopped => _typingStopped.stream;
+
+  /// Chat ids I marked as read, on this or another of my devices.
+  Stream<String> get chatsRead => _chatsRead.stream;
 
   /// Fires on every successful connect, including reconnects. Events sent
   /// while disconnected are not replayed, so listeners should resync.
@@ -103,6 +108,10 @@ class SocketService {
       } else {
         log('⚠️ Ignored ${SocketEvents.messageReceived} payload: $data');
       }
+    });
+    socket.on(SocketEvents.chatRead, (data) {
+      final chatId = data is Map ? data['chatId'] : null;
+      if (chatId is String) _chatsRead.add(chatId);
     });
     socket.on(SocketEvents.typing, (data) {
       if (data is String) _typingStarted.add(data);

@@ -54,6 +54,9 @@ class _FakeRemote extends Fake implements ChatRemoteDataSource {
 class _FakeSocket extends Fake implements ChatSocketDataSource {
   @override
   Stream<MessageModel> get incomingMessages => const Stream.empty();
+
+  @override
+  Stream<String> get chatsRead => const Stream.empty();
 }
 
 class _FakeStorage extends Fake implements StorageService {
@@ -83,6 +86,9 @@ class _FakeRepo extends Fake implements ChatRepository {
 
   @override
   Stream<void> watchReconnects() => const Stream.empty();
+
+  @override
+  Stream<String> watchChatReads() => const Stream.empty();
 }
 
 List<String?> _ids(ChatCubit c) =>

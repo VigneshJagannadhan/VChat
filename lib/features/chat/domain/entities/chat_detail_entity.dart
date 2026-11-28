@@ -6,5 +6,14 @@ class ChatDetailEntity {
   int? pages;
   int? total;
 
-  ChatDetailEntity({this.messages, this.page, this.pages, this.total});
+  /// Unread messages from the other participant when this was fetched.
+  int unreadCount;
+
+  ChatDetailEntity({
+    this.messages,
+    this.page,
+    this.pages,
+    this.total,
+    this.unreadCount = 0,
+  });
 }

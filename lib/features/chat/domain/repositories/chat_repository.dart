@@ -15,6 +15,10 @@ abstract class ChatRepository {
   /// already updated when this fires.
   Stream<ChatEntity> watchChatUpdates();
 
+  /// Emits a chat id whose unread count was just cleared, here or on
+  /// another of my devices. The cached chat list is already updated.
+  Stream<String> watchChatReads();
+
   /// Fires when the live connection is (re)established. Messages sent
   /// while disconnected are not replayed, so listeners should resync.
   Stream<void> watchReconnects();
@@ -34,4 +38,16 @@ abstract class ChatRepository {
     required String userId,
     required String content,
   });
+
+  /// UNREAD
+  /// Marks [chatId] as the chat on screen: its incoming messages stop
+  /// adding to its unread count.
+  void openChat(String chatId);
+
+  /// Undoes [openChat], if [chatId] is still the open chat.
+  void closeChat(String chatId);
+
+  /// Clears [chatId]'s unread count here and on the server. While it's the
+  /// open chat, messages arriving after this are marked read too.
+  Future<void> markChatRead(String chatId);
 }

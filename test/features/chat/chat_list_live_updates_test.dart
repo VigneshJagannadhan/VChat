@@ -65,6 +65,13 @@ class _FakeLocal extends Fake implements ChatLocalDataSource {
 
 class _FakeRemote extends Fake implements ChatRemoteDataSource {
   Either<Failure, MessageModel>? sendResult;
+  final markedRead = <String>[];
+
+  @override
+  Future<Either<Failure, void>> markChatRead({required String chatId}) async {
+    markedRead.add(chatId);
+    return const Right(null);
+  }
 
   @override
   Future<Either<Failure, MessageModel>> sendMessage({
@@ -75,9 +82,13 @@ class _FakeRemote extends Fake implements ChatRemoteDataSource {
 
 class _FakeSocket extends Fake implements ChatSocketDataSource {
   final messages = StreamController<MessageModel>.broadcast();
+  final reads = StreamController<String>.broadcast();
 
   @override
   Stream<MessageModel> get incomingMessages => messages.stream;
+
+  @override
+  Stream<String> get chatsRead => reads.stream;
 }
 
 class _FakeStorage extends Fake implements StorageService {
@@ -98,6 +109,7 @@ ChatEntity _entity(String id, String name, {String? last}) => ChatEntity(
 class _FakeRepo extends Fake implements ChatRepository {
   final updates = StreamController<ChatEntity>.broadcast();
   final reconnects = StreamController<void>.broadcast();
+  final reads = StreamController<String>.broadcast();
   final syncs = <String?>[];
   Completer<Either<Failure, ChatResponseEntity>>? pendingSync;
 
@@ -112,6 +124,9 @@ class _FakeRepo extends Fake implements ChatRepository {
 
   @override
   Stream<void> watchReconnects() => reconnects.stream;
+
+  @override
+  Stream<String> watchChatReads() => reads.stream;
 
   @override
   Either<Failure, ChatResponseEntity> getChatList({String? search}) => Right(

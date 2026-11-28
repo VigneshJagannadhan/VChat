@@ -22,6 +22,10 @@ abstract class ChatRemoteDataSource {
     required String userId,
     required String content,
   });
+
+  /// ---------------------- MARK READ ----------------------
+  /// Marks every message in [chatId] up to now as read by me.
+  Future<Either<Failure, void>> markChatRead({required String chatId});
 }
 
 abstract class ChatLocalDataSource {
@@ -40,6 +44,9 @@ abstract class ChatLocalDataSource {
 abstract class ChatSocketDataSource {
   /// Messages from other users, as they arrive.
   Stream<MessageModel> get incomingMessages;
+
+  /// Chat ids I marked as read, on this or another of my devices.
+  Stream<String> get chatsRead;
 
   /// Fires on every (re)connect. Messages sent while disconnected are not
   /// replayed.

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,7 +17,11 @@ class ChatDetailCubit extends Cubit<ChatDetailState> {
 
   String? currentChatRoomId;
 
+  /// Opens chat [id]: shows cached messages, then the server's, with the
+  /// unread divider placed from the server's unread count. Marks the chat
+  /// read once that's done, so the count isn't cleared before it's used.
   Future<void> getChatDetail({required String id}) async {
+    chatRepository.openChat(id);
     emit(const ChatDetailLoading());
 
     final localResult = chatRepository.getChatDetail(id: id);
@@ -39,17 +44,52 @@ class ChatDetailCubit extends Cubit<ChatDetailState> {
         }
       },
       (response) {
+        // Keep messages the server doesn't have yet, so a sync that
+        // finishes mid-send doesn't make them disappear.
+        final messages = [
+          ..._unsentMessages(),
+          ...?response.messages?.reversed,
+        ];
         emit(
           ChatDetailLoaded(
-            // Keep messages the server doesn't have yet, so a sync that
-            // finishes mid-send doesn't make them disappear.
-            messages: [..._unsentMessages(), ...?response.messages?.reversed],
+            messages: messages,
             isTyping: false,
             isSyncing: false,
+            firstUnreadMessageId: _firstUnreadId(
+              messages,
+              response.unreadCount,
+            ),
+            unreadCount: response.unreadCount,
           ),
         );
+        // Not if the user left while this loaded.
+        if (currentChatRoomId == id) {
+          unawaited(chatRepository.markChatRead(id));
+        }
       },
     );
+  }
+
+  /// Call when the chat screen closes.
+  void leaveChat() {
+    final id = currentChatRoomId;
+    if (id != null) chatRepository.closeChat(id);
+    currentChatRoomId = null;
+  }
+
+  /// The [unreadCount]th newest message from the other participant in
+  /// [messages] (newest first), or their oldest loaded one if fewer are
+  /// loaded.
+  static String? _firstUnreadId(List<MessageEntity> messages, int unreadCount) {
+    if (unreadCount <= 0) return null;
+    String? id;
+    var seen = 0;
+    for (final message in messages) {
+      if (message.isSentByMe) continue;
+      id = message.id;
+      if (++seen == unreadCount) break;
+    }
+    return id;
   }
 
   List<MessageEntity> _unsentMessages() {
@@ -69,10 +109,9 @@ class ChatDetailCubit extends Cubit<ChatDetailState> {
     if (state is ChatDetailLoaded) {
       log('➕ Adding incoming message to list');
       final currentState = state as ChatDetailLoaded;
-      final updatedMessages = List.of(currentState.messages)..insert(0, data);
       emit(
-        ChatDetailLoaded(
-          messages: updatedMessages,
+        currentState.copyWith(
+          messages: [data, ...currentState.messages],
           isTyping: false,
           isSyncing: false,
         ),
@@ -85,13 +124,7 @@ class ChatDetailCubit extends Cubit<ChatDetailState> {
   void addOutgoingMessage(MessageEntity data) {
     final currentState = state;
     if (currentState is ChatDetailLoaded) {
-      emit(
-        ChatDetailLoaded(
-          messages: [data, ...currentState.messages],
-          isTyping: currentState.isTyping,
-          isSyncing: currentState.isSyncing,
-        ),
-      );
+      emit(currentState.copyWith(messages: [data, ...currentState.messages]));
     } else {
       log('⚠️ addOutgoingMessage ignored: State is ${state.runtimeType}');
     }
@@ -101,13 +134,7 @@ class ChatDetailCubit extends Cubit<ChatDetailState> {
     if (chatRoomId != currentChatRoomId) return;
     if (state is ChatDetailLoaded) {
       final currentState = state as ChatDetailLoaded;
-      emit(
-        ChatDetailLoaded(
-          messages: currentState.messages,
-          isTyping: isTyping,
-          isSyncing: false,
-        ),
-      );
+      emit(currentState.copyWith(isTyping: isTyping, isSyncing: false));
     }
   }
 
@@ -165,7 +192,7 @@ class ChatDetailCubit extends Cubit<ChatDetailState> {
     if (currentState is! ChatDetailLoaded) return;
 
     emit(
-      ChatDetailLoaded(
+      currentState.copyWith(
         messages: [
           for (final message in currentState.messages)
             message.id == messageId
@@ -175,8 +202,6 @@ class ChatDetailCubit extends Cubit<ChatDetailState> {
                   )
                 : message,
         ],
-        isTyping: currentState.isTyping,
-        isSyncing: currentState.isSyncing,
       ),
     );
   }

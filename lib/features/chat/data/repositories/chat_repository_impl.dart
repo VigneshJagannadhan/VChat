@@ -31,13 +31,23 @@ class ChatRepositoryImpl extends ChatRepository {
     required this.chatSocketDataSource,
     required this.storageService,
   }) {
-    _incomingSubscription = chatSocketDataSource.incomingMessages.listen(
-      _applyMessage,
-    );
+    _subscriptions = [
+      chatSocketDataSource.incomingMessages.listen(_applyMessage),
+      chatSocketDataSource.chatsRead.listen(_clearUnread),
+    ];
   }
 
-  late final StreamSubscription<MessageModel> _incomingSubscription;
+  late final List<StreamSubscription<Object?>> _subscriptions;
   final _chatUpdates = StreamController<ChatEntity>.broadcast();
+  final _chatReads = StreamController<String>.broadcast();
+
+  /// The chat on screen. Its incoming messages are never counted unread.
+  String? _openChatId;
+
+  /// Whether [_openChatId] has been marked read since it opened. Until
+  /// then, arriving messages are left unread on the server so the first
+  /// load can still tell where the unread messages start.
+  bool _readOnArrival = false;
 
   String get _currentUserId => storageService.fetchUserId() ?? '';
 
@@ -74,13 +84,24 @@ class ChatRepositoryImpl extends ChatRepository {
   Stream<ChatEntity> watchChatUpdates() => _chatUpdates.stream;
 
   @override
+  Stream<String> watchChatReads() => _chatReads.stream;
+
+  @override
   Stream<void> watchReconnects() => chatSocketDataSource.connected;
 
   /// Makes [message] its chat's last message in the cached list, moving
   /// the chat to the top (adding it if it's new), then emits the chat.
+  /// A message from someone else adds to the unread count, unless its chat
+  /// is open.
   Future<void> _applyMessage(MessageModel message) async {
     final chatId = message.chat?.id;
     if (chatId == null) return;
+
+    final isOpen = chatId == _openChatId;
+    final countsAsUnread = message.sender?.id != _currentUserId && !isOpen;
+    if (isOpen && _readOnArrival && message.sender?.id != _currentUserId) {
+      unawaited(_markReadOnServer(chatId));
+    }
 
     // Built from the message itself: the payload's chat.lastMessage is
     // read before the server updates it, so it's the previous message.
@@ -109,6 +130,7 @@ class ChatRepositoryImpl extends ChatRepository {
       updatedAt: message.createdAt ?? existing.updatedAt,
       v: existing.v,
       lastMessage: lastMessage,
+      unreadCount: (existing.unreadCount ?? 0) + (countsAsUnread ? 1 : 0),
     );
 
     // With no cache yet, the next sync fills it.
@@ -133,9 +155,56 @@ class ChatRepositoryImpl extends ChatRepository {
     _chatUpdates.add(updated.toEntity(userId: _currentUserId));
   }
 
+  /// ---------------------- UNREAD ----------------------
+  @override
+  void openChat(String chatId) {
+    _openChatId = chatId;
+    _readOnArrival = false;
+  }
+
+  @override
+  void closeChat(String chatId) {
+    if (_openChatId != chatId) return;
+    _openChatId = null;
+    _readOnArrival = false;
+  }
+
+  @override
+  Future<void> markChatRead(String chatId) async {
+    if (chatId == _openChatId) _readOnArrival = true;
+    await _clearUnread(chatId);
+    await _markReadOnServer(chatId);
+  }
+
+  /// A failure only logs: the server keeps the messages unread, so the
+  /// next chat list sync shows the count again.
+  Future<void> _markReadOnServer(String chatId) async {
+    final result = await chatRemoteDataSource.markChatRead(chatId: chatId);
+    result.mapLeft((failure) => log('❌ Mark read failed: ${failure.message}'));
+  }
+
+  /// Sets [chatId]'s cached unread count to 0, then emits it. Emits even
+  /// when it isn't cached, since search results on screen aren't.
+  Future<void> _clearUnread(String chatId) async {
+    final cached = chatLocalDataSource.getChatList().toNullable();
+    final chat = cached?.chats?.where((c) => c.id == chatId).firstOrNull;
+    if (cached != null && chat != null && (chat.unreadCount ?? 0) > 0) {
+      chat.unreadCount = 0;
+      try {
+        await chatLocalDataSource.saveChatList(cached);
+      } catch (e) {
+        log('❌ Failed to cache chat read: $e');
+      }
+    }
+    if (!_chatReads.isClosed) _chatReads.add(chatId);
+  }
+
   Future<void> dispose() async {
-    await _incomingSubscription.cancel();
+    for (final subscription in _subscriptions) {
+      await subscription.cancel();
+    }
     await _chatUpdates.close();
+    await _chatReads.close();
   }
 
   /// ---------------------- CHAT DETAIL ----------------------

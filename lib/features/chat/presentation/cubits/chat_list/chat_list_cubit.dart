@@ -11,6 +11,7 @@ class ChatCubit extends Cubit<ChatListState> {
   ChatCubit({required this.chatRepository}) : super(ChatListInitial()) {
     _subscriptions = [
       chatRepository.watchChatUpdates().listen(_onChatUpdated),
+      chatRepository.watchChatReads().listen(_onChatRead),
       chatRepository.watchReconnects().listen((_) => _onReconnected()),
     ];
   }
@@ -80,6 +81,22 @@ class ChatCubit extends Cubit<ChatListState> {
         chats: [
           if (chat.matchesSearch(_search)) chat,
           ...current.chats.where((c) => c.id != chat.id),
+        ],
+      ),
+    );
+  }
+
+  /// Clears [chatId]'s unread badge, keeping its place in the list.
+  void _onChatRead(String chatId) {
+    final current = state;
+    if (current is! ChatListLoaded) return;
+
+    emit(
+      ChatListLoaded(
+        isSyncing: current.isSyncing,
+        chats: [
+          for (final chat in current.chats)
+            chat.id == chatId ? chat.copyWith(unreadCount: 0) : chat,
         ],
       ),
     );

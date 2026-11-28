@@ -38,60 +38,60 @@ class _ChatViewBottomNavState extends State<ChatViewBottomNav> {
 
   @override
   Widget build(BuildContext context) {
-    return BottomAppBar(
-      height: null,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.sm,
-      ),
-      child: ValueListenableBuilder(
-        valueListenable: _hasText,
-        builder: (context, hasText, child) {
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                child: AppTextField(
-                  controller: widget.messageController,
-                  hint: AppLocalizations.of(context)!.messageHint,
-                  keyboardType: TextInputType.multiline,
-                  textCapitalization: TextCapitalization.sentences,
-                  minLines: 1,
-                  maxLines: 5,
-                  autovalidateMode: AutovalidateMode.disabled,
-                  onChanged: _onChanged,
+    // No bar background: the composer sits directly on the scaffold.
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        child: ValueListenableBuilder(
+          valueListenable: _hasText,
+          builder: (context, hasText, child) {
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: AppTextField(
+                    controller: widget.messageController,
+                    hint: AppLocalizations.of(context)!.messageHint,
+                    keyboardType: TextInputType.multiline,
+                    textCapitalization: TextCapitalization.sentences,
+                    minLines: 1,
+                    maxLines: 5,
+                    autovalidateMode: AutovalidateMode.disabled,
+                    onChanged: _onChanged,
+                  ),
                 ),
-              ),
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 100),
-                transitionBuilder: (child, animation) => SizeTransition(
-                  sizeFactor: animation,
-                  axis: Axis.horizontal,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: child,
-                ),
-                // Send only once the chat has loaded, so the message has a
-                // list to appear in.
-                child:
-                    hasText &&
-                        context.select<ChatDetailCubit, bool>(
-                          (cubit) => cubit.canSend,
-                        )
-                    // Counts as part of the text field, so tapping send
-                    // doesn't dismiss the keyboard.
-                    ? TextFieldTapRegion(
-                        child: Padding(
-                          padding: const EdgeInsetsDirectional.only(
-                            start: AppSpacing.sm,
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 100),
+                  transitionBuilder: (child, animation) => SizeTransition(
+                    sizeFactor: animation,
+                    axis: Axis.horizontal,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: child,
+                  ),
+                  // Send only once the chat has loaded, so the message has a
+                  // list to appear in.
+                  child:
+                      hasText &&
+                          context.select<ChatDetailCubit, bool>(
+                            (cubit) => cubit.canSend,
+                          )
+                      // Counts as part of the text field, so tapping send
+                      // doesn't dismiss the keyboard.
+                      ? TextFieldTapRegion(
+                          child: Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                              start: AppSpacing.sm,
+                            ),
+                            child: SendMessageButton(onTap: _sendMessage),
                           ),
-                          child: SendMessageButton(onTap: _sendMessage),
-                        ),
-                      )
-                    : const SizedBox.shrink(),
-              ),
-            ],
-          );
-        },
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

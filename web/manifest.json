@@ -1,11 +1,11 @@
 {
-    "name": "vignesh_project_01",
-    "short_name": "vignesh_project_01",
+    "name": "VChat",
+    "short_name": "VChat",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "VChat - real-time messaging app.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -98,7 +98,7 @@ class _UserProfileViewState extends State<UserProfileView> {
                   ),
                   AppButton.destructive(
                     label: l10n.logoutButtonLabel,
-                    onPressed: () => context.read<AuthCubit>().logout(context),
+                    onPressed: () => context.read<AuthCubit>().logout(),
                   ),
                 ],
               ),

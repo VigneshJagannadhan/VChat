@@ -6,12 +6,16 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:vignesh_project_01/core/di/cubits.dart';
 import 'package:vignesh_project_01/core/di/locator.dart';
 import 'package:vignesh_project_01/core/helpers/firebase_background_handler.dart';
+import 'package:vignesh_project_01/core/routes/app_keys.dart';
 import 'package:vignesh_project_01/core/routes/app_routes.dart';
 import 'package:vignesh_project_01/core/services/hive_service.dart';
 import 'package:vignesh_project_01/core/services/push_notification_service.dart';
 import 'package:vignesh_project_01/core/services/socket_service.dart';
 import 'package:vignesh_project_01/core/services/storage_service.dart';
 import 'package:vignesh_project_01/core/themes/app_theme.dart';
+import 'package:vignesh_project_01/features/auth/presentation/cubits/auth/auth_cubit.dart';
+import 'package:vignesh_project_01/features/auth/presentation/cubits/auth/auth_states.dart';
+import 'package:vignesh_project_01/features/auth/presentation/views/auth_view.dart';
 import 'package:vignesh_project_01/firebase_options.dart';
 import 'package:vignesh_project_01/l10n/app_localizations.dart';
 import 'package:vignesh_project_01/shared/presentation/cubits/locale/locale_cubit.dart';
@@ -45,17 +49,32 @@ class _VChatState extends State<VChat> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: cubits,
-      child: BlocBuilder<LocaleCubit, LocaleState>(
-        builder: (context, state) {
-          return MaterialApp(
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            debugShowCheckedModeBanner: false,
-            locale: state.locale,
-            theme: AppTheme.dark,
-            onGenerateRoute: onGenerateRoute,
-          );
+      child: BlocListener<AuthCubit, AuthState>(
+        listener: (context, state) {
+          // The only place logout navigates, for manual logout and an
+          // expired session alike. Clearing the stack stops Back from
+          // returning to a signed-in screen.
+          if (state case LoggedOut(:final reason)) {
+            navigatorKey.currentState?.pushNamedAndRemoveUntil(
+              AuthView.route,
+              (_) => false,
+              arguments: reason,
+            );
+          }
         },
+        child: BlocBuilder<LocaleCubit, LocaleState>(
+          builder: (context, state) {
+            return MaterialApp(
+              navigatorKey: navigatorKey,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              debugShowCheckedModeBanner: false,
+              locale: state.locale,
+              theme: AppTheme.dark,
+              onGenerateRoute: onGenerateRoute,
+            );
+          },
+        ),
       ),
     );
   }

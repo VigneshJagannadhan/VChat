@@ -10,13 +10,19 @@ Found on 2026-11-16 while investigating "home screen loads indefinitely / new ch
 | 4 | Previous user's screen state survives logout | App - State | Medium | Open |
 | 5 | Splash chat preload overwrites itself | App - Chat | Medium | Open |
 | 6 | Chat list request can hang forever on the server | Backend - Chat | High | Open |
-| 7 | Expired or invalid session does not log the user out | App - Auth | High | Open |
+| 7 | Expired or invalid session does not log the user out | App - Auth | High | Fixed in `feat/logout-on-session-expiry` |
 | 8 | FCM token save and remove always report success | App - Push | Medium | Open |
 | 9 | Malformed success response escapes error handling | App - Data | Medium | Open |
 | 10 | Passwords are written to device logs in release builds | App - Security | High | Open |
 | 11 | Template widget test always fails | App - Tests | Low | Open |
+| 12 | Socket stays connected after logout on a cold start | App - Realtime | High | Open |
+| 13 | Device keeps receiving pushes after the session expires | Backend - Push | Medium | Open |
+| 14 | Failed screen's error briefly shows before session-expiry logout | App - UI | Low | Open |
+| 15 | Access token is saved as the refresh token | App - Auth | Low | Open |
 
 Items 7-11 found on 2026-11-28 while adding backend error code handling (`feat/api-error-codes`).
+
+Items 12-15 found on 2026-11-28 while adding session expiry logout (`feat/logout-on-session-expiry`).
 
 ---
 
@@ -156,7 +162,7 @@ In `fetchChats` (`src/controllers/chatController.ts`), `Chat.find(...).then(...)
 
 ## 7. Expired or invalid session does not log the user out
 
-**Type:** Bug | **Severity:** High | **Status:** Open
+**Type:** Bug | **Severity:** High | **Status:** Fixed in `feat/logout-on-session-expiry`
 
 **Description**
 When the backend rejects the session (`AUTH_TOKEN_EXPIRED`, `AUTH_TOKEN_INVALID`, `AUTH_TOKEN_MISSING`, `AUTH_USER_NOT_FOUND`), the app shows the error message but keeps the user on the current screen. Every following request fails the same way until the user logs out manually.
@@ -171,6 +177,9 @@ When the backend rejects the session (`AUTH_TOKEN_EXPIRED`, `AUTH_TOKEN_INVALID`
 
 **Suggested Fix**
 One Dio interceptor that detects these codes, runs the existing logout path once, and sends the user to login with the back stack cleared.
+
+**Fix Applied**
+`SessionExpiryInterceptor` reports the session as ended once per token (login and register excluded). `AuthCubit` listens through `SessionEvents` and runs the existing `logout`, which now emits `LoggedOut`. One listener in `main.dart` navigates to login with the back stack cleared, for manual logout too. The login screen shows the reason once.
 
 **Acceptance Criteria**
 - Any request failing with one of these codes logs the user out once and shows the reason on the login screen.
@@ -238,6 +247,80 @@ Delete it, or replace it with a real app smoke test.
 
 **Acceptance Criteria**
 - `flutter test` passes on `master`.
+
+---
+
+## 12. Socket stays connected after logout on a cold start
+
+**Type:** Bug | **Severity:** High | **Status:** Open
+
+**Description**
+If the app starts with a saved session, logging out (manually or because the session expired) leaves the socket connected as the previous user. It keeps receiving that user's realtime events.
+
+**Steps to Reproduce**
+1. Log in, then kill and reopen the app (the session is restored from storage).
+2. Log out.
+3. Send a message to the old account from another device. The socket logs show it arriving.
+
+**Root Cause**
+`AuthCubit.logout` disconnects the socket only through `lifecycleHelper?.dispose()`. `lifecycleHelper` is created in `_startSession`, which runs on login or register, not when `main()` restores a saved session and calls `SocketService.connect()`. On a cold start it is null, so nothing disconnects. The app also stops reconnecting on resume in that case, for the same reason.
+
+**Suggested Fix**
+Call `socketService.disconnect()` directly in `logout`, and start the lifecycle observer whenever a session exists (login or restored), not only on login.
+
+**Acceptance Criteria**
+- After logout, no socket connection remains, whether the session started from login or from a restored session.
+
+---
+
+## 13. Device keeps receiving pushes after the session expires
+
+**Type:** Bug | **Severity:** Medium | **Status:** Open | **Repo:** VChat-backend (app change optional)
+
+**Description**
+When the backend ends a session (expired or invalid token), the app logs out without removing the device's FCM token on the server, because that request would be rejected with the same token. The device keeps receiving push notifications for the logged-out account until someone logs in on it again.
+
+**Root Cause**
+`DELETE user/fcm-token` needs a valid session, so it can't run once the session is rejected. The app skips it in that case (`AuthCubit.logout(reason: ...)`).
+
+**Suggested Fix**
+Backend: when a user registers an FCM token, remove that token from every other user, and stop sending to tokens of users whose sessions are rejected. Optional app side: stop showing notifications locally while logged out.
+
+**Acceptance Criteria**
+- After a session expires on a device, that device receives no push notifications for the old account.
+
+---
+
+## 14. Failed screen's error briefly shows before session-expiry logout
+
+**Type:** Bug | **Severity:** Low | **Status:** Open
+
+**Description**
+When a request fails because the session expired, the screen that made it can briefly show its own error (snackbar or error view) before the app navigates to login. The login screen then clears it and shows the session message once.
+
+**Root Cause**
+`SessionExpiryInterceptor` passes the error on, so the calling cubit still emits its failure state while logout runs.
+
+**Suggested Fix**
+Have screens ignore failures whose code is in `SessionExpiryInterceptor.sessionEndingCodes`, for example inside `showGeneralSnackbar` and `AppErrorView`.
+
+**Acceptance Criteria**
+- On session expiry, the only message the user sees is the one on the login screen.
+
+---
+
+## 15. Access token is saved as the refresh token
+
+**Type:** Bug | **Severity:** Low | **Status:** Open
+
+**Description**
+`AuthCubit._startSession` calls `storageService.saveRefreshToken(token: token)` with the access token. The backend has no refresh endpoint and nothing reads this value, so it is a second copy of the access token in storage.
+
+**Suggested Fix**
+Remove the call (and the refresh token storage) until the backend supports refresh.
+
+**Acceptance Criteria**
+- Only the access token is stored after login.
 
 ---
 

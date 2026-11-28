@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
 import 'package:vignesh_project_01/core/routes/app_args.dart';
 import 'package:vignesh_project_01/features/auth/presentation/views/auth_view.dart';
 import 'package:vignesh_project_01/features/auth/presentation/views/unknown_rouet_view.dart';
@@ -16,7 +17,10 @@ Route<dynamic> onGenerateRoute(RouteSettings settings) {
 
     /// AUTH SCREEN
     case AuthView.route:
-      return MaterialPageRoute(builder: (context) => const AuthView());
+      return MaterialPageRoute(
+        builder: (context) =>
+            AuthView(sessionEndReason: settings.arguments as ApiErrorCode?),
+      );
 
     /// CHAT LIST SCREEN / HOME SCREEN
     case ChatListView.route:

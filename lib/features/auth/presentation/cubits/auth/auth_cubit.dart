@@ -1,15 +1,15 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:vignesh_project_01/core/di/locator.dart';
+import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
 import 'package:vignesh_project_01/core/exceptions/failure.dart';
 import 'package:vignesh_project_01/core/helpers/app_lifecycle_helper.dart';
-import 'package:vignesh_project_01/core/helpers/navigation_helper.dart';
 import 'package:vignesh_project_01/core/services/hive_service.dart';
 import 'package:vignesh_project_01/core/services/push_notification_service.dart';
+import 'package:vignesh_project_01/core/services/session_events.dart';
 import 'package:vignesh_project_01/core/services/socket_service.dart';
 import 'package:vignesh_project_01/core/services/storage_service.dart';
 import 'package:vignesh_project_01/features/auth/data/models/auth/auth_model.dart';
@@ -17,7 +17,6 @@ import 'package:vignesh_project_01/features/auth/domain/repositories/auth_reposi
 import 'package:vignesh_project_01/features/auth/presentation/cubits/auth/auth_states.dart';
 import 'package:vignesh_project_01/shared/domain/repositories/fcm_repository.dart';
 import 'package:vignesh_project_01/shared/others/providers/token_provider.dart';
-import 'package:vignesh_project_01/shared/presentation/views/splash_view.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final AuthRepository authRepository;
@@ -35,9 +34,17 @@ class AuthCubit extends Cubit<AuthState> {
     required this.hiveService,
     required this.socketService,
     required this.tokenProvider,
-  }) : super(AuthInitial());
+    required SessionEvents sessionEvents,
+  }) : super(AuthInitial()) {
+    _sessionExpiredSubscription = sessionEvents.expired.listen(
+      (code) => logout(reason: code),
+    );
+  }
 
   FcmRepository fcmRepository;
+
+  late final StreamSubscription<ApiErrorCode> _sessionExpiredSubscription;
+  bool _isLoggingOut = false;
 
   /// Persists the session and starts realtime services. The access token is
   /// stored before anything else so every request after this is authenticated.
@@ -104,18 +111,29 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
-  Future<void> logout(BuildContext context) async {
-    emit(AuthLoading());
-    await fcmRepository.removeToken();
-    await storageService.clearAll();
-    tokenProvider.clear();
-    await hiveService.clearAll();
-    lifecycleHelper?.dispose();
-    emit(AuthInitial());
-    if (!context.mounted) return;
-    NavigationHelper.pushReplacementNamed(
-      context: context,
-      route: SplashView.route,
-    );
+  /// Clears the session and emits [LoggedOut], which the app root turns
+  /// into navigation to login. [reason] is set when the backend ended the
+  /// session, and is shown on the login screen.
+  Future<void> logout({ApiErrorCode? reason}) async {
+    if (_isLoggingOut) return;
+    _isLoggingOut = true;
+    try {
+      emit(AuthLoading());
+      // The backend already rejected the token, so this call would fail.
+      if (reason == null) await fcmRepository.removeToken();
+      await storageService.clearAll();
+      tokenProvider.clear();
+      await hiveService.clearAll();
+      lifecycleHelper?.dispose();
+      emit(LoggedOut(reason: reason));
+    } finally {
+      _isLoggingOut = false;
+    }
+  }
+
+  @override
+  Future<void> close() async {
+    await _sessionExpiredSubscription.cancel();
+    return super.close();
   }
 }

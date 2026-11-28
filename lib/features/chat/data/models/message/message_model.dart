@@ -38,9 +38,9 @@ class MessageModel {
 
   Map<String, dynamic> toJson() => _$MessageModelToJson(this);
 
-  MessageEntity toEntity({required bool isFromApi}) {
-    StorageService storageService = locator<StorageService>();
-    var myId = storageService.fetchUserId();
+  /// [myId] defaults to the logged-in user from [StorageService].
+  MessageEntity toEntity({required bool isFromApi, String? myId}) {
+    myId ??= locator<StorageService>().fetchUserId();
     if (myId == null) {
       /// We need to log out the user
     }

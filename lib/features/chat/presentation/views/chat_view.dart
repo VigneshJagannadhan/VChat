@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -31,9 +32,7 @@ class _ChatViewState extends State<ChatView> {
   ChatDetailCubit? _chatDetailCubit;
   SocketService socketService = locator<SocketService>();
 
-  void Function()? _messageListenerResult;
-  void Function()? _typingListenerResult;
-  void Function()? _stopTypingListenerResult;
+  final List<StreamSubscription<Object?>> _socketSubscriptions = [];
 
   @override
   void initState() {
@@ -44,22 +43,24 @@ class _ChatViewState extends State<ChatView> {
 
     _chatDetailCubit?.currentChatRoomId = widget.chatId;
 
-    _messageListenerResult = socketService.onMessageReceived((data) {
-      try {
-        final entity = MessageModel.fromJson(data).toEntity(isFromApi: true);
-        _chatDetailCubit?.addIncomingMessage(entity);
-      } catch (e, stack) {
-        log('❌ Error processing message: $e\n$stack');
-      }
-    });
-
-    _typingListenerResult = socketService.onTyping((data) {
-      _chatDetailCubit?.typingStatus(isTyping: true, chatRoomId: data ?? '');
-    });
-
-    _stopTypingListenerResult = socketService.onStopTyping((data) {
-      _chatDetailCubit?.typingStatus(isTyping: false, chatRoomId: data ?? '');
-    });
+    _socketSubscriptions.addAll([
+      socketService.messages.listen((data) {
+        try {
+          final entity = MessageModel.fromJson(data).toEntity(isFromApi: true);
+          _chatDetailCubit?.addIncomingMessage(entity);
+        } catch (e, stack) {
+          log('❌ Error processing message: $e\n$stack');
+        }
+      }),
+      socketService.typingStarted.listen(
+        (chatId) =>
+            _chatDetailCubit?.typingStatus(isTyping: true, chatRoomId: chatId),
+      ),
+      socketService.typingStopped.listen(
+        (chatId) =>
+            _chatDetailCubit?.typingStatus(isTyping: false, chatRoomId: chatId),
+      ),
+    ]);
 
     WidgetsBinding.instance.addPostFrameCallback((v) async {
       if (widget.chatId != null) {
@@ -71,9 +72,9 @@ class _ChatViewState extends State<ChatView> {
   @override
   void dispose() {
     _messageController.dispose();
-    _messageListenerResult?.call();
-    _typingListenerResult?.call();
-    _stopTypingListenerResult?.call();
+    for (final subscription in _socketSubscriptions) {
+      subscription.cancel();
+    }
     socketService.leaveChat(widget.chatId ?? '');
     super.dispose();
   }

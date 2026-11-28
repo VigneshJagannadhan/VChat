@@ -7,6 +7,7 @@ import 'package:vignesh_project_01/core/services/storage_service.dart';
 import 'package:vignesh_project_01/features/chat/data/data_sources/chat_data_sources/chat_data_source.dart';
 import 'package:vignesh_project_01/features/chat/data/models/chat/chat_model.dart';
 import 'package:vignesh_project_01/features/chat/data/models/chat_response/chat_response_model.dart';
+import 'package:vignesh_project_01/features/chat/data/models/message/message_model.dart';
 import 'package:vignesh_project_01/features/chat/data/models/participant/participant_model.dart';
 import 'package:vignesh_project_01/features/chat/data/repositories/chat_repository_impl.dart';
 import 'package:vignesh_project_01/features/chat/domain/entities/chat_entity.dart';
@@ -50,6 +51,11 @@ class _FakeRemote extends Fake implements ChatRemoteDataSource {
   }
 }
 
+class _FakeSocket extends Fake implements ChatSocketDataSource {
+  @override
+  Stream<MessageModel> get incomingMessages => const Stream.empty();
+}
+
 class _FakeStorage extends Fake implements StorageService {
   @override
   String? fetchUserId() => 'me';
@@ -71,6 +77,12 @@ class _FakeRepo extends Fake implements ChatRepository {
   @override
   Future<Either<Failure, ChatResponseEntity>> syncChatList({String? search}) =>
       (syncs[search] = Completer()).future;
+
+  @override
+  Stream<ChatEntity> watchChatUpdates() => const Stream.empty();
+
+  @override
+  Stream<void> watchReconnects() => const Stream.empty();
 }
 
 List<String?> _ids(ChatCubit c) =>
@@ -88,6 +100,7 @@ void main() {
       repo = ChatRepositoryImpl(
         chatRemoteDataSource: remote,
         chatLocalDataSource: local,
+        chatSocketDataSource: _FakeSocket(),
         storageService: _FakeStorage(),
       );
     });

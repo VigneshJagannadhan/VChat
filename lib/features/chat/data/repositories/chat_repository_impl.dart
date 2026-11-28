@@ -1,23 +1,43 @@
+import 'dart:async';
+import 'dart:developer';
+
 import 'package:fpdart/fpdart.dart';
 import 'package:vignesh_project_01/core/exceptions/failure.dart';
 import 'package:vignesh_project_01/core/services/storage_service.dart';
 import 'package:vignesh_project_01/features/chat/data/data_sources/chat_data_sources/chat_data_source.dart';
+import 'package:vignesh_project_01/features/chat/data/models/chat/chat_model.dart';
 import 'package:vignesh_project_01/features/chat/data/models/chat_response/chat_response_model.dart';
+import 'package:vignesh_project_01/features/chat/data/models/last_message/last_message_model.dart';
+import 'package:vignesh_project_01/features/chat/data/models/message/message_model.dart';
+import 'package:vignesh_project_01/features/chat/data/models/sender/sender_model.dart';
 import 'package:vignesh_project_01/features/chat/domain/entities/chat_detail_entity.dart';
 import 'package:vignesh_project_01/features/chat/domain/entities/chat_entity.dart';
 import 'package:vignesh_project_01/features/chat/domain/entities/chat_response_entity.dart';
+import 'package:vignesh_project_01/features/chat/domain/entities/message_entity.dart';
 import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
 
 class ChatRepositoryImpl extends ChatRepository {
   ChatRemoteDataSource chatRemoteDataSource;
   ChatLocalDataSource chatLocalDataSource;
+  ChatSocketDataSource chatSocketDataSource;
   StorageService storageService;
 
+  /// Listens to incoming messages for its whole lifetime, so the cache
+  /// stays current even while no screen is watching. Register as a
+  /// singleton: every instance would apply each message again.
   ChatRepositoryImpl({
     required this.chatRemoteDataSource,
     required this.chatLocalDataSource,
+    required this.chatSocketDataSource,
     required this.storageService,
-  });
+  }) {
+    _incomingSubscription = chatSocketDataSource.incomingMessages.listen(
+      _applyMessage,
+    );
+  }
+
+  late final StreamSubscription<MessageModel> _incomingSubscription;
+  final _chatUpdates = StreamController<ChatEntity>.broadcast();
 
   String get _currentUserId => storageService.fetchUserId() ?? '';
 
@@ -27,15 +47,8 @@ class ChatRepositoryImpl extends ChatRepository {
     var result = chatLocalDataSource.getChatList();
     return result.fold((failure) => Left(failure), (response) {
       final entity = response.toEntity(userId: _currentUserId);
-      final query = search?.trim().toLowerCase() ?? '';
-      if (query.isEmpty) return Right(entity);
-
-      // Same match as the backend: other participant's name contains query.
       entity.chats = entity.chats
-          ?.where(
-            (chat) => (chat.participant?.username?.toLowerCase() ?? '')
-                .contains(query),
-          )
+          ?.where((chat) => chat.matchesSearch(search))
           .toList();
       return Right(entity);
     });
@@ -54,6 +67,75 @@ class ChatRepositoryImpl extends ChatRepository {
       if (query.isEmpty) await chatLocalDataSource.saveChatList(response);
       return Right(response.toEntity(userId: _currentUserId));
     });
+  }
+
+  /// ---------------------- LIVE UPDATES ----------------------
+  @override
+  Stream<ChatEntity> watchChatUpdates() => _chatUpdates.stream;
+
+  @override
+  Stream<void> watchReconnects() => chatSocketDataSource.connected;
+
+  /// Makes [message] its chat's last message in the cached list, moving
+  /// the chat to the top (adding it if it's new), then emits the chat.
+  Future<void> _applyMessage(MessageModel message) async {
+    final chatId = message.chat?.id;
+    if (chatId == null) return;
+
+    // Built from the message itself: the payload's chat.lastMessage is
+    // read before the server updates it, so it's the previous message.
+    final lastMessage = LastMessageModel(
+      id: message.id,
+      sender: SenderModel(
+        id: message.sender?.id,
+        username: message.sender?.username,
+        email: message.sender?.email,
+      ),
+      content: message.content,
+      chat: chatId,
+      createdAt: message.createdAt,
+      updatedAt: message.updatedAt,
+    );
+
+    final cached = chatLocalDataSource.getChatList().toNullable();
+    final others = [...?cached?.chats];
+    final index = others.indexWhere((chat) => chat.id == chatId);
+    final existing = index == -1 ? message.chat! : others.removeAt(index);
+
+    final updated = ChatModel(
+      id: chatId,
+      participants: existing.participants,
+      createdAt: existing.createdAt,
+      updatedAt: message.createdAt ?? existing.updatedAt,
+      v: existing.v,
+      lastMessage: lastMessage,
+    );
+
+    // With no cache yet, the next sync fills it.
+    if (cached != null) {
+      try {
+        await chatLocalDataSource.saveChatList(
+          ChatResponseModel(
+            chats: [updated, ...others],
+            page: cached.page,
+            pages: cached.pages,
+            total: index == -1 && cached.total != null
+                ? cached.total! + 1
+                : cached.total,
+          ),
+        );
+      } catch (e) {
+        log('❌ Failed to cache chat update: $e');
+      }
+    }
+
+    if (_chatUpdates.isClosed) return;
+    _chatUpdates.add(updated.toEntity(userId: _currentUserId));
+  }
+
+  Future<void> dispose() async {
+    await _incomingSubscription.cancel();
+    await _chatUpdates.close();
   }
 
   /// ---------------------- CHAT DETAIL ----------------------
@@ -95,7 +177,7 @@ class ChatRepositoryImpl extends ChatRepository {
   ///  ---------------------- SEND A MESSAGE ----------------------
 
   @override
-  Future<Either<Failure, ChatResponseModel>> sendMessage({
+  Future<Either<Failure, MessageEntity>> sendMessage({
     required String userId,
     required String content,
   }) async {
@@ -103,6 +185,11 @@ class ChatRepositoryImpl extends ChatRepository {
       userId: userId,
       content: content,
     );
-    return result.map((response) => response);
+    return result.fold((failure) async => Left(failure), (message) async {
+      // The server only notifies the other participants, so my own chat
+      // list is updated here.
+      await _applyMessage(message);
+      return Right(message.toEntity(isFromApi: true, myId: _currentUserId));
+    });
   }
 }

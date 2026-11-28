@@ -18,4 +18,12 @@ class ChatEntity extends Equatable {
   String get lastMessageContent => lastMessage?.content ?? '';
 
   String get lastMessageTime => lastMessage?.createdAt?.messageFormat() ?? '';
+
+  /// Same match as the backend search: the other participant's username
+  /// contains [query], case-insensitive. A blank query matches everything.
+  bool matchesSearch(String? query) {
+    final q = query?.trim().toLowerCase() ?? '';
+    if (q.isEmpty) return true;
+    return (participant?.username?.toLowerCase() ?? '').contains(q);
+  }
 }

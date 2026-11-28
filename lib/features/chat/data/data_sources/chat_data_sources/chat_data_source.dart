@@ -3,6 +3,7 @@ import 'package:vignesh_project_01/core/exceptions/failure.dart';
 import 'package:vignesh_project_01/features/chat/data/models/chat/chat_model.dart';
 import 'package:vignesh_project_01/features/chat/data/models/chat_detail/chat_detail_response_model.dart';
 import 'package:vignesh_project_01/features/chat/data/models/chat_response/chat_response_model.dart';
+import 'package:vignesh_project_01/features/chat/data/models/message/message_model.dart';
 
 abstract class ChatRemoteDataSource {
   /// ---------------------- CHAT LIST ----------------------
@@ -17,7 +18,7 @@ abstract class ChatRemoteDataSource {
   });
 
   /// ---------------------- SEND MESSAGE ----------------------
-  Future<Either<Failure, ChatResponseModel>> sendMessage({
+  Future<Either<Failure, MessageModel>> sendMessage({
     required String userId,
     required String content,
   });
@@ -34,4 +35,13 @@ abstract class ChatLocalDataSource {
     required String id,
     required ChatDetailResponseModel chatDetailResponseModel,
   });
+}
+
+abstract class ChatSocketDataSource {
+  /// Messages from other users, as they arrive.
+  Stream<MessageModel> get incomingMessages;
+
+  /// Fires on every (re)connect. Messages sent while disconnected are not
+  /// replayed.
+  Stream<void> get connected;
 }

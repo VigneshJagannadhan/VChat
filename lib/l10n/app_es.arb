@@ -37,6 +37,8 @@
   "unknownRouteMessage": "Página no encontrada",
   "loginTitle": "Iniciar sesión",
   "registerTitle": "Registrarse",
+  "registerSuccessTitle": "Registro exitoso",
+  "goToHomeButtonLabel": "Ir a la pantalla de inicio",
   "passwordLabel": "Contraseña",
   "noAccountPrompt": "¿No tienes una cuenta?",
   "haveAccountPrompt": "¿Ya tienes una cuenta?",

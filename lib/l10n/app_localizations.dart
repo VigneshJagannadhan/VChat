@@ -320,6 +320,18 @@ abstract class AppLocalizations {
   /// **'Register'**
   String get registerTitle;
 
+  /// No description provided for @registerSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully registered'**
+  String get registerSuccessTitle;
+
+  /// No description provided for @goToHomeButtonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Home screen'**
+  String get goToHomeButtonLabel;
+
   /// No description provided for @passwordLabel.
   ///
   /// In en, this message translates to:

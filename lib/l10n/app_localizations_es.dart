@@ -121,6 +121,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get registerTitle => 'Registrarse';
 
   @override
+  String get registerSuccessTitle => 'Registro exitoso';
+
+  @override
+  String get goToHomeButtonLabel => 'Ir a la pantalla de inicio';
+
+  @override
   String get passwordLabel => 'Contraseña';
 
   @override

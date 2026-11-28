@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/extensions/theme_extensions.dart';
-import 'package:vignesh_project_01/core/themes/app_dimens.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/label_text.dart';
+import 'package:vchat/core/extensions/theme_extensions.dart';
+import 'package:vchat/core/themes/app_dimens.dart';
+import 'package:vchat/l10n/app_localizations.dart';
+import 'package:vchat/shared/presentation/widgets/text/label_text.dart';
 
 class TypingMessageBubble extends StatelessWidget {
   const TypingMessageBubble({super.key});

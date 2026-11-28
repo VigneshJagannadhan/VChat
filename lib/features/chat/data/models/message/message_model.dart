@@ -1,10 +1,10 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:vignesh_project_01/core/di/locator.dart';
-import 'package:vignesh_project_01/core/services/storage_service.dart';
-import 'package:vignesh_project_01/core/utils/enums.dart';
-import 'package:vignesh_project_01/features/chat/data/models/chat/chat_model.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/message_entity.dart';
-import 'package:vignesh_project_01/features/user/data/models/user/user_model.dart';
+import 'package:vchat/core/di/locator.dart';
+import 'package:vchat/core/services/storage_service.dart';
+import 'package:vchat/core/utils/enums.dart';
+import 'package:vchat/features/chat/data/models/chat/chat_model.dart';
+import 'package:vchat/features/chat/domain/entities/message_entity.dart';
+import 'package:vchat/features/user/data/models/user/user_model.dart';
 
 part 'message_model.g.dart';
 

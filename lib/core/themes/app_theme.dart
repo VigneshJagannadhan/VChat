@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/themes/app_colors.dart';
-import 'package:vignesh_project_01/core/themes/app_dimens.dart';
-import 'package:vignesh_project_01/core/themes/app_typography.dart';
-import 'package:vignesh_project_01/core/themes/chat_colors.dart';
+import 'package:vchat/core/themes/app_colors.dart';
+import 'package:vchat/core/themes/app_dimens.dart';
+import 'package:vchat/core/themes/app_typography.dart';
+import 'package:vchat/core/themes/chat_colors.dart';
 
 abstract final class AppTheme {
   /// Every role is set explicitly so nothing falls back to Material defaults

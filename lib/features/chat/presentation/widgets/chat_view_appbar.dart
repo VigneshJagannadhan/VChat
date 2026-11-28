@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/themes/app_dimens.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_app_bar.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/label_text.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/title_text.dart';
+import 'package:vchat/core/themes/app_dimens.dart';
+import 'package:vchat/shared/presentation/widgets/app_app_bar.dart';
+import 'package:vchat/shared/presentation/widgets/text/label_text.dart';
+import 'package:vchat/shared/presentation/widgets/text/title_text.dart';
 
 class ChatViewAppBar extends StatelessWidget implements PreferredSizeWidget {
   const ChatViewAppBar({super.key, required this.name, this.subtitle});

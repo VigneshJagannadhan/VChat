@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:vignesh_project_01/features/chat/data/models/message/message_model.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_detail_entity.dart';
+import 'package:vchat/features/chat/data/models/message/message_model.dart';
+import 'package:vchat/features/chat/domain/entities/chat_detail_entity.dart';
 
 part 'chat_detail_response_model.g.dart';
 

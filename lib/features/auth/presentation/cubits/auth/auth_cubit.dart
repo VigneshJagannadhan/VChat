@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/di/locator.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/helpers/app_lifecycle_helper.dart';
-import 'package:vignesh_project_01/core/helpers/navigation_helper.dart';
-import 'package:vignesh_project_01/core/services/hive_service.dart';
-import 'package:vignesh_project_01/core/services/push_notification_service.dart';
-import 'package:vignesh_project_01/core/services/socket_service.dart';
-import 'package:vignesh_project_01/core/services/storage_service.dart';
-import 'package:vignesh_project_01/features/auth/data/models/auth/auth_model.dart';
-import 'package:vignesh_project_01/features/auth/domain/repositories/auth_repository.dart';
-import 'package:vignesh_project_01/features/auth/presentation/cubits/auth/auth_states.dart';
-import 'package:vignesh_project_01/features/chat/presentation/views/chat_list_view.dart';
-import 'package:vignesh_project_01/shared/domain/repositories/fcm_repository.dart';
-import 'package:vignesh_project_01/shared/others/popups/general_popup.dart';
-import 'package:vignesh_project_01/shared/others/providers/token_provider.dart';
-import 'package:vignesh_project_01/shared/presentation/views/splash_view.dart';
+import 'package:vchat/core/di/locator.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/helpers/app_lifecycle_helper.dart';
+import 'package:vchat/core/helpers/navigation_helper.dart';
+import 'package:vchat/core/services/hive_service.dart';
+import 'package:vchat/core/services/push_notification_service.dart';
+import 'package:vchat/core/services/socket_service.dart';
+import 'package:vchat/core/services/storage_service.dart';
+import 'package:vchat/features/auth/data/models/auth/auth_model.dart';
+import 'package:vchat/features/auth/domain/repositories/auth_repository.dart';
+import 'package:vchat/features/auth/presentation/cubits/auth/auth_states.dart';
+import 'package:vchat/features/chat/presentation/views/chat_list_view.dart';
+import 'package:vchat/shared/domain/repositories/fcm_repository.dart';
+import 'package:vchat/shared/others/popups/general_popup.dart';
+import 'package:vchat/shared/others/providers/token_provider.dart';
+import 'package:vchat/shared/presentation/views/splash_view.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final AuthRepository authRepository;

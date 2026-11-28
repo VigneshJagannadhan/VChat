@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_list/chat_list_states.dart';
+import 'package:vchat/features/chat/domain/repositories/chat_repository.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_list/chat_list_states.dart';
 
 class ChatCubit extends Cubit<ChatListState> {
   final ChatRepository chatRepository;

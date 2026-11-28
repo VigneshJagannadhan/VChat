@@ -2,18 +2,18 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vignesh_project_01/core/di/locator.dart';
-import 'package:vignesh_project_01/core/services/socket_service.dart';
-import 'package:vignesh_project_01/features/chat/data/models/message/message_model.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_detail/chat_detail_cubit.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_detail/chat_detail_states.dart';
-import 'package:vignesh_project_01/features/chat/presentation/widgets/chat_view_appbar.dart';
-import 'package:vignesh_project_01/features/chat/presentation/widgets/chat_view_bottom_nav.dart';
-import 'package:vignesh_project_01/features/chat/presentation/widgets/chat_view_message_body.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_scaffold.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_sync_banner.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/participant_entity.dart';
+import 'package:vchat/core/di/locator.dart';
+import 'package:vchat/core/services/socket_service.dart';
+import 'package:vchat/features/chat/data/models/message/message_model.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_detail/chat_detail_cubit.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_detail/chat_detail_states.dart';
+import 'package:vchat/features/chat/presentation/widgets/chat_view_appbar.dart';
+import 'package:vchat/features/chat/presentation/widgets/chat_view_bottom_nav.dart';
+import 'package:vchat/features/chat/presentation/widgets/chat_view_message_body.dart';
+import 'package:vchat/l10n/app_localizations.dart';
+import 'package:vchat/shared/presentation/widgets/app_scaffold.dart';
+import 'package:vchat/shared/presentation/widgets/app_sync_banner.dart';
+import 'package:vchat/features/chat/domain/entities/participant_entity.dart';
 
 class ChatView extends StatefulWidget {
   static const String route = '/chat_view';

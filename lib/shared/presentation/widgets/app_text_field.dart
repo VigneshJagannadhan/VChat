@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
+import 'package:vchat/l10n/app_localizations.dart';
 
 enum _AppTextFieldKind { standard, password, search }
 

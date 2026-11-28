@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vignesh_project_01/core/di/locator.dart';
-import 'package:vignesh_project_01/core/services/socket_service.dart';
-import 'package:vignesh_project_01/core/themes/app_dimens.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_detail/chat_detail_cubit.dart';
-import 'package:vignesh_project_01/features/chat/presentation/widgets/send_message_button.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_text_field.dart';
+import 'package:vchat/core/di/locator.dart';
+import 'package:vchat/core/services/socket_service.dart';
+import 'package:vchat/core/themes/app_dimens.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_detail/chat_detail_cubit.dart';
+import 'package:vchat/features/chat/presentation/widgets/send_message_button.dart';
+import 'package:vchat/l10n/app_localizations.dart';
+import 'package:vchat/shared/presentation/widgets/app_text_field.dart';
 
 class ChatViewBottomNav extends StatefulWidget {
   const ChatViewBottomNav({

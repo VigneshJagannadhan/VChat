@@ -4,7 +4,7 @@
 // import 'package:flutter_dotenv/flutter_dotenv.dart';
 // import 'package:fpdart/fpdart.dart';
 // import 'package:supabase_flutter/supabase_flutter.dart';
-// import 'package:vignesh_project_01/core/exceptions/failure.dart';
+// import 'package:vchat/core/exceptions/failure.dart';
 
 // class SupabaseService {
 //   /// SERVICE CLASS FOR SUPABASE

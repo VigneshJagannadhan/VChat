@@ -1,10 +1,10 @@
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vignesh_project_01/core/utils/enums.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/message_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_detail/chat_detail_states.dart';
+import 'package:vchat/core/utils/enums.dart';
+import 'package:vchat/features/chat/domain/entities/message_entity.dart';
+import 'package:vchat/features/chat/domain/repositories/chat_repository.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_detail/chat_detail_states.dart';
 
 class ChatDetailCubit extends Cubit<ChatDetailState> {
   final ChatRepository chatRepository;

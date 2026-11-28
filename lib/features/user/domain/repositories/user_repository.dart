@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/features/user/domain/entities/user_entity.dart';
-import 'package:vignesh_project_01/features/user/domain/entities/user_list_response_enitity.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/features/user/domain/entities/user_entity.dart';
+import 'package:vchat/features/user/domain/entities/user_list_response_enitity.dart';
 
 abstract class UserRepository {
   Either<Failure, UserListResponseEntity> fetchUserList({String? search});

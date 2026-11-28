@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:vignesh_project_01/core/extensions/date_time_extensions.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/last_message_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/participant_entity.dart';
+import 'package:vchat/core/extensions/date_time_extensions.dart';
+import 'package:vchat/features/chat/domain/entities/last_message_entity.dart';
+import 'package:vchat/features/chat/domain/entities/participant_entity.dart';
 
 class ChatEntity extends Equatable {
   final String? id;

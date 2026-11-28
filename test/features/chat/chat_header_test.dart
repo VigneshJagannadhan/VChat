@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vignesh_project_01/core/routes/app_args.dart';
-import 'package:vignesh_project_01/core/routes/app_routes.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/participant_entity.dart';
-import 'package:vignesh_project_01/features/chat/presentation/views/chat_view.dart';
-import 'package:vignesh_project_01/features/chat/presentation/widgets/chat_view_appbar.dart';
+import 'package:vchat/core/routes/app_args.dart';
+import 'package:vchat/core/routes/app_routes.dart';
+import 'package:vchat/features/chat/domain/entities/chat_entity.dart';
+import 'package:vchat/features/chat/domain/entities/participant_entity.dart';
+import 'package:vchat/features/chat/presentation/views/chat_view.dart';
+import 'package:vchat/features/chat/presentation/widgets/chat_view_appbar.dart';
 
 const _alice = ParticipantEntity(
   id: 'u1',

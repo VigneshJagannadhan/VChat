@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/title_text.dart';
+import 'package:vchat/shared/presentation/widgets/text/title_text.dart';
 
 /// The app's only app bar. Colors and title style come from `appBarTheme`.
 ///

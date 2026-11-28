@@ -2,12 +2,12 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' as foundation;
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/constants/app_urls.dart';
-import 'package:vignesh_project_01/core/di/locator.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/interceptors/retry_interceptor.dart';
-import 'package:vignesh_project_01/core/interceptors/token_interceptor.dart';
-import 'package:vignesh_project_01/shared/others/providers/token_provider.dart';
+import 'package:vchat/core/constants/app_urls.dart';
+import 'package:vchat/core/di/locator.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/interceptors/retry_interceptor.dart';
+import 'package:vchat/core/interceptors/token_interceptor.dart';
+import 'package:vchat/shared/others/providers/token_provider.dart';
 
 class ApiService {
   late Dio _dio;

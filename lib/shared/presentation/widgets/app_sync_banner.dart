@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/extensions/theme_extensions.dart';
-import 'package:vignesh_project_01/core/themes/app_dimens.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/label_text.dart';
+import 'package:vchat/core/extensions/theme_extensions.dart';
+import 'package:vchat/core/themes/app_dimens.dart';
+import 'package:vchat/shared/presentation/widgets/text/label_text.dart';
 
 /// Thin full-width status strip that slides in under the app bar while
 /// [visible]. Pass it to [AppScaffold.banner].

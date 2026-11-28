@@ -1,9 +1,9 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/features/chat/data/models/chat_response/chat_response_model.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_detail_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_response_entity.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/features/chat/data/models/chat_response/chat_response_model.dart';
+import 'package:vchat/features/chat/domain/entities/chat_detail_entity.dart';
+import 'package:vchat/features/chat/domain/entities/chat_entity.dart';
+import 'package:vchat/features/chat/domain/entities/chat_response_entity.dart';
 
 abstract class ChatRepository {
   /// CHAT LIST

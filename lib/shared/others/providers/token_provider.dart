@@ -1,4 +1,4 @@
-import 'package:vignesh_project_01/core/services/storage_service.dart';
+import 'package:vchat/core/services/storage_service.dart';
 
 abstract class TokenProvider {
   Future<String?> getAccessToken();

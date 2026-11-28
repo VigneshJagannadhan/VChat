@@ -1,9 +1,9 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/features/user/data/data_sources/user_data_source/user_data_source.dart';
-import 'package:vignesh_project_01/features/user/domain/entities/user_entity.dart';
-import 'package:vignesh_project_01/features/user/domain/entities/user_list_response_enitity.dart';
-import 'package:vignesh_project_01/features/user/domain/repositories/user_repository.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/features/user/data/data_sources/user_data_source/user_data_source.dart';
+import 'package:vchat/features/user/domain/entities/user_entity.dart';
+import 'package:vchat/features/user/domain/entities/user_list_response_enitity.dart';
+import 'package:vchat/features/user/domain/repositories/user_repository.dart';
 
 class UserRepositoryImpl extends UserRepository {
   UserRemoteDataSources remoteDataSource;

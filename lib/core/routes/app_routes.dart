@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/routes/app_args.dart';
-import 'package:vignesh_project_01/features/auth/presentation/views/auth_view.dart';
-import 'package:vignesh_project_01/features/auth/presentation/views/unknown_rouet_view.dart';
-import 'package:vignesh_project_01/features/chat/presentation/views/chat_list_view.dart';
-import 'package:vignesh_project_01/features/chat/presentation/views/chat_view.dart';
-import 'package:vignesh_project_01/features/user/presentation/views/user_list_view.dart';
-import 'package:vignesh_project_01/features/user/presentation/views/user_profile_view.dart';
-import 'package:vignesh_project_01/shared/presentation/views/splash_view.dart';
+import 'package:vchat/core/routes/app_args.dart';
+import 'package:vchat/features/auth/presentation/views/auth_view.dart';
+import 'package:vchat/features/auth/presentation/views/unknown_rouet_view.dart';
+import 'package:vchat/features/chat/presentation/views/chat_list_view.dart';
+import 'package:vchat/features/chat/presentation/views/chat_view.dart';
+import 'package:vchat/features/user/presentation/views/user_list_view.dart';
+import 'package:vchat/features/user/presentation/views/user_profile_view.dart';
+import 'package:vchat/shared/presentation/views/splash_view.dart';
 
 Route<dynamic> onGenerateRoute(RouteSettings settings) {
   switch (settings.name) {

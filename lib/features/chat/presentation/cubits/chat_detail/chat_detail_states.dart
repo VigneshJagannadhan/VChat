@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/message_entity.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/features/chat/domain/entities/message_entity.dart';
 
 sealed class ChatDetailState extends Equatable {
   const ChatDetailState();

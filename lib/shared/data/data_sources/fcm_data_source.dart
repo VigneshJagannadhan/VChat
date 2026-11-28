@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/constants/app_urls.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/services/api_service.dart';
+import 'package:vchat/core/constants/app_urls.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/services/api_service.dart';
 
 abstract class FcmDataSource {
   Future<Either<Failure, void>> saveToken({required String token});

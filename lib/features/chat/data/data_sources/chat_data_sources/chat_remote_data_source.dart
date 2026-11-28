@@ -1,12 +1,12 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/constants/app_urls.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/services/api_service.dart';
-import 'package:vignesh_project_01/core/utils/safe_parse.dart';
-import 'package:vignesh_project_01/features/chat/data/data_sources/chat_data_sources/chat_data_source.dart';
-import 'package:vignesh_project_01/features/chat/data/models/chat/chat_model.dart';
-import 'package:vignesh_project_01/features/chat/data/models/chat_detail/chat_detail_response_model.dart';
-import 'package:vignesh_project_01/features/chat/data/models/chat_response/chat_response_model.dart';
+import 'package:vchat/core/constants/app_urls.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/services/api_service.dart';
+import 'package:vchat/core/utils/safe_parse.dart';
+import 'package:vchat/features/chat/data/data_sources/chat_data_sources/chat_data_source.dart';
+import 'package:vchat/features/chat/data/models/chat/chat_model.dart';
+import 'package:vchat/features/chat/data/models/chat_detail/chat_detail_response_model.dart';
+import 'package:vchat/features/chat/data/models/chat_response/chat_response_model.dart';
 
 class ChatRemoteDataSourcesImpl extends ChatRemoteDataSource {
   ApiService apiService;

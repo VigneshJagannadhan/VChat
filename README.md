@@ -1,6 +1,6 @@
-# vignesh_project_01
+# vchat
 
-A new Flutter project.
+VChat - real-time messaging app.
 
 ## Getting Started
 

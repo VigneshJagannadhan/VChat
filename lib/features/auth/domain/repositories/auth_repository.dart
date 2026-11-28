@@ -1,6 +1,6 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/features/auth/data/models/auth/auth_model.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/features/auth/data/models/auth/auth_model.dart';
 
 abstract class AuthRepository {
   Future<Either<Failure, AuthModel>> signIn({

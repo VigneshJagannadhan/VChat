@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/extensions/theme_extensions.dart';
-import 'package:vignesh_project_01/core/themes/app_dimens.dart';
+import 'package:vchat/core/extensions/theme_extensions.dart';
+import 'package:vchat/core/themes/app_dimens.dart';
 
 enum _AppButtonVariant { primary, secondary, destructive, text }
 

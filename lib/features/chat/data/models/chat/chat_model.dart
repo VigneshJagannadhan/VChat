@@ -1,7 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:vignesh_project_01/features/chat/data/models/last_message/last_message_model.dart';
-import 'package:vignesh_project_01/features/chat/data/models/participant/participant_model.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_entity.dart';
+import 'package:vchat/features/chat/data/models/last_message/last_message_model.dart';
+import 'package:vchat/features/chat/data/models/participant/participant_model.dart';
+import 'package:vchat/features/chat/domain/entities/chat_entity.dart';
 
 part 'chat_model.g.dart';
 

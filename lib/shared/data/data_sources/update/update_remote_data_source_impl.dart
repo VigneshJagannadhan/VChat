@@ -18,7 +18,7 @@ class UpdateRemoteDataSourceImpl implements UpdateRemoteDataSource {
         (response) => UpdateModel.fromJson(response.data),
       );
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(debugMessage: e.toString()));
     }
   }
 }

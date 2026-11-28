@@ -55,8 +55,9 @@ class _FakeLocal extends Fake implements ChatLocalDataSource {
   ChatResponseModel? cache;
 
   @override
-  Either<Failure, ChatResponseModel> getChatList() =>
-      cache == null ? Left(Failure(message: 'No cache found')) : Right(cache!);
+  Either<Failure, ChatResponseModel> getChatList() => cache == null
+      ? const Left(Failure(debugMessage: 'No cache found'))
+      : Right(cache!);
 
   @override
   Future<void> saveChatList(ChatResponseModel model) async => cache = model;
@@ -112,7 +113,7 @@ class _FakeDetailRepo extends Fake implements ChatRepository {
 
   @override
   Either<Failure, ChatDetailEntity> getChatDetail({required String id}) =>
-      Left(Failure(message: 'No cache found'));
+      const Left(Failure(debugMessage: 'No cache found'));
 
   @override
   Future<Either<Failure, ChatDetailEntity>> syncChatDetail({

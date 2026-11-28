@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vignesh_project_01/core/extensions/api_error_l10n_extensions.dart';
 import 'package:vignesh_project_01/core/constants/app_validators.dart';
 import 'package:vignesh_project_01/core/constants/dev_credentials.dart';
 import 'package:vignesh_project_01/core/extensions/theme_extensions.dart';
@@ -143,7 +144,7 @@ class _AuthViewState extends State<AuthView> {
                       case AuthFailure(:final failure):
                         showGeneralSnackbar(
                           context: context,
-                          errorMessage: failure.message,
+                          errorMessage: l10n.failureMessage(failure),
                         );
                       case LoginSuccess():
                         _goToHome();

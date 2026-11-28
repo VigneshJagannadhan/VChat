@@ -19,7 +19,7 @@ class FcmDataSourceImpl implements FcmDataSource {
       await apiService.post(route: AppUrls.fcmToken, data: {'token': token});
       return const Right(null);
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(debugMessage: e.toString()));
     }
   }
 
@@ -29,7 +29,7 @@ class FcmDataSourceImpl implements FcmDataSource {
       await apiService.delete(route: AppUrls.fcmToken);
       return const Right(null);
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(debugMessage: e.toString()));
     }
   }
 }

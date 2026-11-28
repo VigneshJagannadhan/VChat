@@ -35,8 +35,9 @@ class _FakeChatRepository extends Fake implements ChatRepository {
   void succeedNext() => _pending
       .removeAt(0)
       .complete(const Right(MessageEntity(isSentByMe: true)));
-  void failNext() =>
-      _pending.removeAt(0).complete(Left(Failure(message: 'offline')));
+  void failNext() => _pending
+      .removeAt(0)
+      .complete(const Left(Failure(debugMessage: 'offline')));
 
   @override
   Either<Failure, ChatDetailEntity> getChatDetail({required String id}) =>

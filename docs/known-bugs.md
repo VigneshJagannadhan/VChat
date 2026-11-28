@@ -10,6 +10,13 @@ Found on 2026-11-16 while investigating "home screen loads indefinitely / new ch
 | 4 | Previous user's screen state survives logout | App - State | Medium | Open |
 | 5 | Splash chat preload overwrites itself | App - Chat | Medium | Open |
 | 6 | Chat list request can hang forever on the server | Backend - Chat | High | Open |
+| 7 | Expired or invalid session does not log the user out | App - Auth | High | Open |
+| 8 | FCM token save and remove always report success | App - Push | Medium | Open |
+| 9 | Malformed success response escapes error handling | App - Data | Medium | Open |
+| 10 | Passwords are written to device logs in release builds | App - Security | High | Open |
+| 11 | Template widget test always fails | App - Tests | Low | Open |
+
+Items 7-11 found on 2026-11-28 while adding backend error code handling (`feat/api-error-codes`).
 
 ---
 
@@ -147,6 +154,97 @@ In `fetchChats` (`src/controllers/chatController.ts`), `Chat.find(...).then(...)
 
 ---
 
+## 7. Expired or invalid session does not log the user out
+
+**Type:** Bug | **Severity:** High | **Status:** Open
+
+**Description**
+When the backend rejects the session (`AUTH_TOKEN_EXPIRED`, `AUTH_TOKEN_INVALID`, `AUTH_TOKEN_MISSING`, `AUTH_USER_NOT_FOUND`), the app shows the error message but keeps the user on the current screen. Every following request fails the same way until the user logs out manually.
+
+**Steps to Reproduce**
+1. Log in.
+2. Invalidate the token (wait for expiry, or delete the user on the backend).
+3. Pull to refresh the chat list. An error shows, and the user stays logged in.
+
+**Root Cause**
+`TokenInterceptor` (`lib/core/interceptors/token_interceptor.dart`) only attaches the token. Nothing reacts to session errors.
+
+**Suggested Fix**
+One Dio interceptor that detects these codes, runs the existing logout path once, and sends the user to login with the back stack cleared.
+
+**Acceptance Criteria**
+- Any request failing with one of these codes logs the user out once and shows the reason on the login screen.
+- Login and register errors are not treated as session expiry.
+
+---
+
+## 8. FCM token save and remove always report success
+
+**Type:** Bug | **Severity:** Medium | **Status:** Open
+
+**Description**
+`FcmDataSourceImpl.saveToken` and `removeToken` (`lib/shared/data/data_sources/fcm_data_source.dart`) ignore the `Either` returned by `apiService.post` / `apiService.delete` and always return `Right`. A failed registration is logged nowhere, so push problems are invisible.
+
+**Root Cause**
+`ApiService` returns failures as `Left` instead of throwing, so the surrounding `try/catch` never catches them.
+
+**Suggested Fix**
+Return `result.map((_) {})` instead of discarding the result.
+
+**Acceptance Criteria**
+- A failing `user/fcm-token` request produces a `Left` and the "FCM token registration failed" log.
+
+---
+
+## 9. Malformed success response escapes error handling
+
+**Type:** Bug | **Severity:** Medium | **Status:** Open
+
+**Description**
+`AuthDataSourceImpl` (`lib/features/auth/data/data_sources/auth_data_source.dart`) and `UserRemoteDataSourcesImpl` (`lib/features/user/data/data_sources/user_data_source/user_remote_data_source.dart`) parse success bodies with `result.map(Model.fromJson)`. If the body doesn't match the model, `fromJson` throws outside the `Either`, and the cubit can stay stuck in its loading state.
+
+**Suggested Fix**
+Use `safeParse` like the chat remote data source does. It returns an `invalidResponse` failure.
+
+**Acceptance Criteria**
+- A success response with an unexpected shape shows the "couldn't read the server's response" error instead of an endless loader.
+
+---
+
+## 10. Passwords are written to device logs in release builds
+
+**Type:** Bug | **Severity:** High | **Status:** Open
+
+**Description**
+`ApiService` (`lib/core/services/api_service.dart`) adds `LogInterceptor(requestBody: true, responseBody: true)` unconditionally. In release builds, sign-in and register request bodies (including the password) and every response (including the JWT) are printed to the device log, which other tools on the device can read.
+
+**Suggested Fix**
+Only add `LogInterceptor` when `kDebugMode` is true.
+
+**Acceptance Criteria**
+- A release build prints no request or response bodies.
+
+---
+
+## 11. Template widget test always fails
+
+**Type:** Bug | **Severity:** Low | **Status:** Open
+
+**Description**
+`test/widget_test.dart` is the Flutter template "Counter increments smoke test". The app has no counter, so it fails on `master` and makes `flutter test` red.
+
+**Suggested Fix**
+Delete it, or replace it with a real app smoke test.
+
+**Acceptance Criteria**
+- `flutter test` passes on `master`.
+
+---
+
 ## Notes (not tickets)
+
+- PR #13 (profile save) uses `failure.errorCode == '409'` and `failure.message`, which `feat/api-error-codes` removes. Whichever merges second must switch to `failure.code == ApiErrorCode.userUsernameTaken` and drop `usernameTakenMessage` in favour of `errorUserUsernameTaken`.
+- For error codes the app doesn't know yet, the backend's English `message` is shown as a fallback, including to Spanish users. This follows the backend contract.
+- The Spanish error messages added in `feat/api-error-codes` should be reviewed by a native speaker.
 
 - `.env` currently points `BASE_URL` to `http://localhost:3000/`. This only works on the iOS simulator. Use `10.0.2.2` for the Android emulator and the Mac's LAN IP for physical devices. Do not commit this change.

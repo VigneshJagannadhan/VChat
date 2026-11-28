@@ -42,7 +42,7 @@ class AppErrorView extends StatelessWidget {
               ),
             ),
             BodyText.medium(
-              message ?? l10n.generalErrorMessage,
+              message ?? l10n.errorUnknown,
               textAlign: TextAlign.center,
             ),
             if (onRetry != null)

@@ -8,23 +8,23 @@ abstract final class AppTheme {
   /// Every role is set explicitly so nothing falls back to Material defaults
   /// (e.g. the teal `secondary` of `ColorScheme.dark()`).
   ///
-  /// Note: `primary` is a vivid violet meant for fills (buttons, FAB, bubbles).
-  /// It is too dark for small text on black, so violet text/links use
-  /// `tertiary` instead.
+  /// Note: `primary` is a yellow meant for fills (buttons, FAB, bubbles), so
+  /// everything drawn on it must be black (`onPrimary`). Yellow text/links on
+  /// black use the brighter `tertiary`.
   static const ColorScheme _darkScheme = ColorScheme(
     brightness: Brightness.dark,
-    primary: AppColors.violet,
-    onPrimary: AppColors.white,
-    primaryContainer: AppColors.violetDeep,
-    onPrimaryContainer: AppColors.violetPale,
-    secondary: AppColors.pinkViolet,
-    onSecondary: AppColors.white,
-    secondaryContainer: AppColors.pinkVioletDeep,
-    onSecondaryContainer: AppColors.pinkVioletPale,
-    tertiary: AppColors.violetLight,
+    primary: AppColors.yellow,
+    onPrimary: AppColors.black,
+    primaryContainer: AppColors.yellowDeep,
+    onPrimaryContainer: AppColors.yellowPale,
+    secondary: AppColors.amber,
+    onSecondary: AppColors.black,
+    secondaryContainer: AppColors.amberDeep,
+    onSecondaryContainer: AppColors.amberPale,
+    tertiary: AppColors.yellowLight,
     onTertiary: AppColors.black,
-    tertiaryContainer: AppColors.violetDeep,
-    onTertiaryContainer: AppColors.violetPale,
+    tertiaryContainer: AppColors.yellowDeep,
+    onTertiaryContainer: AppColors.yellowPale,
     error: AppColors.error,
     onError: AppColors.black,
     errorContainer: AppColors.errorStrong,
@@ -45,8 +45,8 @@ abstract final class AppTheme {
     scrim: Colors.black,
     inverseSurface: AppColors.textPrimary,
     onInverseSurface: AppColors.surface,
-    inversePrimary: AppColors.violet,
-    // No violet tint on elevated surfaces; depth comes from the surface levels.
+    inversePrimary: AppColors.yellowDark,
+    // No yellow tint on elevated surfaces; depth comes from the surface levels.
     surfaceTint: Colors.transparent,
   );
 

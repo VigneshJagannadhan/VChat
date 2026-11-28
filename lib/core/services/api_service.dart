@@ -1,9 +1,10 @@
-import 'dart:io';
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart' as foundation;
 import 'package:fpdart/fpdart.dart';
 import 'package:vignesh_project_01/core/constants/app_urls.dart';
 import 'package:vignesh_project_01/core/di/locator.dart';
+import 'package:vignesh_project_01/core/exceptions/api_error_parser.dart';
 import 'package:vignesh_project_01/core/exceptions/failure.dart';
 import 'package:vignesh_project_01/core/interceptors/retry_interceptor.dart';
 import 'package:vignesh_project_01/core/interceptors/token_interceptor.dart';
@@ -34,100 +35,38 @@ class ApiService {
   Future<Either<Failure, Response>> get({
     required String route,
     Map<String, dynamic>? query,
-  }) async {
-    try {
-      var response = await _dio.get(route, queryParameters: query);
-      return Right(response);
-    } on DioException catch (e) {
-      return Left(convertError(e));
-    } catch (e) {
-      return Left(
-        foundation.kDebugMode
-            ? Failure(message: 'API Service GET catch block error : $e')
-            : Failure(message: 'Something went wrong'),
-      );
-    }
-  }
+  }) => _send(() => _dio.get(route, queryParameters: query));
 
   Future<Either<Failure, Response>> post({
     required String route,
     Map<String, dynamic>? data,
     Map<String, dynamic>? query,
-  }) async {
-    try {
-      var response = await _dio.post(route, queryParameters: query, data: data);
-      return Right(response);
-    } on SocketException catch (e) {
-      return Left(
-        foundation.kDebugMode
-            ? Failure(message: 'API Service POST socket error : $e')
-            : Failure(message: 'Network error. Please try again'),
-      );
-    } on DioException catch (e) {
-      return Left(convertError(e));
-    } catch (e) {
-      return Left(
-        foundation.kDebugMode
-            ? Failure(message: 'API Service GET catch block error : $e')
-            : Failure(message: 'Something went wrong'),
-      );
-    }
-  }
+  }) => _send(() => _dio.post(route, queryParameters: query, data: data));
 
   Future<Either<Failure, Response>> put({
     required String route,
     Map<String, dynamic>? data,
     Map<String, dynamic>? query,
-  }) async {
-    try {
-      var response = await _dio.put(route, queryParameters: query, data: data);
-      return Right(response);
-    } on DioException catch (e) {
-      return Left(convertError(e));
-    } catch (e) {
-      return Left(
-        foundation.kDebugMode
-            ? Failure(message: 'API Service GET catch block error : $e')
-            : Failure(message: 'Something went wrong'),
-      );
-    }
-  }
+  }) => _send(() => _dio.put(route, queryParameters: query, data: data));
 
   Future<Either<Failure, Response>> delete({
     required String route,
     Map<String, dynamic>? data,
     Map<String, dynamic>? query,
-  }) async {
+  }) => _send(() => _dio.delete(route, queryParameters: query, data: data));
+
+  Future<Either<Failure, Response>> _send(
+    Future<Response> Function() request,
+  ) async {
     try {
-      var response = await _dio.delete(
-        route,
-        queryParameters: query,
-        data: data,
-      );
-      return Right(response);
+      return Right(await request());
     } on DioException catch (e) {
-      return Left(convertError(e));
+      final failure = failureFromDioException(e);
+      log('API request failed: $failure');
+      return Left(failure);
     } catch (e) {
-      return Left(
-        foundation.kDebugMode
-            ? Failure(message: 'API Service GET catch block error : $e')
-            : Failure(message: 'Something went wrong'),
-      );
+      log('API request failed unexpectedly: $e');
+      return Left(Failure(debugMessage: e.toString()));
     }
-  }
-
-  Failure convertError(DioException? e) {
-    if (e != null) {
-      try {
-        return Failure(
-          message: e.response?.data['message'] ?? "Something went wrong",
-          errorCode: e.response?.statusCode.toString(),
-        );
-      } catch (e) {
-        return Failure(message: "Something went wrong ! : $e");
-      }
-    }
-
-    return Failure(message: "Network error. Please try again");
   }
 }

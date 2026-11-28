@@ -82,12 +82,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelButtonLabel => 'Cancel';
 
   @override
-  String get generalErrorMessage => 'Something went wrong!';
-
-  @override
-  String get networkErrorMessage => 'Network error. Please try again';
-
-  @override
   String get settingsButtonTooltip => 'Settings';
 
   @override
@@ -173,4 +167,98 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get errorNoInternet =>
+      'No internet connection. Check your connection and try again.';
+
+  @override
+  String get errorTimeout =>
+      'This is taking longer than usual. Please try again.';
+
+  @override
+  String get errorInvalidResponse =>
+      'We couldn\'t read the server\'s response. Please try again.';
+
+  @override
+  String get errorInternalServerError =>
+      'Something went wrong on our end. Please try again in a moment.';
+
+  @override
+  String get errorRouteNotFound =>
+      'This feature isn\'t available right now. Try updating the app.';
+
+  @override
+  String get errorRequestInvalidJson =>
+      'We couldn\'t process that request. Please try again.';
+
+  @override
+  String get errorValidationMissingFields =>
+      'Please fill in all required fields.';
+
+  @override
+  String get errorValidationInvalidId =>
+      'We couldn\'t find what you were looking for.';
+
+  @override
+  String get errorValidationFailed =>
+      'Some details aren\'t valid. Please check them and try again.';
+
+  @override
+  String get errorResourceConflict =>
+      'This was changed elsewhere. Refresh and try again.';
+
+  @override
+  String get errorAuthInvalidCredentials => 'Incorrect email or password.';
+
+  @override
+  String get errorAuthUserAlreadyExists =>
+      'An account with this email already exists. Try logging in.';
+
+  @override
+  String get errorAuthTokenMissing => 'Please log in to continue.';
+
+  @override
+  String get errorAuthTokenInvalid =>
+      'Your session is no longer valid. Please log in again.';
+
+  @override
+  String get errorAuthTokenExpired =>
+      'Your session has expired. Please log in again.';
+
+  @override
+  String get errorAuthUserNotFound =>
+      'We couldn\'t find your account. Please log in again.';
+
+  @override
+  String get errorAuthAdminRequired => 'You don\'t have permission to do that.';
+
+  @override
+  String get errorUserNotFound => 'We couldn\'t find that user.';
+
+  @override
+  String get errorUserEmailImmutable => 'Your email address can\'t be changed.';
+
+  @override
+  String get errorUserInvalidUsername =>
+      'That username isn\'t allowed. Please try a different one.';
+
+  @override
+  String get errorUserUsernameTaken => 'That username is already taken.';
+
+  @override
+  String get errorChatNotFound => 'We couldn\'t find this chat.';
+
+  @override
+  String get errorChatNotParticipant => 'You\'re not part of this chat.';
+
+  @override
+  String get errorChatSelfMessage => 'You can\'t start a chat with yourself.';
+
+  @override
+  String get errorAppVersionNotFound =>
+      'We couldn\'t check for app updates right now.';
 }

@@ -180,7 +180,7 @@ class ChatRepositoryImpl extends ChatRepository {
   /// next chat list sync shows the count again.
   Future<void> _markReadOnServer(String chatId) async {
     final result = await chatRemoteDataSource.markChatRead(chatId: chatId);
-    result.mapLeft((failure) => log('❌ Mark read failed: ${failure.message}'));
+    result.mapLeft((failure) => log('❌ Mark read failed: $failure'));
   }
 
   /// Sets [chatId]'s cached unread count to 0, then emits it. Emits even

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vignesh_project_01/core/extensions/api_error_l10n_extensions.dart';
 import 'package:vignesh_project_01/core/constants/app_enums.dart';
 import 'package:vignesh_project_01/core/helpers/locale_helpers.dart';
 import 'package:vignesh_project_01/core/themes/app_dimens.dart';
@@ -60,7 +61,7 @@ class _UserProfileViewState extends State<UserProfileView> {
 
           if (state is UserFailure) {
             return AppErrorView(
-              message: state.failure.message,
+              message: l10n.failureMessage(state.failure),
               onRetry: () => userCubit?.getUserDetail(),
             );
           }

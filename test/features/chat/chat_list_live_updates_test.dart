@@ -53,8 +53,9 @@ class _FakeLocal extends Fake implements ChatLocalDataSource {
   int saves = 0;
 
   @override
-  Either<Failure, ChatResponseModel> getChatList() =>
-      cache == null ? Left(Failure(message: 'No cache found')) : Right(cache!);
+  Either<Failure, ChatResponseModel> getChatList() => cache == null
+      ? const Left(Failure(debugMessage: 'No cache found'))
+      : Right(cache!);
 
   @override
   Future<void> saveChatList(ChatResponseModel model) async {
@@ -253,7 +254,7 @@ void main() {
     });
 
     test('a failed send changes nothing', () async {
-      remote.sendResult = Left(Failure(message: 'offline'));
+      remote.sendResult = const Left(Failure(debugMessage: 'offline'));
 
       final result = await repo.sendMessage(userId: 'c2', content: 'x');
       await _flush();

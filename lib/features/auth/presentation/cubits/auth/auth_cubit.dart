@@ -63,7 +63,7 @@ class AuthCubit extends Cubit<AuthState> {
     if (fcmToken == null || fcmToken.isEmpty) return;
     final result = await fcmRepository.saveToken(token: fcmToken);
     result.fold(
-      (failure) => log('FCM token registration failed: ${failure.message}'),
+      (failure) => log('FCM token registration failed: $failure'),
       (_) {},
     );
   }

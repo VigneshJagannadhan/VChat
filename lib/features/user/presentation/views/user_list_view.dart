@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vignesh_project_01/core/extensions/api_error_l10n_extensions.dart';
 import 'package:vignesh_project_01/core/extensions/theme_extensions.dart';
 import 'package:vignesh_project_01/core/routes/app_args.dart';
 import 'package:vignesh_project_01/core/themes/app_dimens.dart';
@@ -66,7 +67,7 @@ class _UserListViewState extends State<UserListView> {
               builder: (context, state) => switch (state) {
                 UserListLoading() => const AppLoader(),
                 UserListFailure(:final failure) => AppErrorView(
-                  message: failure.message,
+                  message: l10n.failureMessage(failure),
                   onRetry: () => context.read<UserListCubit>().fetchUsers(
                     search: _searchController.text,
                   ),

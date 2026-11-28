@@ -24,8 +24,6 @@
   "confirmDialogTitle": "Confirm",
   "okButtonLabel": "OK",
   "cancelButtonLabel": "Cancel",
-  "generalErrorMessage": "Something went wrong!",
-  "networkErrorMessage": "Network error. Please try again",
   "settingsButtonTooltip": "Settings",
   "loadingLabel": "Loading...",
   "syncingLabel": "Syncing...",
@@ -59,5 +57,34 @@
         "type": "int"
       }
     }
-  }
+  },
+  "errorUnknown": "Something went wrong. Please try again.",
+  "@errorUnknown": {
+    "description": "Fallback for any error the app can't describe more specifically"
+  },
+  "errorNoInternet": "No internet connection. Check your connection and try again.",
+  "errorTimeout": "This is taking longer than usual. Please try again.",
+  "errorInvalidResponse": "We couldn't read the server's response. Please try again.",
+  "errorInternalServerError": "Something went wrong on our end. Please try again in a moment.",
+  "errorRouteNotFound": "This feature isn't available right now. Try updating the app.",
+  "errorRequestInvalidJson": "We couldn't process that request. Please try again.",
+  "errorValidationMissingFields": "Please fill in all required fields.",
+  "errorValidationInvalidId": "We couldn't find what you were looking for.",
+  "errorValidationFailed": "Some details aren't valid. Please check them and try again.",
+  "errorResourceConflict": "This was changed elsewhere. Refresh and try again.",
+  "errorAuthInvalidCredentials": "Incorrect email or password.",
+  "errorAuthUserAlreadyExists": "An account with this email already exists. Try logging in.",
+  "errorAuthTokenMissing": "Please log in to continue.",
+  "errorAuthTokenInvalid": "Your session is no longer valid. Please log in again.",
+  "errorAuthTokenExpired": "Your session has expired. Please log in again.",
+  "errorAuthUserNotFound": "We couldn't find your account. Please log in again.",
+  "errorAuthAdminRequired": "You don't have permission to do that.",
+  "errorUserNotFound": "We couldn't find that user.",
+  "errorUserEmailImmutable": "Your email address can't be changed.",
+  "errorUserInvalidUsername": "That username isn't allowed. Please try a different one.",
+  "errorUserUsernameTaken": "That username is already taken.",
+  "errorChatNotFound": "We couldn't find this chat.",
+  "errorChatNotParticipant": "You're not part of this chat.",
+  "errorChatSelfMessage": "You can't start a chat with yourself.",
+  "errorAppVersionNotFound": "We couldn't check for app updates right now."
 }

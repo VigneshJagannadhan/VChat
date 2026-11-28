@@ -19,7 +19,7 @@ class BaseProvider extends ChangeNotifier {
   @protected
   void emitError(Failure failure) {
     _error = failure;
-    log("BaseProvider : EmitError : ${_error?.message}");
+    log("BaseProvider : EmitError : $_error");
     notifyListeners();
     WidgetsBinding.instance.addPostFrameCallback((v) {
       _error = null;

@@ -197,7 +197,7 @@ void main() {
 
     test('sync failure keeps the filtered cached results', () async {
       final load = cubit.getChatList(search: 'al');
-      repo.syncs['al']!.complete(Left(Failure(message: 'offline')));
+      repo.syncs['al']!.complete(const Left(Failure(debugMessage: 'offline')));
       await load;
 
       expect(_ids(cubit), ['cached:al']);

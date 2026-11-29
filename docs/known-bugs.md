@@ -13,7 +13,7 @@ Found on 2026-11-16 while investigating "home screen loads indefinitely / new ch
 | 7 | Expired or invalid session does not log the user out | App - Auth | High | Fixed in `feat/logout-on-session-expiry` |
 | 8 | FCM token save and remove always report success | App - Push | Medium | Open |
 | 9 | Malformed success response escapes error handling | App - Data | Medium | Open |
-| 10 | Passwords are written to device logs in release builds | App - Security | High | Open |
+| 10 | Passwords are written to device logs in release builds | App - Security | High | Fixed in `bug/release-logs-leak-credentials` |
 | 11 | Template widget test always fails | App - Tests | Low | Open |
 | 12 | Socket stays connected after logout on a cold start | App - Realtime | High | Open |
 | 13 | Device keeps receiving pushes after the session expires | Backend - Push | Medium | Open |
@@ -222,13 +222,13 @@ Use `safeParse` like the chat remote data source does. It returns an `invalidRes
 
 ## 10. Passwords are written to device logs in release builds
 
-**Type:** Bug | **Severity:** High | **Status:** Open
+**Type:** Bug | **Severity:** High | **Status:** Fixed in `bug/release-logs-leak-credentials`
 
 **Description**
 `ApiService` (`lib/core/services/api_service.dart`) adds `LogInterceptor(requestBody: true, responseBody: true)` unconditionally. In release builds, sign-in and register request bodies (including the password) and every response (including the JWT) are printed to the device log, which other tools on the device can read.
 
-**Suggested Fix**
-Only add `LogInterceptor` when `kDebugMode` is true.
+**Fix Applied**
+`LogInterceptor` is only added when `kDebugMode` is true. `log()` calls from `dart:developer` were checked and left as is: they only reach an attached debugger, not the device log.
 
 **Acceptance Criteria**
 - A release build prints no request or response bodies.

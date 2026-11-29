@@ -6,7 +6,6 @@ import 'package:fpdart/fpdart.dart';
 import 'package:vignesh_project_01/core/di/locator.dart';
 import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
 import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/helpers/app_lifecycle_helper.dart';
 import 'package:vignesh_project_01/core/services/hive_service.dart';
 import 'package:vignesh_project_01/core/services/push_notification_service.dart';
 import 'package:vignesh_project_01/core/services/session_events.dart';
@@ -24,8 +23,6 @@ class AuthCubit extends Cubit<AuthState> {
   final HiveService hiveService;
   final SocketService socketService;
   final TokenProvider tokenProvider;
-
-  AppLifecycleHelper? lifecycleHelper;
 
   AuthCubit({
     required this.fcmRepository,
@@ -56,9 +53,6 @@ class AuthCubit extends Cubit<AuthState> {
     await storageService.saveUserId(id: response.id ?? "");
     await storageService.saveUserEmail(email: response.email ?? "");
     socketService.connect();
-
-    lifecycleHelper = AppLifecycleHelper();
-    lifecycleHelper?.start();
 
     // Push registration is not needed to use the app, and on iOS the APNs
     // token can take up to ~10s, so it must not block login or register.
@@ -121,10 +115,12 @@ class AuthCubit extends Cubit<AuthState> {
       emit(AuthLoading());
       // The backend already rejected the token, so this call would fail.
       if (reason == null) await fcmRepository.removeToken();
+      // Before clearing storage, so no incoming message is written into
+      // the cleared cache, and the next user doesn't rejoin these rooms.
+      socketService.endSession();
       await storageService.clearAll();
       tokenProvider.clear();
       await hiveService.clearAll();
-      lifecycleHelper?.dispose();
       emit(LoggedOut(reason: reason));
     } finally {
       _isLoggingOut = false;

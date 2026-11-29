@@ -6,8 +6,10 @@ import 'package:vignesh_project_01/core/utils/enums.dart';
 import 'package:vignesh_project_01/features/chat/domain/entities/message_entity.dart';
 import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
 import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_detail/chat_detail_states.dart';
+import 'package:vignesh_project_01/shared/presentation/cubits/session_scoped.dart';
 
-class ChatDetailCubit extends Cubit<ChatDetailState> {
+class ChatDetailCubit extends Cubit<ChatDetailState>
+    with SessionScoped<ChatDetailState> {
   final ChatRepository chatRepository;
 
   ChatDetailCubit({required this.chatRepository})
@@ -21,6 +23,7 @@ class ChatDetailCubit extends Cubit<ChatDetailState> {
   /// unread divider placed from the server's unread count. Marks the chat
   /// read once that's done, so the count isn't cleared before it's used.
   Future<void> getChatDetail({required String id}) async {
+    final session = this.session;
     chatRepository.openChat(id);
     emit(const ChatDetailLoading());
 
@@ -36,6 +39,7 @@ class ChatDetailCubit extends Cubit<ChatDetailState> {
     });
 
     final syncResult = await chatRepository.syncChatDetail(id: id);
+    if (!isCurrentSession(session)) return;
 
     syncResult.fold(
       (failure) {
@@ -171,10 +175,12 @@ class ChatDetailCubit extends Cubit<ChatDetailState> {
   }
 
   Future<void> _deliver(MessageEntity message) async {
+    final session = this.session;
     final result = await chatRepository.sendMessage(
       userId: message.chatRoomId ?? currentChatRoomId ?? '',
       content: message.content ?? '',
     );
+    if (!isCurrentSession(session)) return;
     updateMessageStatus(
       messageId: message.id!,
       status: result.isRight() ? MessageStatus.success : MessageStatus.failed,
@@ -206,7 +212,9 @@ class ChatDetailCubit extends Cubit<ChatDetailState> {
     );
   }
 
-  void reset() {
-    emit(const ChatDetailInitial());
-  }
+  @override
+  ChatDetailState get initialSessionState => const ChatDetailInitial();
+
+  @override
+  void onReset() => currentChatRoomId = null;
 }

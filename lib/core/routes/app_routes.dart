@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vignesh_project_01/core/di/locator.dart';
 import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
 import 'package:vignesh_project_01/core/routes/app_args.dart';
 import 'package:vignesh_project_01/features/auth/presentation/views/auth_view.dart';
 import 'package:vignesh_project_01/features/auth/presentation/views/unknown_rouet_view.dart';
+import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
+import 'package:vignesh_project_01/features/chat/presentation/cubits/start_chat/start_chat_cubit.dart';
 import 'package:vignesh_project_01/features/chat/presentation/views/chat_list_view.dart';
 import 'package:vignesh_project_01/features/chat/presentation/views/chat_view.dart';
 import 'package:vignesh_project_01/features/user/presentation/views/user_list_view.dart';
@@ -40,7 +44,13 @@ Route<dynamic> onGenerateRoute(RouteSettings settings) {
 
     /// USER LIST SCREEN
     case UserListView.route:
-      return MaterialPageRoute(builder: (context) => const UserListView());
+      return MaterialPageRoute(
+        builder: (context) => BlocProvider(
+          create: (_) =>
+              StartChatCubit(chatRepository: locator<ChatRepository>()),
+          child: const UserListView(),
+        ),
+      );
 
     /// DEFAULT UNKNOWN SCREEN
     default:

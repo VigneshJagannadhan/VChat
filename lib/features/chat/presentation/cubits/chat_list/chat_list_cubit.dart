@@ -60,18 +60,6 @@ class ChatCubit extends Cubit<ChatListState> with SessionScoped<ChatListState> {
     );
   }
 
-  Future<String> getChatRoomId({required String id}) async {
-    String chatRoomId = '';
-    final session = this.session;
-    final result = await chatRepository.getChatRoomId(id: id);
-    if (!isCurrentSession(session)) return chatRoomId;
-
-    result.fold((failure) => emit(ChatListFailure(failure)), (response) {
-      chatRoomId = response.id ?? '';
-    });
-    return chatRoomId;
-  }
-
   /// Moves [chat] to the top with its new last message, or drops it if it
   /// no longer matches the current search. Ignored until a list is shown;
   /// the cache is already updated, so the next load includes it.

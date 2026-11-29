@@ -82,12 +82,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cancelButtonLabel => 'Cancelar';
 
   @override
-  String get generalErrorMessage => '¡Algo salió mal!';
-
-  @override
-  String get networkErrorMessage => 'Error de red. Por favor, intenta de nuevo';
-
-  @override
   String get settingsButtonTooltip => 'Configuración';
 
   @override
@@ -119,6 +113,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get registerTitle => 'Registrarse';
+
+  @override
+  String get registerSuccessTitle => 'Registro exitoso';
+
+  @override
+  String get goToHomeButtonLabel => 'Ir a la pantalla de inicio';
 
   @override
   String get passwordLabel => 'Contraseña';
@@ -161,5 +161,108 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profileUpdatedMessage => 'Perfil actualizado';
 
   @override
-  String get usernameTakenMessage => 'Ese nombre ya está en uso';
+  String unreadMessagesLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mensajes no leídos',
+      one: '1 mensaje no leído',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get errorUnknown => 'Algo salió mal. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get errorNoInternet =>
+      'Sin conexión a internet. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get errorTimeout =>
+      'Esto está tardando más de lo normal. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get errorInvalidResponse =>
+      'No pudimos leer la respuesta del servidor. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get errorInternalServerError =>
+      'Algo salió mal por nuestra parte. Inténtalo de nuevo en un momento.';
+
+  @override
+  String get errorRouteNotFound =>
+      'Esta función no está disponible ahora. Prueba a actualizar la aplicación.';
+
+  @override
+  String get errorRequestInvalidJson =>
+      'No pudimos procesar esa solicitud. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get errorValidationMissingFields =>
+      'Por favor, completa todos los campos obligatorios.';
+
+  @override
+  String get errorValidationInvalidId => 'No encontramos lo que buscabas.';
+
+  @override
+  String get errorValidationFailed =>
+      'Algunos datos no son válidos. Revísalos e inténtalo de nuevo.';
+
+  @override
+  String get errorResourceConflict =>
+      'Esto se modificó en otro lugar. Actualiza e inténtalo de nuevo.';
+
+  @override
+  String get errorAuthInvalidCredentials =>
+      'Correo electrónico o contraseña incorrectos.';
+
+  @override
+  String get errorAuthUserAlreadyExists =>
+      'Ya existe una cuenta con este correo electrónico. Intenta iniciar sesión.';
+
+  @override
+  String get errorAuthTokenMissing => 'Inicia sesión para continuar.';
+
+  @override
+  String get errorAuthTokenInvalid =>
+      'Tu sesión ya no es válida. Vuelve a iniciar sesión.';
+
+  @override
+  String get errorAuthTokenExpired =>
+      'Tu sesión ha caducado. Vuelve a iniciar sesión.';
+
+  @override
+  String get errorAuthUserNotFound =>
+      'No encontramos tu cuenta. Vuelve a iniciar sesión.';
+
+  @override
+  String get errorAuthAdminRequired => 'No tienes permiso para hacer eso.';
+
+  @override
+  String get errorUserNotFound => 'No encontramos a ese usuario.';
+
+  @override
+  String get errorUserEmailImmutable =>
+      'Tu correo electrónico no se puede cambiar.';
+
+  @override
+  String get errorUserInvalidUsername =>
+      'Ese nombre de usuario no está permitido. Prueba con otro.';
+
+  @override
+  String get errorUserUsernameTaken => 'Ese nombre de usuario ya está en uso.';
+
+  @override
+  String get errorChatNotFound => 'No encontramos este chat.';
+
+  @override
+  String get errorChatNotParticipant => 'No formas parte de este chat.';
+
+  @override
+  String get errorChatSelfMessage => 'No puedes iniciar un chat contigo mismo.';
+
+  @override
+  String get errorAppVersionNotFound =>
+      'No pudimos buscar actualizaciones de la aplicación ahora.';
 }

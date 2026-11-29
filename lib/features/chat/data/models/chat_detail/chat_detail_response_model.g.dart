@@ -9,12 +9,13 @@ part of 'chat_detail_response_model.dart';
 ChatDetailResponseModel _$ChatDetailResponseModelFromJson(
   Map<String, dynamic> json,
 ) => ChatDetailResponseModel(
-  messages: (json['messages'] as List<dynamic>)
-      .map((e) => MessageModel.fromJson(e as Map<String, dynamic>))
+  messages: (json['messages'] as List<dynamic>?)
+      ?.map((e) => MessageModel.fromJson(e as Map<String, dynamic>))
       .toList(),
-  page: (json['page'] as num).toInt(),
-  pages: (json['pages'] as num).toInt(),
-  total: (json['total'] as num).toInt(),
+  page: (json['page'] as num?)?.toInt(),
+  pages: (json['pages'] as num?)?.toInt(),
+  total: (json['total'] as num?)?.toInt(),
+  unreadCount: (json['unreadCount'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$ChatDetailResponseModelToJson(
@@ -24,4 +25,5 @@ Map<String, dynamic> _$ChatDetailResponseModelToJson(
   'page': instance.page,
   'pages': instance.pages,
   'total': instance.total,
+  'unreadCount': instance.unreadCount,
 };

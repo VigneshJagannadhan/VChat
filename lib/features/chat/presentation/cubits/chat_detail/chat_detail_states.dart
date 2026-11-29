@@ -22,14 +22,41 @@ class ChatDetailLoaded extends ChatDetailState {
   final bool isTyping;
   final bool isSyncing;
 
+  /// The oldest unread message when the chat was opened. The unread
+  /// divider sits above it and stays put while the chat is open.
+  final String? firstUnreadMessageId;
+
+  /// Unread messages when the chat was opened, shown on the divider.
+  final int unreadCount;
+
   const ChatDetailLoaded({
     required this.messages,
     required this.isTyping,
     required this.isSyncing,
+    this.firstUnreadMessageId,
+    this.unreadCount = 0,
   });
 
+  ChatDetailLoaded copyWith({
+    List<MessageEntity>? messages,
+    bool? isTyping,
+    bool? isSyncing,
+  }) => ChatDetailLoaded(
+    messages: messages ?? this.messages,
+    isTyping: isTyping ?? this.isTyping,
+    isSyncing: isSyncing ?? this.isSyncing,
+    firstUnreadMessageId: firstUnreadMessageId,
+    unreadCount: unreadCount,
+  );
+
   @override
-  List<Object?> get props => [messages, isTyping, isSyncing];
+  List<Object?> get props => [
+    messages,
+    isTyping,
+    isSyncing,
+    firstUnreadMessageId,
+    unreadCount,
+  ];
 }
 
 class ChatDetailFailure extends ChatDetailState {

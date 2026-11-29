@@ -3,13 +3,18 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vignesh_project_01/core/extensions/api_error_l10n_extensions.dart';
 import 'package:vignesh_project_01/core/constants/app_validators.dart';
+import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
 import 'package:vignesh_project_01/core/constants/dev_credentials.dart';
 import 'package:vignesh_project_01/core/extensions/theme_extensions.dart';
+import 'package:vignesh_project_01/core/helpers/navigation_helper.dart';
 import 'package:vignesh_project_01/core/themes/app_dimens.dart';
 import 'package:vignesh_project_01/features/auth/presentation/cubits/auth/auth_cubit.dart';
 import 'package:vignesh_project_01/features/auth/presentation/cubits/auth/auth_states.dart';
+import 'package:vignesh_project_01/features/chat/presentation/views/chat_list_view.dart';
 import 'package:vignesh_project_01/l10n/app_localizations.dart';
+import 'package:vignesh_project_01/shared/others/popups/general_popup.dart';
 import 'package:vignesh_project_01/shared/others/snackbars/general_snackbar.dart';
 import 'package:vignesh_project_01/shared/presentation/widgets/app_body_column.dart';
 import 'package:vignesh_project_01/shared/presentation/widgets/app_button.dart';
@@ -20,13 +25,34 @@ import 'package:vignesh_project_01/shared/presentation/widgets/text/headline_tex
 
 class AuthView extends StatefulWidget {
   static const String route = '/auth_view';
-  const AuthView({super.key});
+  const AuthView({super.key, this.sessionEndReason});
+
+  /// Why the backend ended the previous session, shown once on arrival.
+  /// Null for a manual logout or a fresh start.
+  final ApiErrorCode? sessionEndReason;
 
   @override
   State<AuthView> createState() => _AuthViewState();
 }
 
 class _AuthViewState extends State<AuthView> {
+  @override
+  void initState() {
+    super.initState();
+    final reason = widget.sessionEndReason;
+    if (reason == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      // Drop the failed request's snackbar from the previous screen, so
+      // the reason is shown once.
+      ScaffoldMessenger.of(context).clearSnackBars();
+      showGeneralSnackbar(
+        context: context,
+        errorMessage: AppLocalizations.of(context)!.apiErrorMessage(reason),
+      );
+    });
+  }
+
   // Empty unless a debug run passes config/dev.json; always empty in release.
   final TextEditingController _nameController = TextEditingController(
     text: DevCredentials.name,
@@ -57,13 +83,28 @@ class _AuthViewState extends State<AuthView> {
     final name = _nameController.text.trim();
     final auth = context.read<AuthCubit>();
     isLogin
-        ? await auth.login(context: context, email: email, password: password)
-        : await auth.register(
-            context: context,
-            email: email,
-            name: name,
-            password: password,
-          );
+        ? await auth.login(email: email, password: password)
+        : await auth.register(email: email, name: name, password: password);
+  }
+
+  void _goToHome() {
+    NavigationHelper.pushReplacementNamed(
+      context: context,
+      route: ChatListView.route,
+    );
+  }
+
+  Future<void> _showRegisteredPopup() async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showGeneralPopup(
+      context: context,
+      title: l10n.registerSuccessTitle,
+      message: '',
+      confirmLabel: l10n.goToHomeButtonLabel,
+      singleButton: true,
+      barrierDismissible: false,
+    );
+    if ((confirmed ?? false) && mounted) _goToHome();
   }
 
   @override
@@ -121,11 +162,18 @@ class _AuthViewState extends State<AuthView> {
                 ),
                 BlocConsumer<AuthCubit, AuthState>(
                   listener: (context, state) {
-                    if (state is AuthFailure) {
-                      showGeneralSnackbar(
-                        context: context,
-                        errorMessage: state.failure.message,
-                      );
+                    switch (state) {
+                      case AuthFailure(:final failure):
+                        showGeneralSnackbar(
+                          context: context,
+                          errorMessage: l10n.failureMessage(failure),
+                        );
+                      case LoginSuccess():
+                        _goToHome();
+                      case RegisterSuccess():
+                        _showRegisteredPopup();
+                      case AuthInitial() || AuthLoading() || LoggedOut():
+                        break;
                     }
                   },
                   builder: (context, state) {

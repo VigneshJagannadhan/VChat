@@ -242,18 +242,6 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get cancelButtonLabel;
 
-  /// No description provided for @generalErrorMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Something went wrong!'**
-  String get generalErrorMessage;
-
-  /// No description provided for @networkErrorMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Network error. Please try again'**
-  String get networkErrorMessage;
-
   /// No description provided for @settingsButtonTooltip.
   ///
   /// In en, this message translates to:
@@ -319,6 +307,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Register'**
   String get registerTitle;
+
+  /// No description provided for @registerSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully registered'**
+  String get registerSuccessTitle;
+
+  /// No description provided for @goToHomeButtonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Home screen'**
+  String get goToHomeButtonLabel;
 
   /// No description provided for @passwordLabel.
   ///
@@ -398,11 +398,167 @@ abstract class AppLocalizations {
   /// **'Profile updated'**
   String get profileUpdatedMessage;
 
-  /// No description provided for @usernameTakenMessage.
+  /// Unread divider in a chat, and the screen reader label of a chat list unread badge
   ///
   /// In en, this message translates to:
-  /// **'That name is already taken'**
-  String get usernameTakenMessage;
+  /// **'{count, plural, =1{1 unread message} other{{count} unread messages}}'**
+  String unreadMessagesLabel(int count);
+
+  /// Fallback for any error the app can't describe more specifically
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errorUnknown;
+
+  /// No description provided for @errorNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check your connection and try again.'**
+  String get errorNoInternet;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking longer than usual. Please try again.'**
+  String get errorTimeout;
+
+  /// No description provided for @errorInvalidResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t read the server\'s response. Please try again.'**
+  String get errorInvalidResponse;
+
+  /// No description provided for @errorInternalServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on our end. Please try again in a moment.'**
+  String get errorInternalServerError;
+
+  /// No description provided for @errorRouteNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature isn\'t available right now. Try updating the app.'**
+  String get errorRouteNotFound;
+
+  /// No description provided for @errorRequestInvalidJson.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t process that request. Please try again.'**
+  String get errorRequestInvalidJson;
+
+  /// No description provided for @errorValidationMissingFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill in all required fields.'**
+  String get errorValidationMissingFields;
+
+  /// No description provided for @errorValidationInvalidId.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find what you were looking for.'**
+  String get errorValidationInvalidId;
+
+  /// No description provided for @errorValidationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Some details aren\'t valid. Please check them and try again.'**
+  String get errorValidationFailed;
+
+  /// No description provided for @errorResourceConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This was changed elsewhere. Refresh and try again.'**
+  String get errorResourceConflict;
+
+  /// No description provided for @errorAuthInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password.'**
+  String get errorAuthInvalidCredentials;
+
+  /// No description provided for @errorAuthUserAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists. Try logging in.'**
+  String get errorAuthUserAlreadyExists;
+
+  /// No description provided for @errorAuthTokenMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to continue.'**
+  String get errorAuthTokenMissing;
+
+  /// No description provided for @errorAuthTokenInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session is no longer valid. Please log in again.'**
+  String get errorAuthTokenInvalid;
+
+  /// No description provided for @errorAuthTokenExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please log in again.'**
+  String get errorAuthTokenExpired;
+
+  /// No description provided for @errorAuthUserNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find your account. Please log in again.'**
+  String get errorAuthUserNotFound;
+
+  /// No description provided for @errorAuthAdminRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to do that.'**
+  String get errorAuthAdminRequired;
+
+  /// No description provided for @errorUserNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find that user.'**
+  String get errorUserNotFound;
+
+  /// No description provided for @errorUserEmailImmutable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email address can\'t be changed.'**
+  String get errorUserEmailImmutable;
+
+  /// No description provided for @errorUserInvalidUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'That username isn\'t allowed. Please try a different one.'**
+  String get errorUserInvalidUsername;
+
+  /// No description provided for @errorUserUsernameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'That username is already taken.'**
+  String get errorUserUsernameTaken;
+
+  /// No description provided for @errorChatNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find this chat.'**
+  String get errorChatNotFound;
+
+  /// No description provided for @errorChatNotParticipant.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re not part of this chat.'**
+  String get errorChatNotParticipant;
+
+  /// No description provided for @errorChatSelfMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t start a chat with yourself.'**
+  String get errorChatSelfMessage;
+
+  /// No description provided for @errorAppVersionNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t check for app updates right now.'**
+  String get errorAppVersionNotFound;
 }
 
 class _AppLocalizationsDelegate

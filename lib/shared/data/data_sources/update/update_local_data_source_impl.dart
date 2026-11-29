@@ -18,11 +18,11 @@ class UpdateLocalDataSourceImpl implements UpdateLocalDataSource {
         box: HiveService.appCacheBox,
       );
       if (result == null) {
-        return Left(Failure(message: "No cache found"));
+        return const Left(Failure(debugMessage: "No cache found"));
       }
       return Right(UpdateModel.fromJson(result));
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(debugMessage: e.toString()));
     }
   }
 

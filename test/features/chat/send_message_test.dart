@@ -7,7 +7,6 @@ import 'package:fpdart/fpdart.dart';
 import 'package:vignesh_project_01/core/exceptions/failure.dart';
 import 'package:vignesh_project_01/core/themes/chat_colors.dart';
 import 'package:vignesh_project_01/core/utils/enums.dart';
-import 'package:vignesh_project_01/features/chat/data/models/chat_response/chat_response_model.dart';
 import 'package:vignesh_project_01/features/chat/domain/entities/chat_detail_entity.dart';
 import 'package:vignesh_project_01/features/chat/domain/entities/message_entity.dart';
 import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
@@ -19,28 +18,39 @@ import 'package:vignesh_project_01/l10n/app_localizations.dart';
 /// Each send waits on a completer the test resolves.
 class _FakeChatRepository extends Fake implements ChatRepository {
   final sends = <String>[];
-  final _pending = <Completer<Either<Failure, ChatResponseModel>>>[];
+  final _pending = <Completer<Either<Failure, MessageEntity>>>[];
   Completer<Either<Failure, ChatDetailEntity>>? syncCompleter;
 
   @override
-  Future<Either<Failure, ChatResponseModel>> sendMessage({
+  Future<Either<Failure, MessageEntity>> sendMessage({
     required String userId,
     required String content,
   }) {
     sends.add(content);
-    final c = Completer<Either<Failure, ChatResponseModel>>();
+    final c = Completer<Either<Failure, MessageEntity>>();
     _pending.add(c);
     return c.future;
   }
 
-  void succeedNext() =>
-      _pending.removeAt(0).complete(Right(ChatResponseModel()));
-  void failNext() =>
-      _pending.removeAt(0).complete(Left(Failure(message: 'offline')));
+  void succeedNext() => _pending
+      .removeAt(0)
+      .complete(const Right(MessageEntity(isSentByMe: true)));
+  void failNext() => _pending
+      .removeAt(0)
+      .complete(const Left(Failure(debugMessage: 'offline')));
 
   @override
   Either<Failure, ChatDetailEntity> getChatDetail({required String id}) =>
       Right(ChatDetailEntity(messages: const []));
+
+  @override
+  void openChat(String chatId) {}
+
+  @override
+  void closeChat(String chatId) {}
+
+  @override
+  Future<void> markChatRead(String chatId) async {}
 
   @override
   Future<Either<Failure, ChatDetailEntity>> syncChatDetail({

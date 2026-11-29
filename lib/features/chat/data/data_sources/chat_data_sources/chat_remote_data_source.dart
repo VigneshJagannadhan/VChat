@@ -7,6 +7,7 @@ import 'package:vignesh_project_01/features/chat/data/data_sources/chat_data_sou
 import 'package:vignesh_project_01/features/chat/data/models/chat/chat_model.dart';
 import 'package:vignesh_project_01/features/chat/data/models/chat_detail/chat_detail_response_model.dart';
 import 'package:vignesh_project_01/features/chat/data/models/chat_response/chat_response_model.dart';
+import 'package:vignesh_project_01/features/chat/data/models/message/message_model.dart';
 
 class ChatRemoteDataSourcesImpl extends ChatRemoteDataSource {
   ApiService apiService;
@@ -55,7 +56,7 @@ class ChatRemoteDataSourcesImpl extends ChatRemoteDataSource {
 
   /// ---------------------- SEND MESSAGE ----------------------
   @override
-  Future<Either<Failure, ChatResponseModel>> sendMessage({
+  Future<Either<Failure, MessageModel>> sendMessage({
     required String userId,
     required String content,
   }) async {
@@ -63,6 +64,19 @@ class ChatRemoteDataSourcesImpl extends ChatRemoteDataSource {
       route: '${AppUrls.chats}/$userId/messages',
       data: {"content": content},
     );
-    return result.map((response) => ChatResponseModel.fromJson(response.data));
+    // The server responds with the created message.
+    return result.fold(
+      (error) => Left(error),
+      (response) => safeParse(() => MessageModel.fromJson(response.data)),
+    );
+  }
+
+  /// ---------------------- MARK READ ----------------------
+  @override
+  Future<Either<Failure, void>> markChatRead({required String chatId}) async {
+    final result = await apiService.post(
+      route: '${AppUrls.chats}/$chatId/read',
+    );
+    return result.map((_) {});
   }
 }

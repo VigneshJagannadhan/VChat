@@ -35,7 +35,7 @@ ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showGeneralSnackbar({
         const SizedBox(width: AppSpacing.md),
         Expanded(
           child: BodyText.medium(
-            errorMessage ?? AppLocalizations.of(context)!.generalErrorMessage,
+            errorMessage ?? AppLocalizations.of(context)!.errorUnknown,
           ),
         ),
       ],

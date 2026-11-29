@@ -41,13 +41,13 @@ class ChatColors extends ThemeExtension<ChatColors> {
     sentBubbleGradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [AppColors.violet, AppColors.pinkViolet],
+      colors: [AppColors.yellow, AppColors.amber],
     ),
-    onSentBubble: AppColors.white,
-    // Full white on purpose: any alpha drops the 10sp timestamp below 4.5:1
-    // on the pink end of the gradient. Hierarchy comes from size instead.
-    onSentBubbleMuted: AppColors.white,
-    sentBubbleError: AppColors.errorOnViolet,
+    onSentBubble: AppColors.black,
+    // Full black on purpose: yellow needs dark content, and any alpha would
+    // weaken the 10sp timestamp on the amber end. Hierarchy comes from size.
+    onSentBubbleMuted: AppColors.black,
+    sentBubbleError: AppColors.errorOnYellow,
     receivedBubble: AppColors.surfaceHigh,
     onReceivedBubble: AppColors.textPrimary,
     onReceivedBubbleMuted: AppColors.textSecondary,

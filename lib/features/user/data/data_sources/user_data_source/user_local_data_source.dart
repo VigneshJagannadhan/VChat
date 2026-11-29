@@ -19,11 +19,11 @@ class UserLocalDataSourceImpl extends UserLocalDataSource {
         box: HiveService.userListBox,
       );
       if (result == null) {
-        return Left(Failure(message: "No cache found"));
+        return const Left(Failure(debugMessage: "No cache found"));
       }
       return Right(UserListResponseModel.fromJson(result));
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(debugMessage: e.toString()));
     }
   }
 
@@ -44,11 +44,11 @@ class UserLocalDataSourceImpl extends UserLocalDataSource {
         box: HiveService.profileBox,
       );
       if (result == null) {
-        return Left(Failure(message: "No cache found"));
+        return const Left(Failure(debugMessage: "No cache found"));
       }
       return Right(UserModel.fromJson(result));
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(debugMessage: e.toString()));
     }
   }
 

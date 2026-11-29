@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
 import 'package:vignesh_project_01/core/exceptions/failure.dart';
 import 'package:vignesh_project_01/core/themes/chat_colors.dart';
 import 'package:vignesh_project_01/features/user/domain/entities/user_entity.dart';
@@ -15,6 +16,13 @@ import 'package:vignesh_project_01/l10n/app_localizations.dart';
 import 'package:vignesh_project_01/shared/presentation/cubits/locale/locale_cubit.dart';
 
 const _alice = UserEntity(id: 'u1', name: 'Alice', email: 'alice@example.com');
+
+/// What the backend returns for a username someone else has.
+const _usernameTaken = Failure(
+  code: ApiErrorCode.userUsernameTaken,
+  serverMessage: 'Username is already taken',
+  statusCode: 409,
+);
 
 /// Cached profile is [_alice]; sync and update wait on completers.
 class _FakeUserRepository extends Fake implements UserRepository {
@@ -64,11 +72,11 @@ void main() {
     test('failure keeps the old user and reports the failure', () async {
       final cubit = UserCubit(userRepository: repo)..getUserDetail();
       final save = cubit.updateProfile(name: 'Bob');
-      repo.update!.complete(Left(Failure(message: 'taken', errorCode: '409')));
+      repo.update!.complete(const Left(_usernameTaken));
       await save;
 
       expect(_loaded(cubit).user, _alice);
-      expect(_loaded(cubit).saveFailure?.errorCode, '409');
+      expect(_loaded(cubit).saveFailure?.code, ApiErrorCode.userUsernameTaken);
     });
 
     test('ignores a second save while one is in flight', () async {
@@ -168,10 +176,10 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Save'));
       await tester.pump();
 
-      repo.update!.complete(Left(Failure(message: 'x', errorCode: '409')));
+      repo.update!.complete(const Left(_usernameTaken));
       await tester.pump();
       await tester.pump();
-      expect(find.text('That name is already taken'), findsOneWidget);
+      expect(find.text('That username is already taken.'), findsOneWidget);
       expect(text(tester, 'Name'), 'Bob');
     });
 

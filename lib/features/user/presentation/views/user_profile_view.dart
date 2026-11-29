@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vignesh_project_01/core/extensions/api_error_l10n_extensions.dart';
 import 'package:vignesh_project_01/core/constants/app_enums.dart';
 import 'package:vignesh_project_01/core/constants/app_validators.dart';
 import 'package:vignesh_project_01/core/helpers/locale_helpers.dart';
@@ -98,9 +99,7 @@ class _UserProfileViewState extends State<UserProfileView> {
     } else {
       showGeneralSnackbar(
         context: context,
-        errorMessage: failure.errorCode == '409'
-            ? l10n.usernameTakenMessage
-            : failure.message,
+        errorMessage: l10n.failureMessage(failure),
       );
     }
   }
@@ -117,7 +116,7 @@ class _UserProfileViewState extends State<UserProfileView> {
           return switch (state) {
             UserIntial() || UserLoading() => const AppLoader(),
             UserFailure(:final failure) => AppErrorView(
-              message: failure.message,
+              message: l10n.failureMessage(failure),
               onRetry: _userCubit.getUserDetail,
             ),
             UserLoaded() => _ProfileForm(
@@ -200,7 +199,7 @@ class _ProfileForm extends StatelessWidget {
             ),
             AppButton.destructive(
               label: l10n.logoutButtonLabel,
-              onPressed: () => context.read<AuthCubit>().logout(context),
+              onPressed: () => context.read<AuthCubit>().logout(),
             ),
           ],
         ),

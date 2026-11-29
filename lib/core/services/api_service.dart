@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:vignesh_project_01/core/constants/app_urls.dart';
 import 'package:vignesh_project_01/core/di/locator.dart';
@@ -36,7 +37,9 @@ class ApiService {
         onSessionExpired: locator<SessionEvents>().notifyExpired,
         excludedPaths: {AppUrls.signin, AppUrls.signup},
       ),
-      LogInterceptor(requestBody: true, responseBody: true),
+      // Debug only: it prints to the device log, which other apps and
+      // tools can read, and bodies include passwords and tokens.
+      if (kDebugMode) LogInterceptor(requestBody: true, responseBody: true),
     ]);
   }
 

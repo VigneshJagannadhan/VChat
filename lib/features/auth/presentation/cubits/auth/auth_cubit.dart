@@ -80,13 +80,12 @@ class AuthCubit extends Cubit<AuthState> {
       userData: {"username": name, "email": email, "password": password},
     );
 
-    await authResponse.fold(
-      (error) async => emit(AuthFailure(failure: error)),
-      (response) async {
-        await _startSession(response);
-        emit(RegisterSuccess());
-      },
-    );
+    await authResponse.fold((error) async => emit(_failureState(error)), (
+      response,
+    ) async {
+      await _startSession(response);
+      emit(RegisterSuccess());
+    });
   }
 
   Future<void> login({required String email, required String password}) async {
@@ -96,13 +95,38 @@ class AuthCubit extends Cubit<AuthState> {
       userData: {"email": email, "password": password},
     );
 
-    await authResponse.fold(
-      (error) async => emit(AuthFailure(failure: error)),
-      (response) async {
-        await _startSession(response);
-        emit(LoginSuccess());
-      },
-    );
+    await authResponse.fold((error) async => emit(_failureState(error)), (
+      response,
+    ) async {
+      await _startSession(response);
+      emit(LoginSuccess());
+    });
+  }
+
+  /// Decides where [failure] is shown. Codes not listed here fall through
+  /// to the generic snackbar.
+  AuthFailure _failureState(Failure failure) => switch (failure.code) {
+    ApiErrorCode.authInvalidCredentials => AuthFailure(
+      failure: failure,
+      field: AuthField.password,
+    ),
+    // The backend matches on email or username; email is the likelier clash.
+    ApiErrorCode.authUserAlreadyExists => AuthFailure(
+      failure: failure,
+      field: AuthField.email,
+    ),
+    ApiErrorCode.validationMissingFields => AuthFailure(
+      failure: failure,
+      revalidateForm: true,
+    ),
+    _ => AuthFailure(failure: failure),
+  };
+
+  /// Drops an inline field error once the user edits the form or switches
+  /// between login and register.
+  void clearFieldError() {
+    final current = state;
+    if (current is AuthFailure && current.field != null) emit(AuthInitial());
   }
 
   /// Clears the session and emits [LoggedOut], which the app root turns

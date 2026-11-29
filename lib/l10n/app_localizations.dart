@@ -479,7 +479,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorAuthUserAlreadyExists.
   ///
   /// In en, this message translates to:
-  /// **'An account with this email already exists. Try logging in.'**
+  /// **'An account with this email or name already exists. Try logging in.'**
   String get errorAuthUserAlreadyExists;
 
   /// No description provided for @errorAuthTokenMissing.

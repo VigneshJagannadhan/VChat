@@ -116,6 +116,16 @@ class _AuthViewState extends State<AuthView> {
       body: ValueListenableBuilder(
         valueListenable: _isLogin,
         builder: (context, isLogin, _) {
+          final fieldFailure = switch (context.watch<AuthCubit>().state) {
+            final AuthFailure failure when failure.field != null => failure,
+            _ => null,
+          };
+          String? fieldError(AuthField field) => fieldFailure?.field == field
+              ? l10n.failureMessage(fieldFailure!.failure)
+              : null;
+          void clearFieldError(String _) =>
+              context.read<AuthCubit>().clearFieldError();
+
           return Form(
             key: _formKey,
             child: AppBodyColumn(
@@ -150,10 +160,14 @@ class _AuthViewState extends State<AuthView> {
                   textInputAction: TextInputAction.next,
                   autofillHints: const [AutofillHints.email],
                   validator: AppValidators.validateEmail,
+                  forceErrorText: fieldError(AuthField.email),
+                  onChanged: clearFieldError,
                 ),
                 AppTextField.password(
                   label: l10n.passwordLabel,
                   controller: _passwordController,
+                  forceErrorText: fieldError(AuthField.password),
+                  onChanged: clearFieldError,
                   textInputAction: TextInputAction.done,
                   onFieldSubmitted: (_) => _submit(isLogin),
                   validator: isLogin
@@ -163,11 +177,19 @@ class _AuthViewState extends State<AuthView> {
                 BlocConsumer<AuthCubit, AuthState>(
                   listener: (context, state) {
                     switch (state) {
-                      case AuthFailure(:final failure):
-                        showGeneralSnackbar(
-                          context: context,
-                          errorMessage: l10n.failureMessage(failure),
-                        );
+                      case AuthFailure(
+                        :final failure,
+                        :final field,
+                        :final revalidateForm,
+                      ):
+                        if (revalidateForm) _formKey.currentState?.validate();
+                        // Field errors are shown under their field instead.
+                        if (field == null) {
+                          showGeneralSnackbar(
+                            context: context,
+                            errorMessage: l10n.failureMessage(failure),
+                          );
+                        }
                       case LoginSuccess():
                         _goToHome();
                       case RegisterSuccess():
@@ -192,6 +214,7 @@ class _AuthViewState extends State<AuthView> {
                           ? l10n.noAccountPrompt
                           : l10n.haveAccountPrompt,
                       onPressed: () {
+                        context.read<AuthCubit>().clearFieldError();
                         _formKey.currentState?.reset();
                         _isLogin.value = !_isLogin.value;
                       },

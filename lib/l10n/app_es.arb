@@ -63,7 +63,7 @@
   "errorValidationFailed": "Algunos datos no son válidos. Revísalos e inténtalo de nuevo.",
   "errorResourceConflict": "Esto se modificó en otro lugar. Actualiza e inténtalo de nuevo.",
   "errorAuthInvalidCredentials": "Correo electrónico o contraseña incorrectos.",
-  "errorAuthUserAlreadyExists": "Ya existe una cuenta con este correo electrónico. Intenta iniciar sesión.",
+  "errorAuthUserAlreadyExists": "Ya existe una cuenta con este correo electrónico o nombre. Intenta iniciar sesión.",
   "errorAuthTokenMissing": "Inicia sesión para continuar.",
   "errorAuthTokenInvalid": "Tu sesión ya no es válida. Vuelve a iniciar sesión.",
   "errorAuthTokenExpired": "Tu sesión ha caducado. Vuelve a iniciar sesión.",

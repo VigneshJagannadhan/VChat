@@ -74,7 +74,7 @@
   "errorValidationFailed": "Some details aren't valid. Please check them and try again.",
   "errorResourceConflict": "This was changed elsewhere. Refresh and try again.",
   "errorAuthInvalidCredentials": "Incorrect email or password.",
-  "errorAuthUserAlreadyExists": "An account with this email already exists. Try logging in.",
+  "errorAuthUserAlreadyExists": "An account with this email or name already exists. Try logging in.",
   "errorAuthTokenMissing": "Please log in to continue.",
   "errorAuthTokenInvalid": "Your session is no longer valid. Please log in again.",
   "errorAuthTokenExpired": "Your session has expired. Please log in again.",

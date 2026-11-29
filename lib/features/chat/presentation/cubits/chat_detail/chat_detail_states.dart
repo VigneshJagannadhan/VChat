@@ -67,3 +67,14 @@ class ChatDetailFailure extends ChatDetailState {
   @override
   List<Object?> get props => [failure];
 }
+
+/// The chat no longer exists or the user isn't in it. The screen should
+/// close with [failure]'s message instead of showing the chat.
+class ChatDetailUnavailable extends ChatDetailState {
+  final Failure failure;
+
+  const ChatDetailUnavailable(this.failure);
+
+  @override
+  List<Object?> get props => [failure];
+}

@@ -27,6 +27,8 @@ class ChatViewMessageBody extends StatelessWidget {
         ChatDetailLoaded(:final messages) when messages.isEmpty => emptyView,
         ChatDetailLoaded() => MessageList(state: state),
         ChatDetailInitial() => emptyView,
+        // The screen is closing.
+        ChatDetailUnavailable() => const SizedBox.shrink(),
       },
     );
   }

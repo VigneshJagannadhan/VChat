@@ -11,7 +11,10 @@ import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_detail
 import 'package:vignesh_project_01/features/chat/presentation/widgets/chat_view_appbar.dart';
 import 'package:vignesh_project_01/features/chat/presentation/widgets/chat_view_bottom_nav.dart';
 import 'package:vignesh_project_01/features/chat/presentation/widgets/chat_view_message_body.dart';
+import 'package:vignesh_project_01/core/extensions/api_error_l10n_extensions.dart';
+import 'package:vignesh_project_01/features/chat/presentation/views/chat_list_view.dart';
 import 'package:vignesh_project_01/l10n/app_localizations.dart';
+import 'package:vignesh_project_01/shared/others/snackbars/general_snackbar.dart';
 import 'package:vignesh_project_01/shared/presentation/widgets/app_scaffold.dart';
 import 'package:vignesh_project_01/shared/presentation/widgets/app_sync_banner.dart';
 import 'package:vignesh_project_01/features/chat/domain/entities/participant_entity.dart';
@@ -33,6 +36,10 @@ class _ChatViewState extends State<ChatView> {
   SocketService socketService = locator<SocketService>();
 
   final List<StreamSubscription<Object?>> _socketSubscriptions = [];
+
+  /// Set once the screen starts closing, so a second unavailable state
+  /// during the pop animation doesn't pop the screen below too.
+  bool _isLeaving = false;
 
   @override
   void initState() {
@@ -80,26 +87,43 @@ class _ChatViewState extends State<ChatView> {
     super.dispose();
   }
 
+  /// The chat is gone or no longer the user's: close it and say why.
+  void _leaveUnavailableChat(BuildContext context, ChatDetailState state) {
+    if (state is! ChatDetailUnavailable || _isLeaving) return;
+    _isLeaving = true;
+    showGeneralSnackbar(
+      context: context,
+      errorMessage: AppLocalizations.of(context)!.failureMessage(state.failure),
+    );
+    final navigator = Navigator.of(context);
+    navigator.canPop()
+        ? navigator.pop()
+        : navigator.pushReplacementNamed(ChatListView.route);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return AppScaffold(
-      appBar: ChatViewAppBar(name: widget.participant?.displayName ?? ''),
-      banner: BlocBuilder<ChatDetailCubit, ChatDetailState>(
-        builder: (context, state) => AppSyncBanner(
-          visible:
-              state is ChatDetailLoading ||
-              (state is ChatDetailLoaded && state.isSyncing),
-          message: AppLocalizations.of(context)!.syncingMessagesLabel,
-        ),
-      ),
-      body: Column(
-        children: [
-          const Expanded(child: ChatViewMessageBody()),
-          ChatViewBottomNav(
-            messageController: _messageController,
-            chatId: widget.chatId,
+    return BlocListener<ChatDetailCubit, ChatDetailState>(
+      listener: _leaveUnavailableChat,
+      child: AppScaffold(
+        appBar: ChatViewAppBar(name: widget.participant?.displayName ?? ''),
+        banner: BlocBuilder<ChatDetailCubit, ChatDetailState>(
+          builder: (context, state) => AppSyncBanner(
+            visible:
+                state is ChatDetailLoading ||
+                (state is ChatDetailLoaded && state.isSyncing),
+            message: AppLocalizations.of(context)!.syncingMessagesLabel,
           ),
-        ],
+        ),
+        body: Column(
+          children: [
+            const Expanded(child: ChatViewMessageBody()),
+            ChatViewBottomNav(
+              messageController: _messageController,
+              chatId: widget.chatId,
+            ),
+          ],
+        ),
       ),
     );
   }

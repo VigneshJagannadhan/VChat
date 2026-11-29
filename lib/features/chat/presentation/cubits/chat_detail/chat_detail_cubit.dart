@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
+import 'package:vignesh_project_01/core/exceptions/failure.dart';
 import 'package:vignesh_project_01/core/utils/enums.dart';
 import 'package:vignesh_project_01/features/chat/domain/entities/message_entity.dart';
 import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
@@ -43,6 +45,7 @@ class ChatDetailCubit extends Cubit<ChatDetailState>
 
     syncResult.fold(
       (failure) {
+        if (_closeChatIfUnavailable(id, failure)) return;
         if (state is! ChatDetailLoaded) {
           emit(ChatDetailFailure(failure));
         }
@@ -72,6 +75,21 @@ class ChatDetailCubit extends Cubit<ChatDetailState>
         }
       },
     );
+  }
+
+  /// Emits [ChatDetailUnavailable] if [failure] means chat [chatId] is
+  /// gone or not the user's, and that chat is the one on screen. Cached
+  /// messages don't help here, so this applies even when they're shown.
+  bool _closeChatIfUnavailable(String? chatId, Failure failure) {
+    final isUnavailable = switch (failure.code) {
+      ApiErrorCode.chatNotParticipant || ApiErrorCode.chatNotFound => true,
+      _ => false,
+    };
+    if (!isUnavailable || chatId == null || chatId != currentChatRoomId) {
+      return false;
+    }
+    emit(ChatDetailUnavailable(failure));
+    return true;
   }
 
   /// Call when the chat screen closes.
@@ -181,9 +199,14 @@ class ChatDetailCubit extends Cubit<ChatDetailState>
       content: message.content ?? '',
     );
     if (!isCurrentSession(session)) return;
+    final failure = result.getLeft().toNullable();
+    if (failure != null &&
+        _closeChatIfUnavailable(message.chatRoomId, failure)) {
+      return;
+    }
     updateMessageStatus(
       messageId: message.id!,
-      status: result.isRight() ? MessageStatus.success : MessageStatus.failed,
+      status: failure == null ? MessageStatus.success : MessageStatus.failed,
     );
   }
 

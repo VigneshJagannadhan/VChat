@@ -69,14 +69,40 @@ void main() {
       expect(_loaded(cubit).saveFailure, isNull);
     });
 
-    test('failure keeps the old user and reports the failure', () async {
+    test(
+      'name rejection keeps the old user and marks the name field',
+      () async {
+        final cubit = UserCubit(userRepository: repo)..getUserDetail();
+        final save = cubit.updateProfile(name: 'Bob');
+        repo.update!.complete(const Left(_usernameTaken));
+        await save;
+
+        expect(_loaded(cubit).user, _alice);
+        expect(_loaded(cubit).nameError?.code, ApiErrorCode.userUsernameTaken);
+        expect(_loaded(cubit).saveFailure, isNull);
+
+        cubit.clearNameError();
+        expect(_loaded(cubit).nameError, isNull);
+      },
+    );
+
+    test('invalid username also marks the name field', () async {
       final cubit = UserCubit(userRepository: repo)..getUserDetail();
       final save = cubit.updateProfile(name: 'Bob');
-      repo.update!.complete(const Left(_usernameTaken));
+      repo.update!.complete(
+        const Left(Failure(code: ApiErrorCode.userInvalidUsername)),
+      );
       await save;
+      expect(_loaded(cubit).nameError?.code, ApiErrorCode.userInvalidUsername);
+    });
 
-      expect(_loaded(cubit).user, _alice);
-      expect(_loaded(cubit).saveFailure?.code, ApiErrorCode.userUsernameTaken);
+    test('other failures are reported as a save failure', () async {
+      final cubit = UserCubit(userRepository: repo)..getUserDetail();
+      final save = cubit.updateProfile(name: 'Bob');
+      repo.update!.complete(const Left(Failure(code: ApiErrorCode.noInternet)));
+      await save;
+      expect(_loaded(cubit).saveFailure?.code, ApiErrorCode.noInternet);
+      expect(_loaded(cubit).nameError, isNull);
     });
 
     test('ignores a second save while one is in flight', () async {
@@ -167,7 +193,7 @@ void main() {
       expect(find.text('Enter a valid name'), findsOneWidget);
     });
 
-    testWidgets('taken name shows a message and keeps the edit', (
+    testWidgets('taken name shows under the field and keeps the edit', (
       tester,
     ) async {
       await pumpView(tester);
@@ -179,8 +205,20 @@ void main() {
       repo.update!.complete(const Left(_usernameTaken));
       await tester.pump();
       await tester.pump();
-      expect(find.text('That username is already taken.'), findsOneWidget);
+      expect(
+        tester.widget<TextField>(field('Name')).decoration?.errorText,
+        'That username is already taken.',
+      );
+      expect(find.byType(SnackBar), findsNothing);
       expect(text(tester, 'Name'), 'Bob');
+
+      await tester.enterText(field('Name'), 'Bobby');
+      await tester.pump();
+      expect(
+        tester.widget<TextField>(field('Name')).decoration?.errorText,
+        isNull,
+        reason: 'editing clears it',
+      );
     });
 
     testWidgets('background sync does not wipe an edit', (tester) async {

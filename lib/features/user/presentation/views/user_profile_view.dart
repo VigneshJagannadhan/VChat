@@ -85,6 +85,9 @@ class _UserProfileViewState extends State<UserProfileView> {
       return;
     }
 
+    // Shown under the name field by the form instead.
+    if (state.nameError != null) return;
+
     final l10n = AppLocalizations.of(context)!;
     final failure = state.saveFailure;
     if (failure == null) {
@@ -166,6 +169,11 @@ class _ProfileForm extends StatelessWidget {
               textInputAction: TextInputAction.done,
               autofillHints: const [AutofillHints.name],
               validator: AppValidators.validateName,
+              forceErrorText: switch (state.nameError) {
+                final error? => l10n.failureMessage(error),
+                null => null,
+              },
+              onChanged: (_) => context.read<UserCubit>().clearNameError(),
               onFieldSubmitted: (_) => onSave(),
             ),
             // Email is the login identity; the backend doesn't allow changing it.

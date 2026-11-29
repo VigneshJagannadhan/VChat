@@ -7,7 +7,7 @@ Found on 2026-11-16 while investigating "home screen loads indefinitely / new ch
 | 1 | Previous account's session is used after logout and re-login | App - Auth | High | In PR #5 |
 | 2 | Empty chat list looks like an endless loader | App - UI | Medium | In PR #5 |
 | 3 | FCM token is never registered on login or register | App - Auth / Push | High | Open |
-| 4 | Previous user's screen state survives logout | App - State | Medium | Open |
+| 4 | Previous user's screen state survives logout | App - State | Medium | Fixed in `bug/session-leaks-after-logout` |
 | 5 | Splash chat preload overwrites itself | App - Chat | Medium | Open |
 | 6 | Chat list request can hang forever on the server | Backend - Chat | High | Open |
 | 7 | Expired or invalid session does not log the user out | App - Auth | High | Fixed in `feat/logout-on-session-expiry` |
@@ -15,14 +15,18 @@ Found on 2026-11-16 while investigating "home screen loads indefinitely / new ch
 | 9 | Malformed success response escapes error handling | App - Data | Medium | Open |
 | 10 | Passwords are written to device logs in release builds | App - Security | High | Fixed in `bug/release-logs-leak-credentials` |
 | 11 | Template widget test always fails | App - Tests | Low | Open |
-| 12 | Socket stays connected after logout on a cold start | App - Realtime | High | Open |
+| 12 | Socket stays connected after logout on a cold start | App - Realtime | High | Fixed in `bug/session-leaks-after-logout` |
 | 13 | Device keeps receiving pushes after the session expires | Backend - Push | Medium | Open |
 | 14 | Failed screen's error briefly shows before session-expiry logout | App - UI | Low | Open |
 | 15 | Access token is saved as the refresh token | App - Auth | Low | Open |
+| 16 | A sync that finishes after logout writes the previous user's data to the cache | App - Data | Medium | Open |
+| 17 | Socket identifies the user by id only, with no token | Backend - Realtime | High | Open |
 
 Items 7-11 found on 2026-11-28 while adding backend error code handling (`feat/api-error-codes`).
 
 Items 12-15 found on 2026-11-28 while adding session expiry logout (`feat/logout-on-session-expiry`).
+
+Items 16-17 found on 2026-11-29 while fixing #4 and #12 (`bug/session-leaks-after-logout`).
 
 ---
 
@@ -107,7 +111,7 @@ Save the access token and call `tokenProvider.updateToken(...)` first, then regi
 
 ## 4. Previous user's screen state survives logout
 
-**Type:** Bug | **Severity:** Medium | **Status:** Open
+**Type:** Bug | **Severity:** Medium | **Status:** Fixed in `bug/session-leaks-after-logout`
 
 **Description**
 `ChatCubit`, `UserListCubit` and `ChatDetailCubit` are provided at app level and are never reset on logout. Their `reset()` methods exist but nothing calls them. The next user can briefly see the previous user's chat list, user list or messages before new data loads.
@@ -117,6 +121,9 @@ Save the access token and call `tokenProvider.updateToken(...)` first, then regi
 
 **Suggested Fix**
 Call `reset()` on every user-scoped cubit during logout. Long term, move login and logout into a single session manager that owns token, socket, storage and cubit resets.
+
+**Fix Applied**
+User-scoped cubits (`ChatCubit`, `ChatDetailCubit`, `UserListCubit`, `UserCubit`) use the `SessionScoped` mixin. `SessionEndListener` resets them all on `LoggedOut`, before navigating to login. Each cubit drops results from requests started before the reset, so a late response can't bring the previous user's data back. The cache side of this is #16.
 
 **Acceptance Criteria**
 - After logout and login as another account, no data from the previous account is visible at any point.
@@ -252,7 +259,7 @@ Delete it, or replace it with a real app smoke test.
 
 ## 12. Socket stays connected after logout on a cold start
 
-**Type:** Bug | **Severity:** High | **Status:** Open
+**Type:** Bug | **Severity:** High | **Status:** Fixed in `bug/session-leaks-after-logout`
 
 **Description**
 If the app starts with a saved session, logging out (manually or because the session expired) leaves the socket connected as the previous user. It keeps receiving that user's realtime events.
@@ -267,6 +274,9 @@ If the app starts with a saved session, logging out (manually or because the ses
 
 **Suggested Fix**
 Call `socketService.disconnect()` directly in `logout`, and start the lifecycle observer whenever a session exists (login or restored), not only on login.
+
+**Fix Applied**
+`AppLifecycleHelper` is started once in `main()` for the whole app (reconnecting is a no-op while logged out). Logout calls the new `SocketService.endSession()` first, which disconnects and forgets joined chat rooms. Previously the next user's connection rejoined the previous user's rooms.
 
 **Acceptance Criteria**
 - After logout, no socket connection remains, whether the session started from login or from a restored session.
@@ -321,6 +331,39 @@ Remove the call (and the refresh token storage) until the backend supports refre
 
 **Acceptance Criteria**
 - Only the access token is stored after login.
+
+---
+
+## 16. A sync that finishes after logout writes the previous user's data to the cache
+
+**Type:** Bug | **Severity:** Medium | **Status:** Open
+
+**Description**
+If the user logs out while a chat list, chat detail, user list or profile sync is in flight, and the server still answers it successfully, the repository saves that response to Hive after logout already cleared it. The next account to log in on the device briefly sees the previous account's cached data until its own sync finishes.
+
+**Root Cause**
+`ChatRepositoryImpl` and `UserRepositoryImpl` save every successful sync to the local cache (`saveChatList`, `saveChatDetail`, `saveUserList`, `saveProfileDetail`) without checking that the session that started the request is still the current one. The cubits drop these late results since #4, but the repositories don't.
+
+**Suggested Fix**
+Capture the user id (or a session counter) before the request, and skip the cache write if it changed. Long term, scope repositories to the session (see #4 Fix 1).
+
+**Acceptance Criteria**
+- Logging out during a sync and logging in as another account never shows the previous account's chats, users or profile.
+
+---
+
+## 17. Socket identifies the user by id only, with no token
+
+**Type:** Bug | **Severity:** High | **Status:** Open | **Repo:** VChat-backend (and app)
+
+**Description**
+`SocketService.connect` (`lib/core/services/socket_service.dart`) connects without any auth and identifies the user by emitting `setup` with the plain user id. Unless the backend verifies identity some other way, any client that knows a user id can receive that user's realtime messages, typing events and read receipts.
+
+**Suggested Fix**
+Backend: require the JWT in the socket handshake (`auth: { token }`) and derive the user id from it, ignoring the id in `setup`. App: pass the token with `OptionBuilder().setAuth({'token': ...})` and reconnect when it changes. Needs verifying on the backend first.
+
+**Acceptance Criteria**
+- A socket connection without a valid token is rejected, and a user can only join rooms of chats they participate in.
 
 ---
 

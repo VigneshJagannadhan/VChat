@@ -49,6 +49,7 @@
   "confirmDialogMessage": "Are you sure you want to perform this action?",
   "messageNotSentLabel": "Not sent. Tap to retry",
   "retrySendHint": "Retry sending",
+  "profileUpdatedMessage": "Profile updated",
   "unreadMessagesLabel": "{count, plural, =1{1 unread message} other{{count} unread messages}}",
   "@unreadMessagesLabel": {
     "description": "Unread divider in a chat, and the screen reader label of a chat list unread badge",

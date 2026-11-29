@@ -158,6 +158,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retrySendHint => 'Retry sending';
 
   @override
+  String get profileUpdatedMessage => 'Profile updated';
+
+  @override
   String unreadMessagesLabel(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

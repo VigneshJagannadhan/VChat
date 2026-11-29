@@ -392,6 +392,12 @@ abstract class AppLocalizations {
   /// **'Retry sending'**
   String get retrySendHint;
 
+  /// No description provided for @profileUpdatedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated'**
+  String get profileUpdatedMessage;
+
   /// Unread divider in a chat, and the screen reader label of a chat list unread badge
   ///
   /// In en, this message translates to:

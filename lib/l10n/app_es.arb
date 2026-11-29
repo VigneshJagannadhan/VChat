@@ -49,6 +49,7 @@
   "confirmDialogMessage": "¿Seguro que quieres realizar esta acción?",
   "messageNotSentLabel": "No enviado. Toca para reintentar",
   "retrySendHint": "Reintentar envío",
+  "profileUpdatedMessage": "Perfil actualizado",
   "unreadMessagesLabel": "{count, plural, =1{1 mensaje no leído} other{{count} mensajes no leídos}}",
   "errorUnknown": "Algo salió mal. Por favor, inténtalo de nuevo.",
   "errorNoInternet": "Sin conexión a internet. Revisa tu conexión e inténtalo de nuevo.",

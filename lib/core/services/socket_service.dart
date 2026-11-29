@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:developer';
+import 'package:flutter/foundation.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 import 'package:vignesh_project_01/core/constants/app_urls.dart';
 import 'package:vignesh_project_01/core/di/locator.dart';
@@ -157,6 +158,17 @@ class SocketService {
   /// ------------------------------------------------------------
   /// CLEANUP
   /// ------------------------------------------------------------
+  /// Disconnects and forgets the joined chat rooms, so the next user's
+  /// connection doesn't rejoin them. Call on logout; [disconnect] keeps
+  /// the rooms for a reconnect.
+  void endSession() {
+    _joinedChats.clear();
+    disconnect();
+  }
+
+  @visibleForTesting
+  Set<String> get joinedChats => Set.unmodifiable(_joinedChats);
+
   /// Closes the connection. The event streams stay open for the next
   /// [connect].
   void disconnect() {

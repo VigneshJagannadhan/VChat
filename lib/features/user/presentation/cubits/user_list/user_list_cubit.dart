@@ -1,13 +1,16 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vignesh_project_01/features/user/domain/repositories/user_repository.dart';
 import 'package:vignesh_project_01/features/user/presentation/cubits/user_list/user_list_states.dart';
+import 'package:vignesh_project_01/shared/presentation/cubits/session_scoped.dart';
 
-class UserListCubit extends Cubit<UserListState> {
+class UserListCubit extends Cubit<UserListState>
+    with SessionScoped<UserListState> {
   final UserRepository userRepository;
 
   UserListCubit({required this.userRepository}) : super(UserListInitial());
 
   Future<void> fetchUsers({String? search}) async {
+    final session = this.session;
     emit(UserListLoading());
 
     final localResult = userRepository.fetchUserList(search: search);
@@ -17,6 +20,7 @@ class UserListCubit extends Cubit<UserListState> {
     });
 
     final result = await userRepository.syncUserList(search: search);
+    if (!isCurrentSession(session)) return;
 
     result.fold(
       (failure) {
@@ -33,7 +37,6 @@ class UserListCubit extends Cubit<UserListState> {
     );
   }
 
-  void reset() {
-    emit(UserListInitial());
-  }
+  @override
+  UserListState get initialSessionState => UserListInitial();
 }

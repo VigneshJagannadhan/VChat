@@ -4,8 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vignesh_project_01/features/chat/domain/entities/chat_entity.dart';
 import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
 import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_list/chat_list_states.dart';
+import 'package:vignesh_project_01/shared/presentation/cubits/session_scoped.dart';
 
-class ChatCubit extends Cubit<ChatListState> {
+class ChatCubit extends Cubit<ChatListState> with SessionScoped<ChatListState> {
   final ChatRepository chatRepository;
 
   ChatCubit({required this.chatRepository}) : super(ChatListInitial()) {
@@ -30,6 +31,7 @@ class ChatCubit extends Cubit<ChatListState> {
   /// instead of switching to the full-screen loader.
   Future<void> getChatList({String? search}) async {
     final request = ++_latestRequest;
+    final session = this.session;
     _search = search;
 
     chatRepository.getChatList(search: search).fold(
@@ -41,7 +43,7 @@ class ChatCubit extends Cubit<ChatListState> {
     );
 
     final syncResult = await chatRepository.syncChatList(search: search);
-    if (request != _latestRequest) return;
+    if (request != _latestRequest || !isCurrentSession(session)) return;
 
     syncResult.fold(
       (failure) {
@@ -60,7 +62,9 @@ class ChatCubit extends Cubit<ChatListState> {
 
   Future<String> getChatRoomId({required String id}) async {
     String chatRoomId = '';
+    final session = this.session;
     final result = await chatRepository.getChatRoomId(id: id);
+    if (!isCurrentSession(session)) return chatRoomId;
 
     result.fold((failure) => emit(ChatListFailure(failure)), (response) {
       chatRoomId = response.id ?? '';
@@ -110,9 +114,11 @@ class ChatCubit extends Cubit<ChatListState> {
     }
   }
 
-  void reset() {
-    emit(ChatListInitial());
-  }
+  @override
+  ChatListState get initialSessionState => ChatListInitial();
+
+  @override
+  void onReset() => _search = null;
 
   @override
   Future<void> close() async {

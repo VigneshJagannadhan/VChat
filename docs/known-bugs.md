@@ -21,12 +21,22 @@ Found on 2026-11-16 while investigating "home screen loads indefinitely / new ch
 | 15 | Access token is saved as the refresh token | App - Auth | Low | Open |
 | 16 | A sync that finishes after logout writes the previous user's data to the cache | App - Data | Medium | Open |
 | 17 | Socket identifies the user by id only, with no token | Backend - Realtime | High | Open |
+| 18 | Logged-out users skip the version check | App - Update | Medium | Open |
+| 19 | Passwords are trimmed before they are sent | App - Auth | Medium | Open |
+| 20 | Form validation messages are not localized | App - l10n | Low | Open |
+| 21 | Leftover `print` on the register screen | App - Code quality | Low | Open |
+| 22 | Starting a chat does not validate the other user | Backend - Chat | Medium | Open |
+| 23 | "User already exists" does not say which field clashed | Backend - Auth | Low | Open |
+| 24 | A chat the user can no longer access stays in the chat list | App - Chat | Low | Open |
+| 25 | Profile background sync clears the inline name error | App - Profile | Low | Open |
 
 Items 7-11 found on 2026-11-28 while adding backend error code handling (`feat/api-error-codes`).
 
 Items 12-15 found on 2026-11-28 while adding session expiry logout (`feat/logout-on-session-expiry`).
 
 Items 16-17 found on 2026-11-29 while fixing #4 and #12 (`bug/session-leaks-after-logout`).
+
+Items 18-25 found on 2026-11-29 while moving form errors inline (`feat/inline-api-errors`).
 
 ---
 
@@ -367,10 +377,140 @@ Backend: require the JWT in the socket handshake (`auth: { token }`) and derive 
 
 ---
 
+## 18. Logged-out users skip the version check
+
+**Type:** Bug | **Severity:** Medium | **Status:** Open
+
+**Description**
+The version check (`UpdateCubit.checkForUpdate`) only runs from `ChatListView.initState`, which needs a logged-in user. A user who is logged out, or whose session expired, never sees the update dialog, so a forced update doesn't block them until they log in.
+
+**Steps to Reproduce**
+1. Set `forceUpdate: true` with a version newer than the installed app on the backend.
+2. Log out, then kill and reopen the app.
+3. The login screen shows with no update dialog.
+
+**Root Cause**
+The check is tied to the home screen, not to app start.
+
+**Suggested Fix**
+Run the check once at app start (splash or app root) and show the dialog from a listener above the navigator. Keep it non-blocking on failure, as it is now.
+
+**Acceptance Criteria**
+- A forced update blocks the app on any screen, logged in or not.
+- A failed version check (network error, APP_VERSION_NOT_FOUND) never blocks launch.
+
+---
+
+## 19. Passwords are trimmed before they are sent
+
+**Type:** Bug | **Severity:** Medium | **Status:** Open
+
+**Description**
+`_AuthViewState._submit` (`lib/features/auth/presentation/views/auth_view.dart`) calls `.trim()` on the password for both login and register. A password with a leading or trailing space is silently saved without it, and the validators check the untrimmed value, so what is validated isn't what is sent.
+
+**Suggested Fix**
+Send the password exactly as typed. Only trim the email and name.
+
+**Acceptance Criteria**
+- Registering with `" Abcdef1! "` and logging in with the same value works, and logging in with `"Abcdef1!"` fails.
+
+---
+
+## 20. Form validation messages are not localized
+
+**Type:** Bug | **Severity:** Low | **Status:** Open
+
+**Description**
+`AppValidators` (`lib/core/constants/app_validators.dart`) returns hardcoded English strings ("Email cannot be empty", "Enter a valid name", ...). Spanish users see English errors under form fields.
+
+**Suggested Fix**
+Move the messages to the ARB files and make the validators take `AppLocalizations` (or return an error enum the UI localizes).
+
+**Acceptance Criteria**
+- With the app in Spanish, every field validation message is in Spanish.
+
+---
+
+## 21. Leftover `print` on the register screen
+
+**Type:** Bug | **Severity:** Low | **Status:** Open
+
+**Description**
+`ProfileImageWidget.onSelected` in `auth_view.dart` prints the picked file path with `print`, which the `avoid_print` lint flags. The picked image is also never used (see the "profile pic never uploaded" item on the roadmap).
+
+**Suggested Fix**
+Remove the `print` when the profile picture upload is implemented.
+
+**Acceptance Criteria**
+- `flutter analyze` reports no `avoid_print`.
+
+---
+
+## 22. Starting a chat does not validate the other user
+
+**Type:** Bug | **Severity:** Medium | **Status:** Open | **Repo:** VChat-backend
+
+**Description**
+`accessChat` (`POST /api/chats`) only checks that `userId` was sent. With the caller's own id, an unknown id, or a malformed id, it creates a chat anyway. CHAT_SELF_MESSAGE and USER_NOT_FOUND are only thrown by `POST /api/chats/send`, which the app doesn't use.
+
+**Suggested Fix**
+In `accessChat`, reject an invalid id (VALIDATION_INVALID_ID), the caller's own id (CHAT_SELF_MESSAGE) and an unknown user (USER_NOT_FOUND) before creating the chat. The app already shows these as a snackbar.
+
+**Acceptance Criteria**
+- `POST /api/chats` with your own id, an unknown id or a malformed id returns the matching error code and creates no chat.
+
+---
+
+## 23. "User already exists" does not say which field clashed
+
+**Type:** Bug | **Severity:** Low | **Status:** Open | **Repo:** VChat-backend (then app)
+
+**Description**
+`registerUser` throws AUTH_USER_ALREADY_EXISTS when either the email or the username is taken. The app shows it under the email field with "email or name" wording, because it can't tell which one.
+
+**Suggested Fix**
+Backend: return separate codes (for example AUTH_EMAIL_TAKEN and AUTH_USERNAME_TAKEN). App: show each under its own field.
+
+**Acceptance Criteria**
+- Registering with a taken name and a new email shows the error under the name field only.
+
+---
+
+## 24. A chat the user can no longer access stays in the chat list
+
+**Type:** Bug | **Severity:** Low | **Status:** Open
+
+**Description**
+When a chat returns CHAT_NOT_PARTICIPANT or CHAT_NOT_FOUND, the chat screen now closes with a message (`feat/inline-api-errors`). The chat stays in the Hive cache and the home list, so tapping it again opens and closes it again.
+
+**Suggested Fix**
+On `ChatDetailUnavailable`, remove the chat from the local cache and from `ChatCubit`'s list.
+
+**Acceptance Criteria**
+- After a chat is closed as unavailable, it no longer appears in the chat list.
+
+---
+
+## 25. Profile background sync clears the inline name error
+
+**Type:** Bug | **Severity:** Low | **Status:** Open
+
+**Description**
+`UserCubit.getUserDetail` emits `UserLoaded` without `nameError` when its server sync finishes. If a save is rejected (username taken) before that sync completes, the error under the name field disappears even though the user hasn't edited it.
+
+**Suggested Fix**
+Carry `nameError` over when the sync emits a new `UserLoaded`, unless the name changed.
+
+**Acceptance Criteria**
+- A name error stays visible until the user edits the name or saves again.
+
+---
+
 ## Notes (not tickets)
 
 - PR #13 (profile save) uses `failure.errorCode == '409'` and `failure.message`, which `feat/api-error-codes` removes. Whichever merges second must switch to `failure.code == ApiErrorCode.userUsernameTaken` and drop `usernameTakenMessage` in favour of `errorUserUsernameTaken`.
 - For error codes the app doesn't know yet, the backend's English `message` is shown as a fallback, including to Spanish users. This follows the backend contract.
 - The Spanish error messages added in `feat/api-error-codes` should be reviewed by a native speaker.
+- `AppUrls.sendMessage` (`chats/send`) is unused. The app sends messages through `chats/:chatId/messages`, so CHAT_SELF_MESSAGE and USER_NOT_FOUND can't reach the app today (see #22).
 
 - `.env` currently points `BASE_URL` to `http://localhost:3000/`. This only works on the iOS simulator. Use `10.0.2.2` for the Android emulator and the Mac's LAN IP for physical devices. Do not commit this change.

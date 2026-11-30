@@ -22,7 +22,19 @@ class LoggedOut extends AuthState {
   final ApiErrorCode? reason;
 }
 
+/// The login/register form field an error belongs to.
+enum AuthField { email, password }
+
 class AuthFailure extends AuthState {
+  AuthFailure({required this.failure, this.field, this.revalidateForm = false});
+
   final Failure failure;
-  AuthFailure({required this.failure});
+
+  /// Set when the error belongs under a form field. The UI shows it there
+  /// instead of in a snackbar.
+  final AuthField? field;
+
+  /// The server says fields are missing, so the form should run its
+  /// validators again to point at them.
+  final bool revalidateForm;
 }

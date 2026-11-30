@@ -14,14 +14,20 @@ class UserLoaded extends UserStates {
   /// A profile update is in flight.
   final bool isSaving;
 
-  /// Set when the last profile update failed; cleared on the next save.
+  /// Set when the last profile update failed for a reason shown as a
+  /// snackbar; cleared on the next save.
   final Failure? saveFailure;
+
+  /// Set when the last profile update was rejected because of the name
+  /// itself; shown under the name field until the user edits it.
+  final Failure? nameError;
 
   UserLoaded({
     required this.user,
     required this.isSyncing,
     this.isSaving = false,
     this.saveFailure,
+    this.nameError,
   });
 }
 

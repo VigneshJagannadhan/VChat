@@ -23,6 +23,7 @@ class AppTextField extends StatefulWidget {
     this.keyboardType,
     this.textInputAction,
     this.validator,
+    this.forceErrorText,
     this.onChanged,
     this.onFieldSubmitted,
     this.focusNode,
@@ -43,6 +44,7 @@ class AppTextField extends StatefulWidget {
     this.label,
     this.hint,
     this.validator,
+    this.forceErrorText,
     this.onChanged,
     this.onFieldSubmitted,
     this.focusNode,
@@ -79,6 +81,7 @@ class AppTextField extends StatefulWidget {
        keyboardType = TextInputType.text,
        textInputAction = TextInputAction.search,
        validator = null,
+       forceErrorText = null,
        onFieldSubmitted = null,
        readOnly = false,
        minLines = null,
@@ -95,6 +98,10 @@ class AppTextField extends StatefulWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final FormFieldValidator<String>? validator;
+
+  /// An error to show regardless of [validator], e.g. one the server
+  /// returned for this field. Pass null once it no longer applies.
+  final String? forceErrorText;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
   final FocusNode? focusNode;
@@ -163,6 +170,7 @@ class _AppTextFieldState extends State<AppTextField> {
       textCapitalization: widget.textCapitalization,
       autofillHints: widget.autofillHints,
       validator: widget.validator,
+      forceErrorText: widget.forceErrorText,
       autovalidateMode: widget.autovalidateMode,
       onChanged: _handleChanged,
       onFieldSubmitted: widget.onFieldSubmitted,

@@ -219,7 +219,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorAuthUserAlreadyExists =>
-      'Ya existe una cuenta con este correo electrónico. Intenta iniciar sesión.';
+      'Ya existe una cuenta con este correo electrónico o nombre. Intenta iniciar sesión.';
 
   @override
   String get errorAuthTokenMissing => 'Inicia sesión para continuar.';

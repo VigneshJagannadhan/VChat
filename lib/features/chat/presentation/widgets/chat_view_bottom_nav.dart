@@ -7,6 +7,7 @@ import 'package:vchat/core/services/socket_service.dart';
 import 'package:vchat/core/themes/app_dimens.dart';
 import 'package:vchat/features/chat/presentation/cubits/chat_detail/chat_detail_cubit.dart';
 import 'package:vchat/features/chat/presentation/widgets/send_message_button.dart';
+import 'package:vchat/features/chat/presentation/widgets/record_voice_button.dart';
 import 'package:vchat/l10n/app_localizations.dart';
 import 'package:vchat/shared/presentation/widgets/app_text_field.dart';
 
@@ -47,7 +48,7 @@ class _ChatViewBottomNavState extends State<ChatViewBottomNav> {
           valueListenable: _hasText,
           builder: (context, hasText, child) {
             return Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
                   child: AppTextField(
@@ -61,32 +62,21 @@ class _ChatViewBottomNavState extends State<ChatViewBottomNav> {
                     onChanged: _onChanged,
                   ),
                 ),
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 100),
-                  transitionBuilder: (child, animation) => SizeTransition(
-                    sizeFactor: animation,
-                    axis: Axis.horizontal,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: child,
+                TextFieldTapRegion(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: AppSpacing.sm,
+                    ),
+                    child:
+                        hasText &&
+                            context.select<ChatDetailCubit, bool>(
+                              (cubit) => cubit.canSend,
+                            )
+                        // Counts as part of the text field, so tapping send
+                        // doesn't dismiss the keyboard.
+                        ? SendMessageButton(onTap: _sendMessage)
+                        : RecordVoiceButton(onLongPress: _recordVoice),
                   ),
-                  // Send only once the chat has loaded, so the message has a
-                  // list to appear in.
-                  child:
-                      hasText &&
-                          context.select<ChatDetailCubit, bool>(
-                            (cubit) => cubit.canSend,
-                          )
-                      // Counts as part of the text field, so tapping send
-                      // doesn't dismiss the keyboard.
-                      ? TextFieldTapRegion(
-                          child: Padding(
-                            padding: const EdgeInsetsDirectional.only(
-                              start: AppSpacing.sm,
-                            ),
-                            child: SendMessageButton(onTap: _sendMessage),
-                          ),
-                        )
-                      : const SizedBox.shrink(),
                 ),
               ],
             );
@@ -129,4 +119,6 @@ class _ChatViewBottomNavState extends State<ChatViewBottomNav> {
       content: content,
     );
   }
+
+  void _recordVoice() {}
 }

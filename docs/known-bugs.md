@@ -24,7 +24,7 @@ Found on 2026-11-16 while investigating "home screen loads indefinitely / new ch
 | 18 | Logged-out users skip the version check | App - Update | Medium | Open |
 | 19 | Passwords are trimmed before they are sent | App - Auth | Medium | Open |
 | 20 | Form validation messages are not localized | App - l10n | Low | Open |
-| 21 | Leftover `print` on the register screen | App - Code quality | Low | Open |
+| 21 | Leftover `print` on the register screen | App - Code quality | Low | Fixed in `chore/remove-debug-print` |
 | 22 | Starting a chat does not validate the other user | Backend - Chat | Medium | Open |
 | 23 | "User already exists" does not say which field clashed | Backend - Auth | Low | Open |
 | 24 | A chat the user can no longer access stays in the chat list | App - Chat | Low | Open |
@@ -436,7 +436,7 @@ Move the messages to the ARB files and make the validators take `AppLocalization
 
 ## 21. Leftover `print` on the register screen
 
-**Type:** Bug | **Severity:** Low | **Status:** Open
+**Type:** Bug | **Severity:** Low | **Status:** Fixed in `chore/remove-debug-print`
 
 **Description**
 `ProfileImageWidget.onSelected` in `auth_view.dart` prints the picked file path with `print`, which the `avoid_print` lint flags. The picked image is also never used (see the "profile pic never uploaded" item on the roadmap).

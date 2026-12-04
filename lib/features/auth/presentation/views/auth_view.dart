@@ -139,9 +139,7 @@ class _AuthViewState extends State<AuthView> {
                 if (!isLogin)
                   Center(
                     child: ProfileImageWidget(
-                      onSelected: (file) {
-                        print('File : ${file?.path}');
-                      },
+                      onSelected: (_) {},
                     ),
                   ),
                 if (!isLogin)

@@ -6,7 +6,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:vchat/core/exceptions/failure.dart';
 import 'package:vchat/core/services/storage_service.dart';
 import 'package:vchat/core/themes/chat_colors.dart';
-import 'package:vchat/core/utils/enums.dart';
+import 'package:vchat/core/utils/enums/message_status_enum.dart';
 import 'package:vchat/features/chat/data/data_sources/chat_data_sources/chat_data_source.dart';
 import 'package:vchat/features/chat/data/models/chat/chat_model.dart';
 import 'package:vchat/features/chat/data/models/chat_response/chat_response_model.dart';
@@ -445,7 +445,10 @@ void main() {
       );
 
       expect(find.text('4'), findsOneWidget);
-      expect(find.bySemanticsLabel(RegExp('4 unread messages')), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp('4 unread messages')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('no badge when everything is read', (tester) async {

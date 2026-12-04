@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vchat/core/extensions/date_time_extensions.dart';
 import 'package:vchat/core/extensions/theme_extensions.dart';
-import 'package:vchat/core/utils/enums.dart';
-import 'package:vchat/features/chat/domain/entities/message_entity.dart';
-import 'package:vchat/features/chat/presentation/widgets/message_status_icon.dart';
 import 'package:vchat/core/themes/app_dimens.dart';
+import 'package:vchat/core/utils/enums/message_status_enum.dart';
+import 'package:vchat/features/chat/domain/entities/message_entity.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_detail/chat_detail_cubit.dart';
+import 'package:vchat/features/chat/presentation/widgets/message_status_icon.dart';
+import 'package:vchat/l10n/app_localizations.dart';
 import 'package:vchat/shared/presentation/widgets/text/body_text.dart';
 import 'package:vchat/shared/presentation/widgets/text/label_text.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vchat/features/chat/presentation/cubits/chat_detail/chat_detail_cubit.dart';
-import 'package:vchat/l10n/app_localizations.dart';
 
 class MessageBubble extends StatelessWidget {
   const MessageBubble({super.key, required this.message});

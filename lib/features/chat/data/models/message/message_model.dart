@@ -1,7 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:vchat/core/di/locator.dart';
 import 'package:vchat/core/services/storage_service.dart';
-import 'package:vchat/core/utils/enums.dart';
+import 'package:vchat/core/utils/enums/message_status_enum.dart';
 import 'package:vchat/features/chat/data/models/chat/chat_model.dart';
 import 'package:vchat/features/chat/domain/entities/message_entity.dart';
 import 'package:vchat/features/user/data/models/user/user_model.dart';

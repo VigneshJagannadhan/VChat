@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:vchat/core/exceptions/api_error_code.dart';
 import 'package:vchat/core/exceptions/failure.dart';
-import 'package:vchat/core/utils/enums.dart';
+import 'package:vchat/core/utils/enums/message_status_enum.dart';
 import 'package:vchat/features/chat/domain/entities/chat_detail_entity.dart';
 import 'package:vchat/features/chat/domain/entities/message_entity.dart';
 import 'package:vchat/features/chat/domain/repositories/chat_repository.dart';

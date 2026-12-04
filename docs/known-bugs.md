@@ -29,7 +29,7 @@ Found on 2026-11-16 while investigating "home screen loads indefinitely / new ch
 | 23 | "User already exists" does not say which field clashed | Backend - Auth | Low | Open |
 | 24 | A chat the user can no longer access stays in the chat list | App - Chat | Low | Open |
 | 25 | Profile background sync clears the inline name error | App - Profile | Low | Open |
-| 26 | `pubspec.yaml` lists a missing `assets/images/` folder | App - Build | Low | Open |
+| 26 | `pubspec.yaml` lists a missing `assets/images/` folder | App - Build | Low | Fixed in `chore/assets-and-gitignore` |
 
 Items 7-11 found on 2026-11-28 while adding backend error code handling (`feat/api-error-codes`).
 
@@ -511,7 +511,7 @@ Carry `nameError` over when the sync emits a new `UserLoaded`, unless the name c
 
 ## 26. `pubspec.yaml` lists a missing `assets/images/` folder
 
-**Type:** Bug | **Severity:** Low | **Status:** Open
+**Type:** Bug | **Severity:** Low | **Status:** Fixed in `chore/assets-and-gitignore`
 
 **Description**
 `pubspec.yaml` declares `assets/images/` as an asset folder, but the folder doesn't exist in the repo (git doesn't track empty folders). `flutter analyze` reports `asset_directory_does_not_exist`, and a fresh clone may fail to build.

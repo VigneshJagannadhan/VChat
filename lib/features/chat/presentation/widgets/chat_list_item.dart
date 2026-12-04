@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/extensions/theme_extensions.dart';
-import 'package:vignesh_project_01/core/helpers/navigation_helper.dart';
-import 'package:vignesh_project_01/core/routes/app_args.dart';
-import 'package:vignesh_project_01/core/themes/app_dimens.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_entity.dart';
-import 'package:vignesh_project_01/features/chat/presentation/views/chat_view.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/body_text.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/label_text.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/title_text.dart';
+import 'package:vchat/core/extensions/theme_extensions.dart';
+import 'package:vchat/core/helpers/navigation_helper.dart';
+import 'package:vchat/core/routes/app_args.dart';
+import 'package:vchat/core/themes/app_dimens.dart';
+import 'package:vchat/features/chat/domain/entities/chat_entity.dart';
+import 'package:vchat/features/chat/presentation/views/chat_view.dart';
+import 'package:vchat/l10n/app_localizations.dart';
+import 'package:vchat/shared/presentation/widgets/text/body_text.dart';
+import 'package:vchat/shared/presentation/widgets/text/label_text.dart';
+import 'package:vchat/shared/presentation/widgets/text/title_text.dart';
 
 class ChatListItem extends StatelessWidget {
   const ChatListItem({super.key, required this.chat});

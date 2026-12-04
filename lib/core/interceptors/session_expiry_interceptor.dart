@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
-import 'package:vignesh_project_01/core/exceptions/api_error_parser.dart';
-import 'package:vignesh_project_01/shared/others/providers/token_provider.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/exceptions/api_error_parser.dart';
+import 'package:vchat/shared/others/providers/token_provider.dart';
 
 /// Reports, once per session, that the backend rejected the session.
 ///

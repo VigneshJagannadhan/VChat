@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vignesh_project_01/core/interceptors/retry_interceptor.dart';
+import 'package:vchat/core/interceptors/retry_interceptor.dart';
 
 /// Fails every request the same way and counts attempts.
 class _FailingAdapter implements HttpClientAdapter {

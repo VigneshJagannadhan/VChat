@@ -4,16 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/themes/chat_colors.dart';
-import 'package:vignesh_project_01/features/user/domain/entities/user_entity.dart';
-import 'package:vignesh_project_01/features/user/domain/repositories/user_repository.dart';
-import 'package:vignesh_project_01/features/user/presentation/cubits/user/user_cubit.dart';
-import 'package:vignesh_project_01/features/user/presentation/cubits/user/user_states.dart';
-import 'package:vignesh_project_01/features/user/presentation/views/user_profile_view.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
-import 'package:vignesh_project_01/shared/presentation/cubits/locale/locale_cubit.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/themes/chat_colors.dart';
+import 'package:vchat/features/user/domain/entities/user_entity.dart';
+import 'package:vchat/features/user/domain/repositories/user_repository.dart';
+import 'package:vchat/features/user/presentation/cubits/user/user_cubit.dart';
+import 'package:vchat/features/user/presentation/cubits/user/user_states.dart';
+import 'package:vchat/features/user/presentation/views/user_profile_view.dart';
+import 'package:vchat/l10n/app_localizations.dart';
+import 'package:vchat/shared/presentation/cubits/locale/locale_cubit.dart';
 
 const _alice = UserEntity(id: 'u1', name: 'Alice', email: 'alice@example.com');
 

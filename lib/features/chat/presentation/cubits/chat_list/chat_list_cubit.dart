@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_list/chat_list_states.dart';
-import 'package:vignesh_project_01/shared/presentation/cubits/session_scoped.dart';
+import 'package:vchat/features/chat/domain/entities/chat_entity.dart';
+import 'package:vchat/features/chat/domain/repositories/chat_repository.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_list/chat_list_states.dart';
+import 'package:vchat/shared/presentation/cubits/session_scoped.dart';
 
 class ChatCubit extends Cubit<ChatListState> with SessionScoped<ChatListState> {
   final ChatRepository chatRepository;

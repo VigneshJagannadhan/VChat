@@ -1,4 +1,4 @@
-import 'package:vignesh_project_01/features/chat/domain/entities/message_entity.dart';
+import 'package:vchat/features/chat/domain/entities/message_entity.dart';
 
 class ChatDetailEntity {
   List<MessageEntity>? messages;

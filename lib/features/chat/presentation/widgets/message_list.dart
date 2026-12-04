@@ -1,14 +1,14 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/extensions/theme_extensions.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_detail/chat_detail_states.dart';
-import 'package:vignesh_project_01/features/chat/presentation/widgets/message_bubble.dart';
-import 'package:vignesh_project_01/features/chat/presentation/widgets/typing_message_bubble.dart';
-import 'package:vignesh_project_01/features/chat/presentation/widgets/unread_messages_divider.dart';
-import 'package:vignesh_project_01/core/themes/app_dimens.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/label_text.dart';
+import 'package:vchat/core/extensions/theme_extensions.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_detail/chat_detail_states.dart';
+import 'package:vchat/features/chat/presentation/widgets/message_bubble.dart';
+import 'package:vchat/features/chat/presentation/widgets/typing_message_bubble.dart';
+import 'package:vchat/features/chat/presentation/widgets/unread_messages_divider.dart';
+import 'package:vchat/core/themes/app_dimens.dart';
+import 'package:vchat/l10n/app_localizations.dart';
+import 'package:vchat/shared/presentation/widgets/text/label_text.dart';
 
 class MessageList extends StatefulWidget {
   const MessageList({super.key, required this.state});

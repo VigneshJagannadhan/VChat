@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:developer';
 import 'package:flutter/foundation.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
-import 'package:vignesh_project_01/core/constants/app_urls.dart';
-import 'package:vignesh_project_01/core/di/locator.dart';
-import 'package:vignesh_project_01/core/services/storage_service.dart';
+import 'package:vchat/core/constants/app_urls.dart';
+import 'package:vchat/core/di/locator.dart';
+import 'package:vchat/core/services/storage_service.dart';
 
 class SocketEvents {
   static const String setup = 'setup';

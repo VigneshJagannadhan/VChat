@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vignesh_project_01/features/user/domain/repositories/user_repository.dart';
-import 'package:vignesh_project_01/features/user/presentation/cubits/user_list/user_list_states.dart';
-import 'package:vignesh_project_01/shared/presentation/cubits/session_scoped.dart';
+import 'package:vchat/features/user/domain/repositories/user_repository.dart';
+import 'package:vchat/features/user/presentation/cubits/user_list/user_list_states.dart';
+import 'package:vchat/shared/presentation/cubits/session_scoped.dart';
 
 class UserListCubit extends Cubit<UserListState>
     with SessionScoped<UserListState> {

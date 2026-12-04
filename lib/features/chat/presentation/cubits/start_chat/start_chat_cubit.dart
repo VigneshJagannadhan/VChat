@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/start_chat/start_chat_states.dart';
-import 'package:vignesh_project_01/features/user/domain/entities/user_entity.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/features/chat/domain/repositories/chat_repository.dart';
+import 'package:vchat/features/chat/presentation/cubits/start_chat/start_chat_states.dart';
+import 'package:vchat/features/user/domain/entities/user_entity.dart';
 
 /// Opens (or creates) the chat with a user picked from the user list.
 ///

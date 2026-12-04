@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:vignesh_project_01/features/user/domain/entities/user_entity.dart';
+import 'package:vchat/features/user/domain/entities/user_entity.dart';
 
 part 'user_model.g.dart';
 

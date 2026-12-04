@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/features/user/data/models/user/user_model.dart';
-import 'package:vignesh_project_01/features/user/data/models/user_response/user_response_model.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/features/user/data/models/user/user_model.dart';
+import 'package:vchat/features/user/data/models/user_response/user_response_model.dart';
 
 abstract class UserRemoteDataSources {
   Future<Either<Failure, UserListResponseModel>> getUserList({String? search});

@@ -1,6 +1,6 @@
 // import 'package:flutter/material.dart';
-// import 'package:vignesh_project_01/shared/presentation/providers/global_error_provider.dart';
-// import 'package:vignesh_project_01/shared/presentation/snackbars/general_snackbar.dart';
+// import 'package:vchat/shared/presentation/providers/global_error_provider.dart';
+// import 'package:vchat/shared/presentation/snackbars/general_snackbar.dart';
 
 // class GlobalErrorListener extends StatelessWidget {
 //   final Widget child;

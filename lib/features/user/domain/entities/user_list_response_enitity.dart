@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:vignesh_project_01/features/user/domain/entities/user_entity.dart';
+import 'package:vchat/features/user/domain/entities/user_entity.dart';
 
 class UserListResponseEntity extends Equatable {
   final List<UserEntity>? users;

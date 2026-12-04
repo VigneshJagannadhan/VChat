@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:vignesh_project_01/features/chat/data/models/sender/sender_model.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/last_message_entity.dart';
+import 'package:vchat/features/chat/data/models/sender/sender_model.dart';
+import 'package:vchat/features/chat/domain/entities/last_message_entity.dart';
 
 part 'last_message_model.g.dart';
 

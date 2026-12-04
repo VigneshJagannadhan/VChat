@@ -1,11 +1,11 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/constants/app_urls.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/services/api_service.dart';
-import 'package:vignesh_project_01/core/utils/safe_parse.dart';
-import 'package:vignesh_project_01/features/user/data/data_sources/user_data_source/user_data_source.dart';
-import 'package:vignesh_project_01/features/user/data/models/user/user_model.dart';
-import 'package:vignesh_project_01/features/user/data/models/user_response/user_response_model.dart';
+import 'package:vchat/core/constants/app_urls.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/services/api_service.dart';
+import 'package:vchat/core/utils/safe_parse.dart';
+import 'package:vchat/features/user/data/data_sources/user_data_source/user_data_source.dart';
+import 'package:vchat/features/user/data/models/user/user_model.dart';
+import 'package:vchat/features/user/data/models/user_response/user_response_model.dart';
 
 class UserRemoteDataSourcesImpl extends UserRemoteDataSources {
   ApiService apiService;

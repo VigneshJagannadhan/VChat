@@ -1,5 +1,5 @@
-name: vignesh_project_01
-description: "A new Flutter project."
+name: vchat
+description: "A real-time one-to-one chat app."
 publish_to: "none"
 version: 1.0.0+1
 

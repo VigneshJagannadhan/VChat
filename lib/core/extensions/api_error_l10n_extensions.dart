@@ -1,6 +1,6 @@
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/l10n/app_localizations.dart';
 
 /// The only place an error becomes user-facing text.
 extension ApiErrorL10n on AppLocalizations {

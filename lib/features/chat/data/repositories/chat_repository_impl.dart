@@ -2,19 +2,19 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/services/storage_service.dart';
-import 'package:vignesh_project_01/features/chat/data/data_sources/chat_data_sources/chat_data_source.dart';
-import 'package:vignesh_project_01/features/chat/data/models/chat/chat_model.dart';
-import 'package:vignesh_project_01/features/chat/data/models/chat_response/chat_response_model.dart';
-import 'package:vignesh_project_01/features/chat/data/models/last_message/last_message_model.dart';
-import 'package:vignesh_project_01/features/chat/data/models/message/message_model.dart';
-import 'package:vignesh_project_01/features/chat/data/models/sender/sender_model.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_detail_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_response_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/message_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/services/storage_service.dart';
+import 'package:vchat/features/chat/data/data_sources/chat_data_sources/chat_data_source.dart';
+import 'package:vchat/features/chat/data/models/chat/chat_model.dart';
+import 'package:vchat/features/chat/data/models/chat_response/chat_response_model.dart';
+import 'package:vchat/features/chat/data/models/last_message/last_message_model.dart';
+import 'package:vchat/features/chat/data/models/message/message_model.dart';
+import 'package:vchat/features/chat/data/models/sender/sender_model.dart';
+import 'package:vchat/features/chat/domain/entities/chat_detail_entity.dart';
+import 'package:vchat/features/chat/domain/entities/chat_entity.dart';
+import 'package:vchat/features/chat/domain/entities/chat_response_entity.dart';
+import 'package:vchat/features/chat/domain/entities/message_entity.dart';
+import 'package:vchat/features/chat/domain/repositories/chat_repository.dart';
 
 class ChatRepositoryImpl extends ChatRepository {
   ChatRemoteDataSource chatRemoteDataSource;

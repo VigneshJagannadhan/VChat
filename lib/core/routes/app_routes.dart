@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vignesh_project_01/core/di/locator.dart';
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
-import 'package:vignesh_project_01/core/routes/app_args.dart';
-import 'package:vignesh_project_01/features/auth/presentation/views/auth_view.dart';
-import 'package:vignesh_project_01/features/auth/presentation/views/unknown_rouet_view.dart';
-import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/start_chat/start_chat_cubit.dart';
-import 'package:vignesh_project_01/features/chat/presentation/views/chat_list_view.dart';
-import 'package:vignesh_project_01/features/chat/presentation/views/chat_view.dart';
-import 'package:vignesh_project_01/features/user/presentation/views/user_list_view.dart';
-import 'package:vignesh_project_01/features/user/presentation/views/user_profile_view.dart';
-import 'package:vignesh_project_01/shared/presentation/views/splash_view.dart';
+import 'package:vchat/core/di/locator.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/routes/app_args.dart';
+import 'package:vchat/features/auth/presentation/views/auth_view.dart';
+import 'package:vchat/features/auth/presentation/views/unknown_rouet_view.dart';
+import 'package:vchat/features/chat/domain/repositories/chat_repository.dart';
+import 'package:vchat/features/chat/presentation/cubits/start_chat/start_chat_cubit.dart';
+import 'package:vchat/features/chat/presentation/views/chat_list_view.dart';
+import 'package:vchat/features/chat/presentation/views/chat_view.dart';
+import 'package:vchat/features/user/presentation/views/user_list_view.dart';
+import 'package:vchat/features/user/presentation/views/user_profile_view.dart';
+import 'package:vchat/shared/presentation/views/splash_view.dart';
 
 Route<dynamic> onGenerateRoute(RouteSettings settings) {
   switch (settings.name) {

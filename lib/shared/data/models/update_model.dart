@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:vignesh_project_01/shared/domain/entities/update_entity.dart';
+import 'package:vchat/shared/domain/entities/update_entity.dart';
 
 part 'update_model.g.dart';
 

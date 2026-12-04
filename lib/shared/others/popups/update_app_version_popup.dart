@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_button.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/body_text.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/title_text.dart';
+import 'package:vchat/l10n/app_localizations.dart';
+import 'package:vchat/shared/presentation/widgets/app_button.dart';
+import 'package:vchat/shared/presentation/widgets/text/body_text.dart';
+import 'package:vchat/shared/presentation/widgets/text/title_text.dart';
 
 Future<dynamic> showUpdateAppVersionPopup({
   required BuildContext context,

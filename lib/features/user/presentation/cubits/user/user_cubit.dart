@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/features/user/domain/repositories/user_repository.dart';
-import 'package:vignesh_project_01/features/user/presentation/cubits/user/user_states.dart';
-import 'package:vignesh_project_01/shared/presentation/cubits/session_scoped.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/features/user/domain/repositories/user_repository.dart';
+import 'package:vchat/features/user/presentation/cubits/user/user_states.dart';
+import 'package:vchat/shared/presentation/cubits/session_scoped.dart';
 
 class UserCubit extends Cubit<UserStates> with SessionScoped<UserStates> {
   UserCubit({required this.userRepository}) : super(UserIntial());

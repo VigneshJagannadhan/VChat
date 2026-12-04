@@ -1,13 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vignesh_project_01/core/themes/chat_colors.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_button.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_empty_view.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_error_view.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_scaffold.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_text_field.dart';
+import 'package:vchat/core/themes/chat_colors.dart';
+import 'package:vchat/l10n/app_localizations.dart';
+import 'package:vchat/shared/presentation/widgets/app_button.dart';
+import 'package:vchat/shared/presentation/widgets/app_empty_view.dart';
+import 'package:vchat/shared/presentation/widgets/app_error_view.dart';
+import 'package:vchat/shared/presentation/widgets/app_scaffold.dart';
+import 'package:vchat/shared/presentation/widgets/app_text_field.dart';
 
 /// Plain theme (not AppTheme) so tests don't fetch Google Fonts.
 Widget _host(Widget child) => MaterialApp(

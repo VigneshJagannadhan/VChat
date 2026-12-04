@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
+import 'package:vchat/core/exceptions/failure.dart';
 
 class BaseProvider extends ChangeNotifier {
   bool _isLoading = false;

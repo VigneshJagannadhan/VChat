@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:vignesh_project_01/core/constants/app_enums.dart';
+import 'package:vchat/core/constants/app_enums.dart';
 
 extension SupportedLocalesX on SupportedLocales {
   Locale get locale {

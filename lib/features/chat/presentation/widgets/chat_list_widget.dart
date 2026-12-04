@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_list/chat_list_states.dart';
-import 'package:vignesh_project_01/features/chat/presentation/widgets/chat_list_item.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_list/chat_list_states.dart';
+import 'package:vchat/features/chat/presentation/widgets/chat_list_item.dart';
 
 class ChatListWidget extends StatelessWidget {
   const ChatListWidget({super.key, required this.state});

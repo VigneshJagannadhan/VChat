@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/themes/chat_colors.dart';
+import 'package:vchat/core/themes/chat_colors.dart';
 
 extension ThemeContextX on BuildContext {
   ColorScheme get colors => Theme.of(this).colorScheme;

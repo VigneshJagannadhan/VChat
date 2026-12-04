@@ -4,16 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/themes/chat_colors.dart';
-import 'package:vignesh_project_01/core/utils/enums.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_detail_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/message_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_detail/chat_detail_cubit.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_detail/chat_detail_states.dart';
-import 'package:vignesh_project_01/features/chat/presentation/widgets/message_bubble.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/themes/chat_colors.dart';
+import 'package:vchat/core/utils/enums.dart';
+import 'package:vchat/features/chat/domain/entities/chat_detail_entity.dart';
+import 'package:vchat/features/chat/domain/entities/message_entity.dart';
+import 'package:vchat/features/chat/domain/repositories/chat_repository.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_detail/chat_detail_cubit.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_detail/chat_detail_states.dart';
+import 'package:vchat/features/chat/presentation/widgets/message_bubble.dart';
+import 'package:vchat/l10n/app_localizations.dart';
 
 /// Each send waits on a completer the test resolves.
 class _FakeChatRepository extends Fake implements ChatRepository {

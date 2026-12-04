@@ -87,5 +87,7 @@
   "errorChatNotFound": "We couldn't find this chat.",
   "errorChatNotParticipant": "You're not part of this chat.",
   "errorChatSelfMessage": "You can't start a chat with yourself.",
-  "errorAppVersionNotFound": "We couldn't check for app updates right now."
+  "errorAppVersionNotFound": "We couldn't check for app updates right now.",
+  "serverWakingUpMessage": "Waking up the server. This can take up to a minute after a period of inactivity.",
+  "serverWakeFailedMessage": "The server is taking too long to start. Please try again."
 }

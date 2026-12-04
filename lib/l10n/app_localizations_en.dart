@@ -264,4 +264,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorAppVersionNotFound =>
       'We couldn\'t check for app updates right now.';
+
+  @override
+  String get serverWakingUpMessage =>
+      'Waking up the server. This can take up to a minute after a period of inactivity.';
+
+  @override
+  String get serverWakeFailedMessage =>
+      'The server is taking too long to start. Please try again.';
 }

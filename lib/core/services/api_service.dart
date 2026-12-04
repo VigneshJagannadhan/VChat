@@ -43,10 +43,13 @@ class ApiService {
     ]);
   }
 
+  /// [options] overrides the defaults for this request only, e.g. a longer
+  /// timeout.
   Future<Either<Failure, Response>> get({
     required String route,
     Map<String, dynamic>? query,
-  }) => _send(() => _dio.get(route, queryParameters: query));
+    Options? options,
+  }) => _send(() => _dio.get(route, queryParameters: query, options: options));
 
   Future<Either<Failure, Response>> post({
     required String route,

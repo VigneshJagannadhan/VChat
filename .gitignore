@@ -51,3 +51,6 @@ app.*.map.json
 
 # Local debug-only defines (see lib/core/constants/dev_credentials.dart)
 config/dev.json
+
+# Claude Code (local settings and worktrees)
+.claude/

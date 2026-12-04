@@ -2,9 +2,11 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_it/get_it.dart';
 import 'package:vchat/core/services/api_service.dart';
+import 'package:vchat/core/services/audio_recorder_service.dart';
 import 'package:vchat/core/services/hive_service.dart';
 import 'package:vchat/core/services/push_notification_service.dart';
 import 'package:vchat/core/services/server_wake_service.dart';
+import 'package:vchat/core/services/session_events.dart';
 import 'package:vchat/core/services/socket_service.dart';
 import 'package:vchat/core/services/storage_service.dart';
 import 'package:vchat/core/services/update_service.dart';
@@ -31,7 +33,6 @@ import 'package:vchat/shared/data/repositories/update_repository_impl.dart';
 import 'package:vchat/shared/domain/repositories/fcm_repository.dart';
 import 'package:vchat/shared/domain/repositories/update_repository.dart';
 import 'package:vchat/shared/others/providers/token_provider.dart';
-import 'package:vchat/core/services/session_events.dart';
 
 final locator = GetIt.instance;
 
@@ -42,6 +43,12 @@ void setupLocator() {
 
   locator.registerLazySingleton(
     () => ServerWakeService(apiService: locator<ApiService>()),
+  );
+
+  /// Audio Recorder Service
+  locator.registerLazySingleton(
+    () => AudioRecorderService(),
+    dispose: (service) => service.dispose(),
   );
 
   locator.registerLazySingleton(() => SessionEvents());

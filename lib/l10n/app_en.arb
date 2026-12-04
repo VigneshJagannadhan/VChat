@@ -66,6 +66,10 @@
   "errorNoInternet": "No internet connection. Check your connection and try again.",
   "errorTimeout": "This is taking longer than usual. Please try again.",
   "errorInvalidResponse": "We couldn't read the server's response. Please try again.",
+  "errorRecordingFailed": "We couldn't record audio. Please try again.",
+  "@errorRecordingFailed": {
+    "description": "Shown when recording a voice message fails on the device"
+  },
   "errorInternalServerError": "Something went wrong on our end. Please try again in a moment.",
   "errorRouteNotFound": "This feature isn't available right now. Try updating the app.",
   "errorRequestInvalidJson": "We couldn't process that request. Please try again.",

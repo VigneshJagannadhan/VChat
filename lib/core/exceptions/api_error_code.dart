@@ -39,6 +39,9 @@ enum ApiErrorCode {
   /// from a proxy, or a success body that doesn't match the model).
   invalidResponse(null),
 
+  /// Recording audio on the device failed (mic busy, hardware error).
+  recordingFailed(null),
+
   /// A code this app version doesn't know, or no code at all.
   unknown(null);
 

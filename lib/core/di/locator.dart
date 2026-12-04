@@ -4,6 +4,7 @@ import 'package:get_it/get_it.dart';
 import 'package:vchat/core/services/api_service.dart';
 import 'package:vchat/core/services/hive_service.dart';
 import 'package:vchat/core/services/push_notification_service.dart';
+import 'package:vchat/core/services/server_wake_service.dart';
 import 'package:vchat/core/services/socket_service.dart';
 import 'package:vchat/core/services/storage_service.dart';
 import 'package:vchat/core/services/update_service.dart';
@@ -38,6 +39,10 @@ void setupLocator() {
   /// SERVICES
 
   locator.registerLazySingleton(() => ApiService());
+
+  locator.registerLazySingleton(
+    () => ServerWakeService(apiService: locator<ApiService>()),
+  );
 
   locator.registerLazySingleton(() => SessionEvents());
 

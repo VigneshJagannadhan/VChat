@@ -559,6 +559,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn\'t check for app updates right now.'**
   String get errorAppVersionNotFound;
+
+  /// No description provided for @serverWakingUpMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Waking up the server. This can take up to a minute after a period of inactivity.'**
+  String get serverWakingUpMessage;
+
+  /// No description provided for @serverWakeFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is taking too long to start. Please try again.'**
+  String get serverWakeFailedMessage;
 }
 
 class _AppLocalizationsDelegate

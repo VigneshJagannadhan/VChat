@@ -14,7 +14,7 @@ Found on 2026-11-16 while investigating "home screen loads indefinitely / new ch
 | 8 | FCM token save and remove always report success | App - Push | Medium | Open |
 | 9 | Malformed success response escapes error handling | App - Data | Medium | Open |
 | 10 | Passwords are written to device logs in release builds | App - Security | High | Fixed in `bug/release-logs-leak-credentials` |
-| 11 | Template widget test always fails | App - Tests | Low | Open |
+| 11 | Template widget test always fails | App - Tests | Low | Fixed in `chore/project-cleanup` |
 | 12 | Socket stays connected after logout on a cold start | App - Realtime | High | Fixed in `bug/session-leaks-after-logout` |
 | 13 | Device keeps receiving pushes after the session expires | Backend - Push | Medium | Open |
 | 14 | Failed screen's error briefly shows before session-expiry logout | App - UI | Low | Open |
@@ -29,6 +29,7 @@ Found on 2026-11-16 while investigating "home screen loads indefinitely / new ch
 | 23 | "User already exists" does not say which field clashed | Backend - Auth | Low | Open |
 | 24 | A chat the user can no longer access stays in the chat list | App - Chat | Low | Open |
 | 25 | Profile background sync clears the inline name error | App - Profile | Low | Open |
+| 26 | `pubspec.yaml` lists a missing `assets/images/` folder | App - Build | Low | Open |
 
 Items 7-11 found on 2026-11-28 while adding backend error code handling (`feat/api-error-codes`).
 
@@ -37,6 +38,8 @@ Items 12-15 found on 2026-11-28 while adding session expiry logout (`feat/logout
 Items 16-17 found on 2026-11-29 while fixing #4 and #12 (`bug/session-leaks-after-logout`).
 
 Items 18-25 found on 2026-11-29 while moving form errors inline (`feat/inline-api-errors`).
+
+Item 26 found on 2026-11-30 while renaming the package (`chore/project-cleanup`).
 
 ---
 
@@ -254,7 +257,7 @@ Use `safeParse` like the chat remote data source does. It returns an `invalidRes
 
 ## 11. Template widget test always fails
 
-**Type:** Bug | **Severity:** Low | **Status:** Open
+**Type:** Bug | **Severity:** Low | **Status:** Fixed in `chore/project-cleanup`
 
 **Description**
 `test/widget_test.dart` is the Flutter template "Counter increments smoke test". The app has no counter, so it fails on `master` and makes `flutter test` red.
@@ -503,6 +506,21 @@ Carry `nameError` over when the sync emits a new `UserLoaded`, unless the name c
 
 **Acceptance Criteria**
 - A name error stays visible until the user edits the name or saves again.
+
+---
+
+## 26. `pubspec.yaml` lists a missing `assets/images/` folder
+
+**Type:** Bug | **Severity:** Low | **Status:** Open
+
+**Description**
+`pubspec.yaml` declares `assets/images/` as an asset folder, but the folder doesn't exist in the repo (git doesn't track empty folders). `flutter analyze` reports `asset_directory_does_not_exist`, and a fresh clone may fail to build.
+
+**Suggested Fix**
+Remove the `assets/images/` entry until the app has images, or add the folder with a `.gitkeep`.
+
+**Acceptance Criteria**
+- `flutter analyze` no longer reports `asset_directory_does_not_exist`.
 
 ---
 

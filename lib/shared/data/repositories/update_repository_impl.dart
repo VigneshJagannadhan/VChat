@@ -1,8 +1,8 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/shared/data/data_sources/update/update_data_source.dart';
-import 'package:vignesh_project_01/shared/domain/entities/update_entity.dart';
-import 'package:vignesh_project_01/shared/domain/repositories/update_repository.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/shared/data/data_sources/update/update_data_source.dart';
+import 'package:vchat/shared/domain/entities/update_entity.dart';
+import 'package:vchat/shared/domain/repositories/update_repository.dart';
 
 class UpdateRepositoryImpl extends UpdateRepository {
   UpdateRemoteDataSource updateRemoteDataSource;

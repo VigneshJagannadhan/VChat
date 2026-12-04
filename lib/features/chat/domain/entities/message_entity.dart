@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:vignesh_project_01/core/utils/enums.dart';
+import 'package:vchat/core/utils/enums.dart';
 
 class MessageEntity extends Equatable {
   final String? id;

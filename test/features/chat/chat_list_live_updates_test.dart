@@ -2,23 +2,23 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/services/storage_service.dart';
-import 'package:vignesh_project_01/features/chat/data/data_sources/chat_data_sources/chat_data_source.dart';
-import 'package:vignesh_project_01/features/chat/data/models/chat/chat_model.dart';
-import 'package:vignesh_project_01/features/chat/data/models/chat_response/chat_response_model.dart';
-import 'package:vignesh_project_01/features/chat/data/models/last_message/last_message_model.dart';
-import 'package:vignesh_project_01/features/chat/data/models/message/message_model.dart';
-import 'package:vignesh_project_01/features/chat/data/models/participant/participant_model.dart';
-import 'package:vignesh_project_01/features/chat/data/repositories/chat_repository_impl.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_response_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/last_message_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/participant_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_list/chat_list_cubit.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_list/chat_list_states.dart';
-import 'package:vignesh_project_01/features/user/data/models/user/user_model.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/services/storage_service.dart';
+import 'package:vchat/features/chat/data/data_sources/chat_data_sources/chat_data_source.dart';
+import 'package:vchat/features/chat/data/models/chat/chat_model.dart';
+import 'package:vchat/features/chat/data/models/chat_response/chat_response_model.dart';
+import 'package:vchat/features/chat/data/models/last_message/last_message_model.dart';
+import 'package:vchat/features/chat/data/models/message/message_model.dart';
+import 'package:vchat/features/chat/data/models/participant/participant_model.dart';
+import 'package:vchat/features/chat/data/repositories/chat_repository_impl.dart';
+import 'package:vchat/features/chat/domain/entities/chat_entity.dart';
+import 'package:vchat/features/chat/domain/entities/chat_response_entity.dart';
+import 'package:vchat/features/chat/domain/entities/last_message_entity.dart';
+import 'package:vchat/features/chat/domain/entities/participant_entity.dart';
+import 'package:vchat/features/chat/domain/repositories/chat_repository.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_list/chat_list_cubit.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_list/chat_list_states.dart';
+import 'package:vchat/features/user/data/models/user/user_model.dart';
 
 /* ------------------------------ repository ------------------------------ */
 

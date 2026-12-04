@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/themes/app_colors.dart';
+import 'package:vchat/core/themes/app_colors.dart';
 
 /// Chat-specific colors that have no matching [ColorScheme] role.
 ///

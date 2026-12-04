@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/helpers/navigation_helper.dart';
-import 'package:vignesh_project_01/features/user/presentation/views/user_list_view.dart';
+import 'package:vchat/core/helpers/navigation_helper.dart';
+import 'package:vchat/features/user/presentation/views/user_list_view.dart';
 
 class StartNewChatButton extends StatelessWidget {
   const StartNewChatButton({super.key});

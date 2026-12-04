@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_app_bar.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_empty_view.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_scaffold.dart';
+import 'package:vchat/l10n/app_localizations.dart';
+import 'package:vchat/shared/presentation/widgets/app_app_bar.dart';
+import 'package:vchat/shared/presentation/widgets/app_empty_view.dart';
+import 'package:vchat/shared/presentation/widgets/app_scaffold.dart';
 
 class UnknownRouteView extends StatelessWidget {
   static const String route = '/unknown_route_view';

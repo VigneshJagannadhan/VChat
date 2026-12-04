@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/services/api_service.dart';
-import 'package:vignesh_project_01/features/user/data/data_sources/user_data_source/user_remote_data_source.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/services/api_service.dart';
+import 'package:vchat/features/user/data/data_sources/user_data_source/user_remote_data_source.dart';
 
 /// Answers every PUT with a successful response carrying [body].
 class _FakeApiService extends Fake implements ApiService {

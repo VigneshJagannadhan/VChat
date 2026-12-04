@@ -4,10 +4,10 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
-import 'package:vignesh_project_01/core/interceptors/session_expiry_interceptor.dart';
-import 'package:vignesh_project_01/core/interceptors/token_interceptor.dart';
-import 'package:vignesh_project_01/shared/others/providers/token_provider.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/interceptors/session_expiry_interceptor.dart';
+import 'package:vchat/core/interceptors/token_interceptor.dart';
+import 'package:vchat/shared/others/providers/token_provider.dart';
 
 class _FakeTokenProvider implements TokenProvider {
   _FakeTokenProvider(this.token);

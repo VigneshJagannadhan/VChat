@@ -1,8 +1,8 @@
 import 'dart:developer';
 
-import 'package:vignesh_project_01/core/services/socket_service.dart';
-import 'package:vignesh_project_01/features/chat/data/data_sources/chat_data_sources/chat_data_source.dart';
-import 'package:vignesh_project_01/features/chat/data/models/message/message_model.dart';
+import 'package:vchat/core/services/socket_service.dart';
+import 'package:vchat/features/chat/data/data_sources/chat_data_sources/chat_data_source.dart';
+import 'package:vchat/features/chat/data/models/message/message_model.dart';
 
 class ChatSocketDataSourceImpl implements ChatSocketDataSource {
   ChatSocketDataSourceImpl({required this.socketService});

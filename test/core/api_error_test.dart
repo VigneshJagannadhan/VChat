@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
-import 'package:vignesh_project_01/core/exceptions/api_error_parser.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/extensions/api_error_l10n_extensions.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/exceptions/api_error_parser.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/extensions/api_error_l10n_extensions.dart';
+import 'package:vchat/l10n/app_localizations.dart';
 
 DioException _dioError(
   DioExceptionType type, {

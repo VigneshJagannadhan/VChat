@@ -3,19 +3,19 @@ import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/di/locator.dart';
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/services/hive_service.dart';
-import 'package:vignesh_project_01/core/services/push_notification_service.dart';
-import 'package:vignesh_project_01/core/services/session_events.dart';
-import 'package:vignesh_project_01/core/services/socket_service.dart';
-import 'package:vignesh_project_01/core/services/storage_service.dart';
-import 'package:vignesh_project_01/features/auth/data/models/auth/auth_model.dart';
-import 'package:vignesh_project_01/features/auth/domain/repositories/auth_repository.dart';
-import 'package:vignesh_project_01/features/auth/presentation/cubits/auth/auth_states.dart';
-import 'package:vignesh_project_01/shared/domain/repositories/fcm_repository.dart';
-import 'package:vignesh_project_01/shared/others/providers/token_provider.dart';
+import 'package:vchat/core/di/locator.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/services/hive_service.dart';
+import 'package:vchat/core/services/push_notification_service.dart';
+import 'package:vchat/core/services/session_events.dart';
+import 'package:vchat/core/services/socket_service.dart';
+import 'package:vchat/core/services/storage_service.dart';
+import 'package:vchat/features/auth/data/models/auth/auth_model.dart';
+import 'package:vchat/features/auth/domain/repositories/auth_repository.dart';
+import 'package:vchat/features/auth/presentation/cubits/auth/auth_states.dart';
+import 'package:vchat/shared/domain/repositories/fcm_repository.dart';
+import 'package:vchat/shared/others/providers/token_provider.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final AuthRepository authRepository;

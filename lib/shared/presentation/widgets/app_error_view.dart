@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:vignesh_project_01/core/constants/app_constants.dart';
-import 'package:vignesh_project_01/core/extensions/theme_extensions.dart';
-import 'package:vignesh_project_01/core/themes/app_dimens.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/app_button.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/body_text.dart';
+import 'package:vchat/core/constants/app_constants.dart';
+import 'package:vchat/core/extensions/theme_extensions.dart';
+import 'package:vchat/core/themes/app_dimens.dart';
+import 'package:vchat/l10n/app_localizations.dart';
+import 'package:vchat/shared/presentation/widgets/app_button.dart';
+import 'package:vchat/shared/presentation/widgets/text/body_text.dart';
 
 /// Error state with an optional retry button.
 ///

@@ -1,6 +1,6 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/shared/domain/entities/update_entity.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/shared/domain/entities/update_entity.dart';
 
 abstract class UpdateRepository {
   Either<Failure, UpdateEntity> getCachedUpdate();

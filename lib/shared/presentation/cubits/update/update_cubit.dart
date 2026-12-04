@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vignesh_project_01/core/services/storage_service.dart';
-import 'package:vignesh_project_01/shared/domain/entities/update_entity.dart';
-import 'package:vignesh_project_01/shared/domain/repositories/update_repository.dart';
-import 'package:vignesh_project_01/shared/presentation/cubits/update/update_states.dart';
+import 'package:vchat/core/services/storage_service.dart';
+import 'package:vchat/shared/domain/entities/update_entity.dart';
+import 'package:vchat/shared/domain/repositories/update_repository.dart';
+import 'package:vchat/shared/presentation/cubits/update/update_states.dart';
 
 class UpdateCubit extends Cubit<UpdateStates> {
   UpdateRepository updateRepository;

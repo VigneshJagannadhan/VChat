@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:vignesh_project_01/features/auth/domain/entities/auth_enitiy.dart';
+import 'package:vchat/features/auth/domain/entities/auth_enitiy.dart';
 part 'auth_model.g.dart';
 
 @JsonSerializable()

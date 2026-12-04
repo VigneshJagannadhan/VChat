@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:vignesh_project_01/shared/others/providers/token_provider.dart';
+import 'package:vchat/shared/others/providers/token_provider.dart';
 
 class TokenInterceptor extends Interceptor {
   final TokenProvider tokenProvider;

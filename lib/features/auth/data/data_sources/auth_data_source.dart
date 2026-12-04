@@ -1,8 +1,8 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/constants/app_urls.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/core/services/api_service.dart';
-import 'package:vignesh_project_01/features/auth/data/models/auth/auth_model.dart';
+import 'package:vchat/core/constants/app_urls.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/core/services/api_service.dart';
+import 'package:vchat/features/auth/data/models/auth/auth_model.dart';
 
 abstract class AuthDataSource {
   Future<Either<Failure, AuthModel>> signUp({

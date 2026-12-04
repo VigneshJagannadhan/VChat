@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/extensions/date_time_extensions.dart';
-import 'package:vignesh_project_01/core/extensions/theme_extensions.dart';
-import 'package:vignesh_project_01/core/utils/enums.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/message_entity.dart';
-import 'package:vignesh_project_01/features/chat/presentation/widgets/message_status_icon.dart';
-import 'package:vignesh_project_01/core/themes/app_dimens.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/body_text.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/label_text.dart';
+import 'package:vchat/core/extensions/date_time_extensions.dart';
+import 'package:vchat/core/extensions/theme_extensions.dart';
+import 'package:vchat/core/utils/enums.dart';
+import 'package:vchat/features/chat/domain/entities/message_entity.dart';
+import 'package:vchat/features/chat/presentation/widgets/message_status_icon.dart';
+import 'package:vchat/core/themes/app_dimens.dart';
+import 'package:vchat/shared/presentation/widgets/text/body_text.dart';
+import 'package:vchat/shared/presentation/widgets/text/label_text.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/chat_detail/chat_detail_cubit.dart';
-import 'package:vignesh_project_01/l10n/app_localizations.dart';
+import 'package:vchat/features/chat/presentation/cubits/chat_detail/chat_detail_cubit.dart';
+import 'package:vchat/l10n/app_localizations.dart';
 
 class MessageBubble extends StatelessWidget {
   const MessageBubble({super.key, required this.message});

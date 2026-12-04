@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/shared/presentation/widgets/text/app_text.dart';
+import 'package:vchat/shared/presentation/widgets/text/app_text.dart';
 
 enum _HeadlineTextSize { large, medium, small }
 

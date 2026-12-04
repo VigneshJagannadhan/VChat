@@ -1,5 +1,5 @@
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/shared/others/providers/base_provider.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/shared/others/providers/base_provider.dart';
 
 class GlobalErrorProvider extends BaseProvider {
   Failure? _error;

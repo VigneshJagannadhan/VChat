@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
-import 'package:vignesh_project_01/core/exceptions/failure.dart';
-import 'package:vignesh_project_01/features/chat/domain/entities/chat_entity.dart';
-import 'package:vignesh_project_01/features/chat/domain/repositories/chat_repository.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/start_chat/start_chat_cubit.dart';
-import 'package:vignesh_project_01/features/chat/presentation/cubits/start_chat/start_chat_states.dart';
-import 'package:vignesh_project_01/features/user/domain/entities/user_entity.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/exceptions/failure.dart';
+import 'package:vchat/features/chat/domain/entities/chat_entity.dart';
+import 'package:vchat/features/chat/domain/repositories/chat_repository.dart';
+import 'package:vchat/features/chat/presentation/cubits/start_chat/start_chat_cubit.dart';
+import 'package:vchat/features/chat/presentation/cubits/start_chat/start_chat_states.dart';
+import 'package:vchat/features/user/domain/entities/user_entity.dart';
 
 const _bob = UserEntity(id: 'u2', name: 'Bob', email: 'bob@example.com');
 

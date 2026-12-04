@@ -1,4 +1,4 @@
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
 
 /// A failed operation, carried on the left side of an `Either`.
 ///

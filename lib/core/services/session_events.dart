@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:vignesh_project_01/core/exceptions/api_error_code.dart';
+import 'package:vchat/core/exceptions/api_error_code.dart';
 
 /// Lets the HTTP layer report that the session is unusable without
 /// depending on the auth feature. `AuthCubit` listens and logs out.

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vignesh_project_01/core/themes/app_dimens.dart';
+import 'package:vchat/core/themes/app_dimens.dart';
 
 /// A [Column] with the standard screen padding ([AppSpacing.screen]).
 /// Use as the root of a screen's body instead of hand-rolled

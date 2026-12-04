@@ -150,6 +150,8 @@ User-scoped cubits (`ChatCubit`, `ChatDetailCubit`, `UserListCubit`, `UserCubit`
 **Description**
 On launch, the splash screen preloads every chat's messages at the same time into a single `ChatDetailCubit`. Each response overwrites the previous one, so the cubit ends up holding whichever chat answered last. It also delays reaching the home screen and sends one request per chat at startup.
 
+This is an N+1 pattern: one chat list request, then one detail request per chat, all fired at once. The splash screen waits for all of them, so launch time grows with the number of chats. Since `feat/server-wakeup-notice` the server is woken before this burst, so the requests no longer time out on a cold start, but they still hold up the splash screen.
+
 **Root Cause**
 `SplashView.fetchAllChats` (`lib/shared/presentation/views/splash_view.dart`) runs `getChatDetail` for every chat inside `Future.wait`, and all calls share one cubit instance.
 

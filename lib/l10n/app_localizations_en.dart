@@ -187,6 +187,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'We couldn\'t read the server\'s response. Please try again.';
 
   @override
+  String get errorRecordingFailed =>
+      'We couldn\'t record audio. Please try again.';
+
+  @override
   String get errorInternalServerError =>
       'Something went wrong on our end. Please try again in a moment.';
 

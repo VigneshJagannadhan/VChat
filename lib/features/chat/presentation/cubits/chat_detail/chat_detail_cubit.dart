@@ -4,7 +4,7 @@ import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vchat/core/exceptions/api_error_code.dart';
 import 'package:vchat/core/exceptions/failure.dart';
-import 'package:vchat/core/utils/enums.dart';
+import 'package:vchat/core/utils/enums/message_status_enum.dart';
 import 'package:vchat/features/chat/domain/entities/message_entity.dart';
 import 'package:vchat/features/chat/domain/repositories/chat_repository.dart';
 import 'package:vchat/features/chat/presentation/cubits/chat_detail/chat_detail_states.dart';

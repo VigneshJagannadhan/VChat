@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vchat/core/extensions/theme_extensions.dart';
-import 'package:vchat/core/utils/enums.dart';
 import 'package:vchat/core/themes/app_dimens.dart';
+import 'package:vchat/core/utils/enums/message_status_enum.dart';
 
 /// Delivery status shown inside the current user's (sent) bubble.
 class MessageStatusIcon extends StatelessWidget {

@@ -38,6 +38,7 @@ extension ApiErrorL10n on AppLocalizations {
         ApiErrorCode.noInternet => errorNoInternet,
         ApiErrorCode.timeout => errorTimeout,
         ApiErrorCode.invalidResponse => errorInvalidResponse,
+        ApiErrorCode.recordingFailed => errorRecordingFailed,
         ApiErrorCode.unknown =>
           (serverMessage == null || serverMessage.trim().isEmpty)
               ? errorUnknown

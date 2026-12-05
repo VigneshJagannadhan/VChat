@@ -428,6 +428,12 @@ abstract class AppLocalizations {
   /// **'We couldn\'t read the server\'s response. Please try again.'**
   String get errorInvalidResponse;
 
+  /// Shown when recording a voice message fails on the device
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t record audio. Please try again.'**
+  String get errorRecordingFailed;
+
   /// No description provided for @errorInternalServerError.
   ///
   /// In en, this message translates to:

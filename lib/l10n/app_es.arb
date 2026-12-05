@@ -55,6 +55,7 @@
   "errorNoInternet": "Sin conexión a internet. Revisa tu conexión e inténtalo de nuevo.",
   "errorTimeout": "Esto está tardando más de lo normal. Por favor, inténtalo de nuevo.",
   "errorInvalidResponse": "No pudimos leer la respuesta del servidor. Por favor, inténtalo de nuevo.",
+  "errorRecordingFailed": "No pudimos grabar el audio. Por favor, inténtalo de nuevo.",
   "errorInternalServerError": "Algo salió mal por nuestra parte. Inténtalo de nuevo en un momento.",
   "errorRouteNotFound": "Esta función no está disponible ahora. Prueba a actualizar la aplicación.",
   "errorRequestInvalidJson": "No pudimos procesar esa solicitud. Por favor, inténtalo de nuevo.",

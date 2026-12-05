@@ -21,4 +21,5 @@ class AppConstants {
   static const String successSvg = 'assets/svgs/success.svg';
   static const String errorSvg = 'assets/svgs/error.svg';
   static const String sendSvg = 'assets/svgs/send.svg';
+  static const String recordVoiceSvg = 'assets/svgs/record_voice.svg';
 }

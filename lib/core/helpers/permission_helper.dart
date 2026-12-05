@@ -1,39 +1,37 @@
 import 'package:permission_handler/permission_handler.dart';
+import 'package:vchat/core/utils/enums/app_permission_status_enum.dart';
 
 class PermissionHelper {
-  /// Generic handler for requesting permission safely.
-  static Future<bool> _handlePermission(Permission permission) async {
+  static AppPermissionStatus _map(PermissionStatus status) => switch (status) {
+    PermissionStatus.granted ||
+    PermissionStatus.limited ||
+    PermissionStatus.provisional => AppPermissionStatus.granted,
+    PermissionStatus.denied => AppPermissionStatus.denied,
+    PermissionStatus.permanentlyDenied => AppPermissionStatus.blocked,
+    PermissionStatus.restricted => AppPermissionStatus.restricted,
+  };
+
+  static Future<AppPermissionStatus> _request(Permission permission) async {
     final status = await permission.request();
-
-    if (status.isGranted) return true;
-
-    // If permanently denied → open settings
-    if (status.isPermanentlyDenied) {
-      await openAppSettings();
-      return false;
-    }
-
-    return false;
+    return _map(status);
   }
 
   /// Camera Permission
-  static Future<bool> requestCameraPermission() async {
-    return _handlePermission(Permission.camera);
-  }
+  static Future<AppPermissionStatus> requestCameraPermission() async =>
+      _request(Permission.camera);
+
+  /// Microphone Permission
+  static Future<AppPermissionStatus> requestMicrophonePermission() async =>
+      _request(Permission.microphone);
 
   /// Location Permission (fine location)
-  static Future<bool> requestLocationPermission() async {
-    return _handlePermission(Permission.locationWhenInUse);
-  }
+  static Future<AppPermissionStatus> requestLocationPermission() async =>
+      _request(Permission.locationWhenInUse);
 
   /// Gallery Permission (IMAGES ONLY)
-  /// Uses `Permission.photos` which is correct for Android 13+ and iOS.
-  static Future<bool> requestGalleryPermission() async {
-    return _handlePermission(Permission.photos);
-  }
+  static Future<AppPermissionStatus> requestGalleryPermission() async =>
+      _request(Permission.photos);
 
   /// Direct call to open settings if needed
-  static Future<bool> openAppSettingsPage() async {
-    return await openAppSettings();
-  }
+  static Future<bool> openAppSettingsPage() async => await openAppSettings();
 }
